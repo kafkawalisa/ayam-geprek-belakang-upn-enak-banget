@@ -8,8 +8,10 @@ const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
 
 
-func _physics_process(delta: float) -> void:
+var _was_on_floor: bool = false
 
+func _physics_process(delta: float) -> void:
+	
 	# Add the gravity.
 	if not is_on_floor():
 		var gravity := get_gravity()
@@ -43,11 +45,10 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = true
 	elif direction == -1:
 		animated_sprite_2d.flip_h = false
-	# Animation
-	#if is_on_floor():
-		#if abs(velocity.x) > 1:
-			#
-		#else:
-			#
-
+	
 	move_and_slide()
+	
+	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
+		animated_sprite_2d.animation = "fall"
+
+	_was_on_floor = is_on_floor()

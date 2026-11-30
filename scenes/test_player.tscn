@@ -3,6 +3,18 @@
 [ext_resource type="Script" uid="uid://nfe1pkbu0np4" path="res://scripts/test_player.gd" id="1_0ax77"]
 [ext_resource type="Texture2D" uid="uid://ixp0tcf2voy8" path="res://assets/images/test_hornet/PC _ Computer - Hollow Knight - Bosses - Hornet Protector _ Hornet Sentinel.png" id="2_0ax77"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot1g1"]
+atlas = ExtResource("2_0ax77")
+region = Rect2(958, 1626, 188, 229)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5e817"]
+atlas = ExtResource("2_0ax77")
+region = Rect2(1149, 1626, 188, 229)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mocb"]
+atlas = ExtResource("2_0ax77")
+region = Rect2(1340, 1626, 188, 229)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_22uif"]
 atlas = ExtResource("2_0ax77")
 region = Rect2(3, 953, 184, 216)
@@ -47,18 +59,6 @@ region = Rect2(576, 1626, 188, 229)
 atlas = ExtResource("2_0ax77")
 region = Rect2(767, 1626, 188, 229)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ot1g1"]
-atlas = ExtResource("2_0ax77")
-region = Rect2(958, 1626, 188, 229)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5e817"]
-atlas = ExtResource("2_0ax77")
-region = Rect2(1149, 1626, 188, 229)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5mocb"]
-atlas = ExtResource("2_0ax77")
-region = Rect2(1340, 1626, 188, 229)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_2k3oh"]
 atlas = ExtResource("2_0ax77")
 region = Rect2(1531, 1626, 188, 229)
@@ -97,6 +97,20 @@ region = Rect2(1137, 1191, 159, 191)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k48uh"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot1g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5e817")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mocb")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_22uif")
@@ -432,8 +446,9 @@ metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625311073]
 sprite_frames = SubResource("SpriteFrames_k48uh")
-animation = &"jump"
+animation = &"fall"
 autoplay = "idle"
+frame_progress = 0.1989693
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=14576473]
