@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dkxojw00f7d1y"]
+
+[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="1_hjilx"]
+[ext_resource type="Texture2D" uid="uid://bf3s77ejqic" path="res://assets/player/dash/buttonBlue.png" id="2_3l1mi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yf5fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(1939, 76)
+
+[node name="dash" type="Node2D" unique_id=1626270438]
+
+[node name="Player" parent="." unique_id=1797462761 instance=ExtResource("1_hjilx")]
+position = Vector2(856, 936)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1796152900]
+physics_material_override = SubResource("PhysicsMaterial_yf5fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=32256818]
+position = Vector2(962.5, 1091)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="StaticBody2D" unique_id=1481704377]
+offset_left = -86.0
+offset_top = 1052.0
+offset_right = 2027.0
+offset_bottom = 1132.0
+texture = ExtResource("2_3l1mi")
