@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0phbx65kbphg"
-path="res://.godot/imported/Hornet_Idle.png-c11cdae1a9c4c2f9c9c82619ae5b0b97.ctex"
+uid="uid://h6yqmfc7nvh3"
+path="res://.godot/imported/test level.png-3279a99fcdc1bdd3076c6ee4e12ab7e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/test_hornet/Hornet_Idle.png"
-dest_files=["res://.godot/imported/Hornet_Idle.png-c11cdae1a9c4c2f9c9c82619ae5b0b97.ctex"]
+source_file="res://assets/tower/background/test level.png"
+dest_files=["res://.godot/imported/test level.png-3279a99fcdc1bdd3076c6ee4e12ab7e8.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ixp0tcf2voy8"
-path="res://.godot/imported/PC _ Computer - Hollow Knight - Bosses - Hornet Protector _ Hornet Sentinel.png-fd024e6b19949e97713340d15a4008f5.ctex"
+path="res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/test_hornet/PC _ Computer - Hollow Knight - Bosses - Hornet Protector _ Hornet Sentinel.png"
-dest_files=["res://.godot/imported/PC _ Computer - Hollow Knight - Bosses - Hornet Protector _ Hornet Sentinel.png-fd024e6b19949e97713340d15a4008f5.ctex"]
+source_file="res://assets/player/Hornet.png"
+dest_files=["res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"]
 
 [params]
 
