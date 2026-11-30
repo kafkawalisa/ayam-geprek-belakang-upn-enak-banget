@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cy8hupbqskmj4"]
+
+[ext_resource type="Script" uid="uid://bhlj7de1nb5ln" path="res://scenes/ui/main_menu.gd" id="1_fe2o3"]
+[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="2_1g8jr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_color = Color(0.32198483, 0.57797134, 1, 1)
+
+[node name="MainMenu" type="Node2D" unique_id=1307185986]
+script = ExtResource("1_fe2o3")
+
+[node name="Play" type="Node2D" parent="." unique_id=638668365]
+scale = Vector2(1.45, 1.45)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Play" unique_id=1500221500]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("2_1g8jr")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Play" unique_id=857151014]
+offset_left = 392.0
+offset_top = 206.0
+offset_right = 779.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+text = "Play"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayButton" type="Button" parent="Play" unique_id=491303755]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+theme_type_variation = &"FlatButton"
+metadata/_edit_use_anchors_ = true
+
+[node name="Exit" type="Node2D" parent="." unique_id=1579734799]
+position = Vector2(0, 308)
+scale = Vector2(1.45, 1.45)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Exit" unique_id=515895380]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("2_1g8jr")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Exit" unique_id=1561494901]
+offset_left = 392.0
+offset_top = 206.0
+offset_right = 779.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+text = "Exit"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ExitButton" type="Button" parent="Exit" unique_id=566418865]
+offset_left = 391.0
+offset_top = 205.0
+offset_right = 779.0
+offset_bottom = 329.0
+scale = Vector2(1.45, 1.45)
+theme_type_variation = &"FlatButton"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Play/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Exit/ExitButton" to="." method="_on_exit_button_pressed"]
