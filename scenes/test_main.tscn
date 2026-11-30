@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://creguldggu1kr"]
 
-[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/test_player.tscn" id="1_xl5go"]
+[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/main_character.tscn" id="1_xl5go"]
 [ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/images/levels/test level.png" id="2_xl5go"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]

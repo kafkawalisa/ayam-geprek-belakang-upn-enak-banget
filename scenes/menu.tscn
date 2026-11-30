@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cy8hupbqskmj4"]
+
+[ext_resource type="Script" uid="uid://bnijj2s67d1oh" path="res://scripts/menu.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dg603d8d82boh" path="res://assets/images/buttonBlue.png" id="1_yqeox"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_color = Color(0.32198483, 0.57797134, 1, 1)
+
+[node name="Menu" type="Node2D" unique_id=1307185986]
+script = ExtResource("1_vjb58")
+
+[node name="Play" type="Node2D" parent="." unique_id=638668365]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Play" unique_id=1500221500]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+texture = ExtResource("1_yqeox")
+
+[node name="Label" type="Label" parent="Play" unique_id=857151014]
+offset_left = 392.0
+offset_top = 206.0
+offset_right = 779.0
+offset_bottom = 329.0
+text = "Play"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Play" unique_id=491303755]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+theme_type_variation = &"FlatButton"
+
+[node name="Exit" type="Node2D" parent="." unique_id=1579734799]
+position = Vector2(0, 165)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Exit" unique_id=515895380]
+offset_left = 390.0
+offset_top = 205.0
+offset_right = 778.0
+offset_bottom = 329.0
+texture = ExtResource("1_yqeox")
+
+[node name="Label" type="Label" parent="Exit" unique_id=1561494901]
+offset_left = 392.0
+offset_top = 206.0
+offset_right = 779.0
+offset_bottom = 329.0
+text = "Exit"
+label_settings = SubResource("LabelSettings_g4v7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="Button" parent="Exit" unique_id=566418865]
+offset_left = 391.0
+offset_top = 205.0
+offset_right = 779.0
+offset_bottom = 329.0
+theme_type_variation = &"FlatButton"
+
+[connection signal="pressed" from="Play/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Exit/ExitButton" to="." method="_on_exit_button_pressed"]
