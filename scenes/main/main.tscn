@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://creguldggu1kr"]
 
-[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/test_player.tscn" id="1_xl5go"]
-[ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/images/levels/test level.png" id="2_xl5go"]
+[ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="1_1n5an"]
+[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_l1dlq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 size = Vector2(84, 1083)
@@ -35,7 +35,7 @@ size = Vector2(470, 62)
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=661771856]
-texture = ExtResource("2_xl5go")
+texture = ExtResource("1_1n5an")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=597956857]
 position = Vector2(-729, 1.5)
@@ -73,7 +73,7 @@ shape = SubResource("RectangleShape2D_jtw3u")
 position = Vector2(-457, -203)
 shape = SubResource("RectangleShape2D_c6jpb")
 
-[node name="Player" parent="." unique_id=1797462761 instance=ExtResource("1_xl5go")]
+[node name="Player" parent="." unique_id=1797462761 instance=ExtResource("2_l1dlq")]
 position = Vector2(377, 366)
 scale = Vector2(1, 1)
 
