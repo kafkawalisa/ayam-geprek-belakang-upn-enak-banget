@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bqrf3d6jxcltg"]
+
+[ext_resource type="Script" uid="uid://66fehsjqvxvn" path="res://scenes/tower/world.gd" id="1_pub3n"]
+
+[node name="World" type="Node2D" unique_id=278387045]
+script = ExtResource("1_pub3n")
+
+[node name="WorldContainer" type="Node2D" parent="." unique_id=1657172594]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1305689617]

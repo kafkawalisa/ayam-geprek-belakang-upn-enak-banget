@@ -33,6 +33,7 @@ size = Vector2(470, 62)
 [node name="Floor1" type="Node2D" unique_id=1346585728]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
+position = Vector2(960, 540)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=661771856]
 texture = ExtResource("1_ifvbc")
@@ -74,7 +75,5 @@ position = Vector2(-457, -203)
 shape = SubResource("RectangleShape2D_c6jpb")
 
 [node name="Player" parent="." unique_id=1797462761 instance=ExtResource("2_lir3x")]
-position = Vector2(377, 366)
+position = Vector2(1337, 906)
 scale = Vector2(1, 1)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=672162880]
