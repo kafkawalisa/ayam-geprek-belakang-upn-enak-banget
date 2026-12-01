@@ -3,22 +3,27 @@ extends CharacterBody2D
 
 
 const SPEED = 450.0
-const DASH_SPEED = 900.0 
+const DASH_SPEED = 1350.0 
 const MIN_CHARGE_TIME = 2.0
-const COOLDOWN_DASH = 5.0
+const COOLDOWN_DASH = 2.0
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
 
-var dash_duration = 0.3
+var dash_unlocked := true
+var double_jump_unlocked := true
+
+var double_jump_used := false
+var dash_duration := 0.3
 var cooldown_dash := 0.0
 var charge_time := 0.0
 var dash_timer := 0.0
-var is_dash = false
-var is_charge = false
-var is_charge_dash = false
-var facing_direction = 1.0
-var dash_direction = 0.0
+var is_dash := false
+var is_charge := false
+var is_charge_dash := false
+var facing_direction : int = 1
+var dash_direction : int = 0
+var direction
 
 
 var _was_on_floor: bool = false
@@ -31,10 +36,14 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("jump") and velocity.y < 0.0:
 			gravity *= JUMP_HOLD_GRAVITY_SCALE
 		velocity += gravity * delta
+	else:
+		double_jump_used = false
 	
 	
 	#dash and charge dash
-	var direction := Input.get_axis("move_left", "move_right")
+	direction = Input.get_axis("move_left", "move_right")
+	
+	
 	
 	if cooldown_dash > 0.0 :
 		cooldown_dash -= delta
@@ -88,12 +97,15 @@ func _physics_process(delta: float) -> void:
 	
 	
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		animated_sprite_2d.animation = "jump"
-		animated_sprite_2d.offset = Vector2(direction*17,12)
-	elif Input.is_action_just_released("jump") and velocity.y < 0.0:
-		velocity.y *= JUMP_RELEASE_CUT
+	if Input.is_action_just_pressed("jump"):
+		if is_on_floor():
+			jump()
+		elif (not double_jump_used) and double_jump_unlocked:
+			print(double_jump_used)
+			double_jump_used = true
+			jump()
+		elif velocity.y < 0.0:
+			velocity.y *= JUMP_RELEASE_CUT
 	
 	if direction == 1:
 		animated_sprite_2d.flip_h = true
@@ -114,3 +126,8 @@ func _physics_process(delta: float) -> void:
 		
 		
 	_was_on_floor = is_on_floor()
+
+func jump() -> void:
+	velocity.y = JUMP_VELOCITY
+	animated_sprite_2d.animation = "jump"
+	animated_sprite_2d.offset = Vector2(direction*17,12)
