@@ -41,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	#dash and charge dash
+	
 	direction = Input.get_axis("move_left", "move_right")
 	
 	
@@ -85,11 +86,13 @@ func _physics_process(delta: float) -> void:
 		if direction:
 			velocity.x = move_toward(velocity.x, direction * SPEED, SPEED/10)
 			if is_on_floor():
+				animated_sprite_2d.scale = Vector2(0.07,0.07)
 				animated_sprite_2d.animation = "run"
 				animated_sprite_2d.offset.y = 16
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED/10)
 			if is_on_floor():
+				animated_sprite_2d.scale = Vector2(0.07,0.07)
 				animated_sprite_2d.animation = "idle"
 				animated_sprite_2d.offset.y = 1
 	
@@ -118,6 +121,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
+		animated_sprite_2d.scale = Vector2(1,1)
 		animated_sprite_2d.animation = "fall"
 	
 	
@@ -128,5 +132,6 @@ func _physics_process(delta: float) -> void:
 
 func jump() -> void:
 	velocity.y = JUMP_VELOCITY
+	animated_sprite_2d.scale = Vector2(1,1)
 	animated_sprite_2d.animation = "jump"
 	animated_sprite_2d.offset = Vector2(direction*17,12)
