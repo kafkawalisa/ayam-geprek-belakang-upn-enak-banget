@@ -101,7 +101,6 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor():
 			jump()
 		elif (not double_jump_used) and double_jump_unlocked:
-			print(double_jump_used)
 			double_jump_used = true
 			jump()
 		elif velocity.y < 0.0:
