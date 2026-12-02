@@ -13,12 +13,17 @@ const DOUBLE_JUMP_DURATION = 0.2
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
+const WALL_SLIDE_SPEED := 160.0    # 0.0 = full cling, no falling
+const WALL_SLIDE_ACCEL := 4000.0   # how fast you reach slide speed
+const WALL_JUMP_PUSH := 650.0
+const WALL_JUMP_LOCK := 0.15       # seconds of ignored air control
 
-var dash_unlocked := true
-var double_jump_unlocked := true
+var pencil_unlocked := true
+var wings_unlocked := true
+var claws_unlocked := true
 
 var jump_stopped := false
-var double_jump_used := false
+var wings_used := false
 var dash_used := false
 var cooldown_dash := 0.0
 var charge_time := 0.0
@@ -27,30 +32,50 @@ var jump_timer := 0.0
 var is_dash := false
 var is_charge := false
 var is_charge_dash := false
+var is_wall_sliding := false
+var wall_normal := Vector2.ZERO
+var wall_jump_lock := 0.0
 var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
 
 
 var _was_on_floor: bool = false
+var _was_on_wall: bool = false
+
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		var gravity := get_gravity()
-		if Input.is_action_pressed("jump") and velocity.y < 0.0 and not jump_stopped:
-			#print(jump_timer)
-			gravity *= JUMP_HOLD_GRAVITY_SCALE
-		velocity += gravity * delta
-	else:
-		jump_stopped = false
-		double_jump_used = false
-	
-	#dash and charge dash
-	
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction:
 		facing_direction = direction
+	
+	# Add the gravity.
+	if not is_on_floor():
+		var _was_wall_sliding = is_wall_sliding
+		is_wall_sliding = is_pressing_into_wall() and velocity.y >= 0.0
+		if is_wall_sliding:
+			wings_used = false
+			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
+			animated_sprite_2d.offset.x = wall_normal.x*30
+			animated_sprite_2d.animation = "wall_cling"
+		else:
+			if _was_wall_sliding:
+				animated_sprite_2d.scale = Vector2(1,1)
+				animated_sprite_2d.offset = Vector2(0,0)
+				animated_sprite_2d.animation = "fall"
+			var gravity := get_gravity()
+			if Input.is_action_pressed("jump") and velocity.y < 0.0 and not jump_stopped:
+				gravity *= JUMP_HOLD_GRAVITY_SCALE
+			velocity += gravity * delta
+	else:
+		is_wall_sliding = false
+		wall_jump_lock = 0.0
+		jump_stopped = false
+		wings_used = false
+	
+	#dash and charge dash
+	
+	
 	
 	#print(Input.is_action_pressed("dash"), dash_used, is_dash, is_charge)
 	#print(cooldown_dash)
@@ -72,6 +97,7 @@ func _physics_process(delta: float) -> void:
 		if dash_timer <= 0.0 :
 			stop_dash()
 			
+			animated_sprite_2d.offset = Vector2(0,0)
 			animated_sprite_2d.scale = Vector2(1,1)
 			animated_sprite_2d.animation = "fall"
 		
@@ -84,7 +110,7 @@ func _physics_process(delta: float) -> void:
 			start_dash()
 		
 	else:
-		if Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
+		if pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
 			is_charge = true
 			charge_time = 0.0
 			#velocity.y = 0
@@ -97,7 +123,10 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.offset.y = 0
 		# Get the input direction and handle the movement/deceleration.
 		#var direction di taro ke bagian dash
-		if not is_charge:
+		if wall_jump_lock > 0.0:
+			wall_jump_lock -= delta
+			velocity.x = move_toward(velocity.x, 0.0, SPEED * 0.25 * delta)
+		elif not is_charge:
 			if direction:
 				if sign(direction) == sign(velocity.x) and abs(velocity.x) > SPEED and not is_on_floor():
 					velocity.x = move_toward(velocity.x, direction * SPEED, SPEED/50)
@@ -123,16 +152,21 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and not is_charge:
 		if is_on_floor():
 			start_jump()
-		elif (not double_jump_used) and double_jump_unlocked:
-			double_jump_used = true
+		elif is_wall_sliding and claws_unlocked:
+			velocity.x = JUMP_VELOCITY * -wall_normal.x
+			facing_direction = int(wall_normal.x)
+			start_jump()
+		elif (not wings_used) and wings_unlocked:
+			wings_used = true
 			start_jump(true)
 		elif velocity.y < 0.0:
 			velocity.y *= JUMP_RELEASE_CUT
-	
-	if direction == 1:
-		animated_sprite_2d.flip_h = true
-	elif direction == -1:
-		animated_sprite_2d.flip_h = false
+
+	if not is_dash and wall_jump_lock <= 0:
+		if facing_direction == 1:
+			animated_sprite_2d.flip_h = true
+		elif facing_direction == -1:
+			animated_sprite_2d.flip_h = false
 	
 	
 	
@@ -142,6 +176,7 @@ func _physics_process(delta: float) -> void:
 	
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
 		if not is_charge and not is_dash:
+			animated_sprite_2d.offset = Vector2(0,0)
 			animated_sprite_2d.scale = Vector2(1,1)
 			animated_sprite_2d.animation = "fall"
 	
@@ -150,6 +185,8 @@ func _physics_process(delta: float) -> void:
 		
 		
 	_was_on_floor = is_on_floor()
+	_was_on_wall = is_on_wall()
+	print(animated_sprite_2d.offset)
 
 func start_jump(double: bool = false) -> void:
 	stop_dash()
@@ -187,3 +224,29 @@ func start_dash() -> void:
 func stop_dash() -> void:
 	is_dash = false
 	is_charge_dash = false
+
+func wall_jump() -> void:
+	stop_dash()
+	jump_stopped = false
+	wings_used = false
+
+	var push_dir : int = -sign(wall_normal.x)
+	if push_dir == 0:
+		push_dir = -facing_direction
+
+	velocity.x = push_dir * WALL_JUMP_PUSH
+	velocity.y = JUMP_VELOCITY
+	jump_timer = JUMP_DURATION
+	wall_jump_lock = WALL_JUMP_LOCK
+	facing_direction = push_dir
+	is_wall_sliding = false
+
+	animated_sprite_2d.scale = Vector2(1, 1)
+	animated_sprite_2d.play("jump")
+	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
+
+func is_pressing_into_wall() -> bool:
+	if not is_on_wall():
+		return false
+	wall_normal = get_wall_normal()
+	return direction != 0 and sign(direction) == -sign(wall_normal.x)
