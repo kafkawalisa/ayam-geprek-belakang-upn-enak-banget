@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
 	if not is_on_floor():
-		is_wall_sliding = is_pressing_into_wall() and velocity.y >= 0.0
+		is_wall_sliding = not is_dash and is_pressing_into_wall() and velocity.y >= 0.0
 		if is_wall_sliding:
 			facing_direction = int(wall_normal.x)
 			wings_used = false
