@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://b8dbqkq42mwju"]
 
+[ext_resource type="AudioStream" uid="uid://fdvcqxlm4008" path="res://assets/audio/bgm/stage2.mp3" id="1_hx7xp"]
+
 [node name="Floor2" type="Node2D" unique_id=535286422]
+
+[node name="Node" type="Node" parent="." unique_id=432631060]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Node" unique_id=866592314]
+stream = ExtResource("1_hx7xp")
