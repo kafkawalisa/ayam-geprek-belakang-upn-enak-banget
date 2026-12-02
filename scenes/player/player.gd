@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
 			animated_sprite_2d.scale.x = -1
-			animated_sprite_2d.offset.x = wall_normal.x*30
+			animated_sprite_2d.offset.x = -wall_normal.x*30
 			animated_sprite_2d.animation = "wall_cling"
 		else:
 			if _was_wall_sliding:
@@ -214,14 +214,21 @@ func start_dash() -> void:
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH
 	
-	if direction != 0 :
+	if not is_on_floor() and is_pressing_into_wall():
+		# Clinging to a wall: dash away from it.
+		dash_direction = sign(wall_normal.x)
+		if dash_direction == 0:
+			dash_direction = -facing_direction
+	elif direction != 0 :
 		dash_direction = direction
 	else :
 		dash_direction = facing_direction
+	facing_direction = dash_direction
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
 	
 	animated_sprite_2d.scale = Vector2(1, 1)
+	animated_sprite_2d.flip_h = dash_direction == 1
 	animated_sprite_2d.animation = "dash"
 	animated_sprite_2d.offset.y = 0
 
