@@ -33,6 +33,7 @@ var is_dash := false
 var is_charge := false
 var is_charge_dash := false
 var is_wall_sliding := false
+var is_wall_charge := false
 var wall_normal := Vector2.ZERO
 var wall_jump_lock := 0.0
 var facing_direction : int = -1
@@ -47,7 +48,7 @@ var _was_wall_sliding: bool = false
 
 func _physics_process(delta: float) -> void:
 	direction = sign(Input.get_axis("move_left", "move_right"))
-	if direction:
+	if direction and not is_wall_charge:
 		facing_direction = direction
 	
 	# Add the gravity.
@@ -116,15 +117,22 @@ func _physics_process(delta: float) -> void:
 		if pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
 			is_charge = true
 			charge_time = 0.0
+			is_wall_charge = not is_on_floor() and (is_wall_sliding or _was_wall_sliding)
 			#velocity.y = 0
 			
 			animated_sprite_2d.scale = Vector2(1, 1)
 			if is_on_floor():
 				animated_sprite_2d.animation = "charge"
 			else:
-				if _was_wall_sliding:
+				if is_wall_charge:
 					is_wall_sliding = false
-					facing_direction = -facing_direction
+					_was_wall_sliding = false
+					var away_dir : int = sign(wall_normal.x)
+					if away_dir == 0:
+						away_dir = -facing_direction
+					facing_direction = away_dir
+					animated_sprite_2d.offset = Vector2(0, 0)
+					animated_sprite_2d.flip_h = facing_direction == 1
 				animated_sprite_2d.animation = "charge_air"
 			animated_sprite_2d.offset.y = 0
 		# Get the input direction and handle the movement/deceleration.
@@ -214,7 +222,7 @@ func start_dash() -> void:
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH
 	
-	if not is_on_floor() and is_pressing_into_wall():
+	if is_wall_charge or (not is_on_floor() and is_pressing_into_wall()):
 		# Clinging to a wall: dash away from it.
 		dash_direction = sign(wall_normal.x)
 		if dash_direction == 0:
@@ -223,6 +231,7 @@ func start_dash() -> void:
 		dash_direction = direction
 	else :
 		dash_direction = facing_direction
+	is_wall_charge = false
 	facing_direction = dash_direction
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
