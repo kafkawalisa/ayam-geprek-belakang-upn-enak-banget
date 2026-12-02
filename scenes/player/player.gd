@@ -13,6 +13,7 @@ const DOUBLE_JUMP_DURATION = 0.2
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
+const GROUND_JUMP_COYOTE := 0.1        # grace window to jump after walking off a ledge
 const WALL_SLIDE_SPEED := 160.0        # 0.0 = full cling, no falling
 const WALL_SLIDE_ACCEL := 4000.0       # how fast you reach slide speed
 const WALL_JUMP_PUSH := 650.0
@@ -36,6 +37,7 @@ var is_charge_dash := false
 var is_wall_sliding := false
 var is_wall_charge := false
 var wall_coyote_timer := 0.0
+var ground_coyote_timer := 0.0
 var wall_normal := Vector2.ZERO
 var wall_jump_lock := 0.0
 var facing_direction : int = -1
@@ -52,6 +54,11 @@ func _physics_process(delta: float) -> void:
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction and not is_wall_charge:
 		facing_direction = direction
+	
+	if is_on_floor():
+		ground_coyote_timer = GROUND_JUMP_COYOTE
+	elif ground_coyote_timer > 0.0:
+		ground_coyote_timer = max(ground_coyote_timer - delta, 0.0)
 	
 	# Remember the last wall touch so jumping right after letting go still counts as a wall jump.
 	if not is_on_floor() and is_on_wall() and not is_dash and not is_charge:
@@ -176,7 +183,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and not is_charge:
 		if is_on_floor():
 			start_jump()
-		elif claws_unlocked and (is_wall_sliding or wall_coyote_timer > 0.0):
+		elif is_wall_sliding and claws_unlocked:
+			wall_jump()
+		elif ground_coyote_timer > 0.0:
+			start_jump()
+		elif claws_unlocked and wall_coyote_timer > 0.0:
 			wall_jump()
 		elif (not wings_used) and wings_unlocked:
 			wings_used = true
@@ -214,6 +225,7 @@ func start_jump(double: bool = false) -> void:
 	stop_dash()
 	jump_stopped = false
 	wall_coyote_timer = 0.0
+	ground_coyote_timer = 0.0
 	velocity.y = JUMP_VELOCITY
 	if double:
 		jump_timer = DOUBLE_JUMP_DURATION
@@ -244,6 +256,7 @@ func start_dash() -> void:
 		dash_direction = facing_direction
 	is_wall_charge = false
 	wall_coyote_timer = 0.0
+	ground_coyote_timer = 0.0
 	facing_direction = dash_direction
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
@@ -273,6 +286,7 @@ func wall_jump() -> void:
 	facing_direction = push_dir
 	is_wall_sliding = false
 	wall_coyote_timer = 0.0
+	ground_coyote_timer = 0.0
 
 	animated_sprite_2d.flip_h = push_dir == 1
 	animated_sprite_2d.scale = Vector2(1, 1)
