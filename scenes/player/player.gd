@@ -219,7 +219,6 @@ func _physics_process(delta: float) -> void:
 	if not is_charge: _was_wall_sliding = is_wall_sliding
 	_was_on_floor = is_on_floor()
 	_was_on_wall = is_on_wall()
-	print(Vector2(direction, facing_direction))
 
 func start_jump(double: bool = false) -> void:
 	stop_dash()
