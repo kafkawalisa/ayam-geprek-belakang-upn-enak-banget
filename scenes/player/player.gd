@@ -5,7 +5,7 @@ extends CharacterBody2D
 const SPEED = 450.0
 const DASH_SPEED = 1350.0 
 const MIN_CHARGE_TIME = 2.0
-const COOLDOWN_DASH = 2.0
+const COOLDOWN_DASH = 1.0
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
@@ -21,7 +21,7 @@ var dash_timer := 0.0
 var is_dash := false
 var is_charge := false
 var is_charge_dash := false
-var facing_direction : int = 1
+var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
 
@@ -29,7 +29,6 @@ var direction
 var _was_on_floor: bool = false
 
 func _physics_process(delta: float) -> void:
-	
 	# Add the gravity.
 	if not is_on_floor():
 		var gravity := get_gravity()
@@ -39,11 +38,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		double_jump_used = false
 	
-	
 	#dash and charge dash
 	
-	direction = Input.get_axis("move_left", "move_right")
-	
+	direction = sign(Input.get_axis("move_left", "move_right"))
+	if direction:
+		facing_direction = direction
 	
 	
 	if cooldown_dash > 0.0 :
@@ -61,6 +60,7 @@ func _physics_process(delta: float) -> void:
 		
 	elif is_charge :
 		velocity.x = move_toward(velocity.x, 0, SPEED/10)
+		velocity.y = 0.0
 		if Input.is_action_pressed("dash"):
 			charge_time = min(charge_time + delta, MIN_CHARGE_TIME)
 		else :
@@ -74,12 +74,12 @@ func _physics_process(delta: float) -> void:
 				dash_direction = facing_direction
 			is_charge_dash = charge_time >= MIN_CHARGE_TIME
 			velocity.x = dash_direction * DASH_SPEED
-			velocity.y = 0.0
 		
 	else:
 		if Input.is_action_just_pressed("dash") and cooldown_dash <= 0.0 and not is_dash and not is_charge:
 			is_charge = true
 			charge_time = 0.0
+			velocity.y = 0
 		# Get the input direction and handle the movement/deceleration.
 		#var direction di taro ke bagian dash
 		
@@ -133,5 +133,7 @@ func _physics_process(delta: float) -> void:
 func jump() -> void:
 	velocity.y = JUMP_VELOCITY
 	animated_sprite_2d.scale = Vector2(1,1)
-	animated_sprite_2d.animation = "jump"
+	#animated_sprite_2d.animation = "jump"
+	animated_sprite_2d.stop()
+	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(direction*17,12)

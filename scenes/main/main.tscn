@@ -4,7 +4,3 @@
 
 [node name="Main" type="Node2D" unique_id=1346585728]
 script = ExtResource("1_k2fmo")
-
-[node name="WorldContainer" type="Node2D" parent="." unique_id=1989528180]
-
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=640196068]
