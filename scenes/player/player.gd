@@ -42,6 +42,7 @@ var direction
 
 var _was_on_floor: bool = false
 var _was_on_wall: bool = false
+var _was_wall_sliding: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -51,11 +52,12 @@ func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
 	if not is_on_floor():
-		var _was_wall_sliding = is_wall_sliding
 		is_wall_sliding = is_pressing_into_wall() and velocity.y >= 0.0
 		if is_wall_sliding:
+			facing_direction = int(wall_normal.x)
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
+			animated_sprite_2d.scale.x = -1
 			animated_sprite_2d.offset.x = wall_normal.x*30
 			animated_sprite_2d.animation = "wall_cling"
 		else:
@@ -120,6 +122,9 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				animated_sprite_2d.animation = "charge"
 			else:
+				if _was_wall_sliding:
+					is_wall_sliding = false
+					facing_direction = -facing_direction
 				animated_sprite_2d.animation = "charge_air"
 			animated_sprite_2d.offset.y = 0
 		# Get the input direction and handle the movement/deceleration.
@@ -182,9 +187,10 @@ func _physics_process(delta: float) -> void:
 	
 		
 		
-		
+	if not is_charge: _was_wall_sliding = is_wall_sliding
 	_was_on_floor = is_on_floor()
 	_was_on_wall = is_on_wall()
+	print(Vector2(direction, facing_direction))
 
 func start_jump(double: bool = false) -> void:
 	stop_dash()
@@ -245,7 +251,7 @@ func wall_jump() -> void:
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
 
 func is_pressing_into_wall() -> bool:
-	if not is_on_wall():
+	if not is_on_wall() or is_charge:
 		return false
 	wall_normal = get_wall_normal()
 	return direction != 0 and sign(direction) == -sign(wall_normal.x)

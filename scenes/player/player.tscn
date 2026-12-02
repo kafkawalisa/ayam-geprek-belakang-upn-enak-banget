@@ -909,7 +909,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
-size = Vector2(62.745102, 173.33333)
+size = Vector2(62.745102, 156.66666)
 
 [node name="Player" type="CharacterBody2D" unique_id=1797462761]
 scale = Vector2(0.3, 0.3)
@@ -919,10 +919,10 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625311073]
 scale = Vector2(0.07, 0.07)
 sprite_frames = SubResource("SpriteFrames_k48uh")
-animation = &"wall_cling"
+animation = &"idle"
 autoplay = "idle"
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=14576473]
-position = Vector2(0, 6.6666656)
+position = Vector2(0, 14.999998)
 shape = SubResource("RectangleShape2D_k48uh")
