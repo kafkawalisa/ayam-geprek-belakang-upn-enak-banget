@@ -228,7 +228,7 @@ func wall_jump() -> void:
 	jump_stopped = false
 	wings_used = false
 
-	var push_dir : int = -sign(wall_normal.x)
+	var push_dir : int = sign(wall_normal.x)
 	if push_dir == 0:
 		push_dir = -facing_direction
 
