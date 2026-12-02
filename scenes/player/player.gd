@@ -9,6 +9,7 @@ const DASH_DURATION = 0.3
 #const COOLDOWN_CHARGE = 1.0
 const COOLDOWN_DASH = 1.0 + DASH_DURATION
 const JUMP_DURATION = 0.4
+const DOUBLE_JUMP_DURATION = 0.2
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
@@ -38,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		var gravity := get_gravity()
 		if Input.is_action_pressed("jump") and velocity.y < 0.0 and not jump_stopped:
-			print(jump_timer)
+			#print(jump_timer)
 			gravity *= JUMP_HOLD_GRAVITY_SCALE
 		velocity += gravity * delta
 	else:
@@ -124,7 +125,7 @@ func _physics_process(delta: float) -> void:
 			start_jump()
 		elif (not double_jump_used) and double_jump_unlocked:
 			double_jump_used = true
-			start_jump()
+			start_jump(true)
 		elif velocity.y < 0.0:
 			velocity.y *= JUMP_RELEASE_CUT
 	
@@ -150,11 +151,15 @@ func _physics_process(delta: float) -> void:
 		
 	_was_on_floor = is_on_floor()
 
-func start_jump() -> void:
+func start_jump(double: bool = false) -> void:
 	stop_dash()
 	jump_stopped = false
-	jump_timer = JUMP_DURATION
 	velocity.y = JUMP_VELOCITY
+	if double:
+		jump_timer = DOUBLE_JUMP_DURATION
+	else:
+		jump_timer = JUMP_DURATION
+	
 	animated_sprite_2d.scale = Vector2(1,1)
 	#animated_sprite_2d.animation = "jump"
 	animated_sprite_2d.stop()
