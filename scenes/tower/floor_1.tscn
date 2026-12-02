@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_lir3x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
-size = Vector2(84, 1083)
+size = Vector2(92, 1181)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
 size = Vector2(1184.5, 70)
