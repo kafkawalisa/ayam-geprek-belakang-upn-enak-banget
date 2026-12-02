@@ -13,10 +13,10 @@ const DOUBLE_JUMP_DURATION = 0.2
 const JUMP_VELOCITY = -800.0
 const JUMP_HOLD_GRAVITY_SCALE := 0.2   # lower = higher/floatier held jump
 const JUMP_RELEASE_CUT := 0.5          # lower = shorter tap jump
-const WALL_SLIDE_SPEED := 160.0    # 0.0 = full cling, no falling
-const WALL_SLIDE_ACCEL := 4000.0   # how fast you reach slide speed
+const WALL_SLIDE_SPEED := 160.0        # 0.0 = full cling, no falling
+const WALL_SLIDE_ACCEL := 4000.0       # how fast you reach slide speed
 const WALL_JUMP_PUSH := 650.0
-const WALL_JUMP_LOCK := 0.15       # seconds of ignored air control
+const WALL_JUMP_LOCK := 0.15           # seconds of ignored air control
 
 var pencil_unlocked := true
 var wings_unlocked := true
@@ -72,6 +72,7 @@ func _physics_process(delta: float) -> void:
 		wall_jump_lock = 0.0
 		jump_stopped = false
 		wings_used = false
+		animated_sprite_2d.offset.x = 0.0
 	
 	#dash and charge dash
 	
@@ -153,9 +154,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor():
 			start_jump()
 		elif is_wall_sliding and claws_unlocked:
-			velocity.x = JUMP_VELOCITY * -wall_normal.x
-			facing_direction = int(wall_normal.x)
-			start_jump()
+			wall_jump()
 		elif (not wings_used) and wings_unlocked:
 			wings_used = true
 			start_jump(true)
@@ -186,7 +185,6 @@ func _physics_process(delta: float) -> void:
 		
 	_was_on_floor = is_on_floor()
 	_was_on_wall = is_on_wall()
-	print(animated_sprite_2d.offset)
 
 func start_jump(double: bool = false) -> void:
 	stop_dash()
@@ -241,6 +239,7 @@ func wall_jump() -> void:
 	facing_direction = push_dir
 	is_wall_sliding = false
 
+	animated_sprite_2d.flip_h = push_dir == 1
 	animated_sprite_2d.scale = Vector2(1, 1)
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
