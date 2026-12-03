@@ -3,38 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://co5hexhmnhpbo" path="res://icon.svg" id="1_hx7xp"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_rkkhm"]
-[ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="4_rkkhm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_431ro"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
-size = Vector2(92, 1181)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
-size = Vector2(1184.5, 70)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkc0e"]
-size = Vector2(1243, 54)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1fji"]
-size = Vector2(88, 1068)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkouu"]
-size = Vector2(265, 52)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y27at"]
-size = Vector2(341, 59)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqf1e"]
-size = Vector2(167, 62)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtw3u"]
-size = Vector2(330, 60)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6jpb"]
-size = Vector2(470, 62)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_37g24"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3p4ft"]
 
@@ -123,6 +93,7 @@ entry_id = &"test2"
 position = Vector2(1750.9999, 1267.0001)
 scale = Vector2(16.4755, 2.8361387)
 script = ExtResource("3_rkkhm")
+direction = 3
 target_room = &"floor_1"
 target_entry = &"from_above"
 

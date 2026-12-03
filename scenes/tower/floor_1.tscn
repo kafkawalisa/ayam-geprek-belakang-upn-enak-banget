@@ -92,6 +92,7 @@ entry_id = &"from_above"
 position = Vector2(384, -28)
 scale = Vector2(12.999987, 2.7710605)
 script = ExtResource("3_w22lx")
+direction = 2
 target_room = &"floor_2"
 target_entry = &"test2"
 
