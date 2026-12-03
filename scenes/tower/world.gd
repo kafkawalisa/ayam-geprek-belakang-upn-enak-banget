@@ -2,11 +2,14 @@ extends Node2D
 
 const TRANSITION_TIME := 0.15
 
+const ROOMS := {
+	&"floor_1": preload("res://scenes/tower/floor_1.tscn"),
+	&"floor_2": preload("res://scenes/tower/floor_2.tscn"),
+}
+
 @onready var world_container: Node2D = $WorldContainer
 @onready var ui_layer: CanvasLayer = $UILayer
 @onready var player: Player = $WorldContainer/Player
-
-const floor_1 = preload("res://scenes/tower/floor_1.tscn")
 
 var current_room: Node2D
 var is_transitioning := false
@@ -22,10 +25,10 @@ func _ready() -> void:
 	fade.modulate.a = 0.0
 	ui_layer.add_child(fade)
 
-	change_room(floor_1, &"start")
+	change_room(&"floor_1", &"start")
 
-func change_room(room_scene: PackedScene, entry: StringName) -> void:
-	if is_transitioning or room_scene == null:
+func change_room(room_id: StringName, entry: StringName) -> void:
+	if is_transitioning or not ROOMS.has(room_id):
 		return
 	is_transitioning = true
 	player.set_physics_process(false)
@@ -36,16 +39,18 @@ func change_room(room_scene: PackedScene, entry: StringName) -> void:
 
 	if current_room:
 		current_room.queue_free()
-	current_room = room_scene.instantiate()
+	current_room = (ROOMS[room_id] as PackedScene).instantiate()
 	world_container.add_child(current_room)
 
 	# Spawn the player at the matching entry marker in the new room.
+	var found_entry := false
 	for marker in current_room.find_children("*", "EntryPoint", true, true):
 		if marker.entry_id == entry:
 			player.global_position = marker.global_position
+			found_entry = true
 			break
-		else:
-			push_warning("No EntryPoint '%s' in %s" % [entry, current_room.name])
+	if not found_entry:
+		push_warning("No EntryPoint '%s' in %s" % [entry, current_room.name])
 
 	player.velocity = Vector2.ZERO
 

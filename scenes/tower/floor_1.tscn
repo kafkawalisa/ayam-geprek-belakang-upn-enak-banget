@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="1_ifvbc"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_ifvbc"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_w22lx"]
-[ext_resource type="PackedScene" uid="uid://b8dbqkq42mwju" path="res://scenes/tower/floor_2.tscn" id="4_wd2ie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 size = Vector2(92, 1181)
@@ -37,6 +36,7 @@ size = Vector2(470, 62)
 [node name="Floor1" type="Node2D" unique_id=1346585728]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
+z_index = -10
 position = Vector2(960, 540)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=661771856]
@@ -83,11 +83,16 @@ position = Vector2(1319, 922)
 script = ExtResource("2_ifvbc")
 entry_id = &"start"
 
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=507290514]
+position = Vector2(414, 219)
+script = ExtResource("2_ifvbc")
+entry_id = &"from_above"
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
 position = Vector2(384, -28)
 scale = Vector2(12.999987, 2.7710605)
 script = ExtResource("3_w22lx")
-target_room = ExtResource("4_wd2ie")
+target_room = &"floor_2"
 target_entry = &"test2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]

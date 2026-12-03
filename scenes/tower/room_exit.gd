@@ -1,7 +1,8 @@
 class_name RoomExit
 extends Area2D
 
-@export var target_room: PackedScene
+# Room id matching a key in world.gd's ROOMS dictionary.
+@export var target_room: StringName
 @export var target_entry: StringName = &"default"
 
 func _ready() -> void:
