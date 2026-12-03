@@ -34,6 +34,7 @@ func _physics_process(delta: float) -> void:
 		move()
 	move_and_slide()
 	
+	#get player collider
 	if ray_cast_player.is_colliding():
 		var collider = ray_cast_player.get_collider()
 		
@@ -45,6 +46,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		is_chase = false
 	
+	#chase player
 	if  is_chase and player != null:
 		var dir_to_player = player.global_position.x - global_position.x
 		if abs(dir_to_player) > 5.0:
@@ -60,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	
 func flip_direction(new_dir:int) -> void:
 	direction = new_dir
-	sprite.flip_h = (direction < 0)
+	sprite.flip_h = (direction > 0)
 	ray_cast_floor.position.x = abs(ray_cast_floor.position.x) * direction
 
 func move():
