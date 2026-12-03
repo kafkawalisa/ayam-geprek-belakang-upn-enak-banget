@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dm7gqgqbbeejm"]
 
 [ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="1_ifvbc"]
-[ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_lir3x"]
+[ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_ifvbc"]
+[ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_w22lx"]
+[ext_resource type="PackedScene" uid="uid://b8dbqkq42mwju" path="res://scenes/tower/floor_2.tscn" id="4_wd2ie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 size = Vector2(92, 1181)
@@ -29,6 +31,8 @@ size = Vector2(330, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c6jpb"]
 size = Vector2(470, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37g24"]
 
 [node name="Floor1" type="Node2D" unique_id=1346585728]
 
@@ -74,6 +78,17 @@ shape = SubResource("RectangleShape2D_jtw3u")
 position = Vector2(-457, -203)
 shape = SubResource("RectangleShape2D_c6jpb")
 
-[node name="Player" parent="." unique_id=1797462761 instance=ExtResource("2_lir3x")]
-position = Vector2(1337, 906)
-scale = Vector2(1, 1)
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
+position = Vector2(1319, 922)
+script = ExtResource("2_ifvbc")
+entry_id = &"start"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
+position = Vector2(384, -28)
+scale = Vector2(12.999987, 2.7710605)
+script = ExtResource("3_w22lx")
+target_room = ExtResource("4_wd2ie")
+target_entry = &"test2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]
+shape = SubResource("RectangleShape2D_37g24")

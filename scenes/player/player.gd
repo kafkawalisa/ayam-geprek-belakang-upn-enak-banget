@@ -204,7 +204,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	
-	#print(velocity)
+	print(position)
 	move_and_slide()
 	
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:

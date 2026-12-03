@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b8dbqkq42mwju"]
 
 [ext_resource type="Texture2D" uid="uid://co5hexhmnhpbo" path="res://icon.svg" id="1_hx7xp"]
+[ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_431ro"]
 
@@ -9,7 +10,7 @@
 [node name="Node2D" type="Node2D" parent="." unique_id=552185592]
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Node2D" unique_id=984347647]
-position = Vector2(973, 1086)
+position = Vector2(216, 1086)
 scale = Vector2(137.88545, 4.529483)
 metadata/_edit_group_ = true
 
@@ -79,3 +80,8 @@ shape = SubResource("RectangleShape2D_431ro")
 [node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D7" unique_id=1486456989]
 scale = Vector2(0.157, 0.157)
 texture = ExtResource("1_hx7xp")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
+position = Vector2(1550, 884)
+script = ExtResource("2_431ro")
+entry_id = &"test2"
