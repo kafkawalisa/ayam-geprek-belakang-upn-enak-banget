@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c042osmiqc2ed"]
 
-[ext_resource type="Texture2D" uid="uid://bwe306d1k1nmu" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
+[ext_resource type="Texture2D" uid="uid://bqsspg7mv3s4v" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
 [ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://assets/creatures/realism/creature.gd" id="1_rk6yh"]
 [ext_resource type="Script" uid="uid://b0k3sk6abdmsv" path="res://assets/creatures/realism/follow_movement.gd" id="3_eecoi"]
 
@@ -14,16 +14,18 @@ radius = 257.49756
 script = ExtResource("1_rk6yh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=418540771]
-scale = Vector2(0.060874995, 0.058845546)
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("1_2e0h4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=546266790]
 position = Vector2(-1.5, 10)
+scale = Vector2(1.225, 1.225)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="FollowArea" type="Area2D" parent="." unique_id=1999873244]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FollowArea" unique_id=2447812]
+scale = Vector2(1.2, 1.2)
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="follow_movement" type="Node" parent="." unique_id=1274880874]
