@@ -8,8 +8,11 @@ class_name  creature
 
 
 const SPEED = 100
+const DASH_SPEED = 1000
 const JUMP_VELOCITY = -400.0
 const gravity = 900
+const DASH_DURATION = 0.3
+const COOLDOWN_DASH = 4 + DASH_DURATION
 
 var is_roaming: bool = true #idle movement
 var dir: Vector2 = Vector2.RIGHT
@@ -19,20 +22,28 @@ var dead: bool = false
 var health = 100
 var damage_to_deal = 1
 var player: Player = null
+var is_dash := false
+var dash_timer := 0.0
+var cooldown_dash := 0.0
+var dash_used := false
+
+
+
 
 
 
 
 func _physics_process(delta: float) -> void:
 	
-	
-	# Add the gravity.
+		# Add the gravity.
 	if not is_on_floor():
 		velocity.y += gravity * delta
 		velocity.x = 0
 	else:
 		move()
 	move_and_slide()
+	
+	
 	
 	if ray_cast_player.is_colliding():
 		var collider = ray_cast_player.get_collider()
@@ -54,6 +65,23 @@ func _physics_process(delta: float) -> void:
 		if ray_cast_floor.is_colliding() and not is_on_wall():
 			velocity.x = direction * SPEED
 		
+		#dash to player
+		if cooldown_dash > 0.0:
+			cooldown_dash -= delta
+			if cooldown_dash <= 0.0:
+				dash_used = false
+			
+		if is_dash:
+			dash_timer -= delta
+			velocity.x = direction * DASH_SPEED
+			velocity.y = 0.0
+			
+			if dash_timer <= 0.0:
+				is_dash = false
+		
+		if cooldown_dash <= 0.0 and not dash_used:
+			start_dash()
+		
 		
 		ray_cast_player.target_position = to_local(player.global_position)
 	
@@ -72,6 +100,12 @@ func move():
 		is_roaming = true
 	elif dead:
 		velocity.x = 0
+
+func start_dash() -> void:
+	dash_used = true
+	is_dash = true
+	dash_timer = DASH_DURATION
+	cooldown_dash = COOLDOWN_DASH
 
 func _on_direction_timer_timeout() -> void:
 	$DirectionTimer.wait_time = 3
