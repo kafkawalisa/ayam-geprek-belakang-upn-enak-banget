@@ -91,12 +91,12 @@ func _physics_process(delta: float) -> void:
 			facing_direction = int(wall_normal.x)
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
-			animated_sprite_2d.scale.x = -1
+			animated_sprite_2d.scale = Vector2(-1,1)
 			animated_sprite_2d.offset.x = -wall_normal.x*30
 			animated_sprite_2d.animation = "wall_cling"
 		else:
 			if _was_wall_sliding:
-				animated_sprite_2d.scale = Vector2(1,1)
+				animated_sprite_2d.scale = Vector2(0.07,0.07)
 				animated_sprite_2d.offset = Vector2(0,0)
 				animated_sprite_2d.animation = "fall"
 			var gravity := get_gravity()
@@ -136,7 +136,7 @@ func _physics_process(delta: float) -> void:
 			stop_dash()
 			
 			animated_sprite_2d.offset = Vector2(0,0)
-			animated_sprite_2d.scale = Vector2(1,1)
+			animated_sprite_2d.scale = Vector2(0.07,0.07)
 			animated_sprite_2d.animation = "fall"
 		
 	elif is_charge :
@@ -185,13 +185,13 @@ func _physics_process(delta: float) -> void:
 				if is_on_floor():
 					animated_sprite_2d.scale = Vector2(0.07,0.07)
 					animated_sprite_2d.animation = "run"
-					animated_sprite_2d.offset.y = 16
+					animated_sprite_2d.offset.y = -38.13
 			else:
 				velocity.x = move_toward(velocity.x, 0, SPEED/10)
 				if is_on_floor():
-					animated_sprite_2d.scale = Vector2(0.07,0.07)
+					animated_sprite_2d.scale = Vector2(0.1,0.1)
 					animated_sprite_2d.animation = "idle"
-					animated_sprite_2d.offset.y = 1
+					animated_sprite_2d.offset.y = -54.33
 	
 	
 	
@@ -227,7 +227,7 @@ func _physics_process(delta: float) -> void:
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
 		if not is_charge and not is_dash:
 			animated_sprite_2d.offset = Vector2(0,0)
-			animated_sprite_2d.scale = Vector2(1,1)
+			#animated_sprite_2d.scale = Vector2(1,1)
 			animated_sprite_2d.animation = "fall"
 	
 	
@@ -248,7 +248,7 @@ func start_jump(double: bool = false) -> void:
 	else:
 		jump_timer = JUMP_DURATION
 	
-	animated_sprite_2d.scale = Vector2(1,1)
+	animated_sprite_2d.scale = Vector2(0.07,0.07)
 	#animated_sprite_2d.animation = "jump"
 	animated_sprite_2d.stop()
 	animated_sprite_2d.play("jump")
@@ -277,10 +277,10 @@ func start_dash() -> void:
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
 	
-	animated_sprite_2d.scale = Vector2(1, 1)
+	animated_sprite_2d.scale = Vector2(0.125, 0.125)
 	animated_sprite_2d.flip_h = dash_direction == 1
 	animated_sprite_2d.animation = "dash"
-	animated_sprite_2d.offset.y = 0
+	animated_sprite_2d.offset.y = 238.0
 
 func stop_dash() -> void:
 	is_dash = false
@@ -305,7 +305,7 @@ func wall_jump() -> void:
 	ground_coyote_timer = 0.0
 
 	animated_sprite_2d.flip_h = push_dir == 1
-	animated_sprite_2d.scale = Vector2(1, 1)
+	animated_sprite_2d.scale = Vector2(0.07, 0.07)
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
 
