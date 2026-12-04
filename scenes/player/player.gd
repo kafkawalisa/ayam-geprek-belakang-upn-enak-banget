@@ -50,6 +50,22 @@ var _was_on_wall: bool = false
 var _was_wall_sliding: bool = false
 
 
+# The body still moves only in _physics_process (60 TPS). The sprite is drawn
+# ahead by the unused part of the current tick so it doesn't lag the camera.
+func _process(_delta: float) -> void:
+	animated_sprite_2d.global_position = get_visual_position()
+
+func get_visual_position() -> Vector2:
+	var ahead := Engine.get_physics_interpolation_fraction() / float(Engine.physics_ticks_per_second)
+	var predicted := velocity
+	# Don't predict through a floor or wall; that's where extrapolation snaps
+	# back hardest on the next physics tick.
+	if is_on_floor() and predicted.y > 0.0:
+		predicted.y = 0.0
+	if is_on_wall():
+		predicted = predicted.slide(get_wall_normal())
+	return global_position + predicted * ahead
+
 func _physics_process(delta: float) -> void:
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction and not is_wall_charge:

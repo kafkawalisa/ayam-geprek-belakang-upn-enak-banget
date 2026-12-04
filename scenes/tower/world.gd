@@ -19,14 +19,10 @@ const ROOMS := {
 	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
 }
 
-# Room size in world pixels. A room exactly one screen big keeps the camera
-# locked; anything larger scrolls, clamped to the room edges.
-# Change FLOOR_3_SIZE to make that room wider or narrower.
-const FLOOR_3_SIZE := Vector2(SCREEN_SIZE.x * 2, SCREEN_SIZE.y)
 const ROOM_SIZES := {
 	&"floor_1": SCREEN_SIZE,
 	&"floor_2": SCREEN_SIZE,
-	&"floor_3": FLOOR_3_SIZE,
+	&"floor_3": Vector2(4647.0, SCREEN_SIZE.y),
 }
 
 @onready var camera: Camera2D = $Camera2D
@@ -46,7 +42,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_transitioning or current_room == null:
 		return
-	var target := _camera_target(current_room.position, _room_size, player.global_position)
+	var target := _camera_target(current_room.position, _room_size, player.get_visual_position())
 	camera.position = camera.position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
 
 func change_room(room_id: StringName, entry: StringName, direction: int = -1) -> void:
@@ -87,7 +83,7 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 
 	# Directional transition: pan to a position that shows the player inside the
 	# new room. The player keeps moving; their world position is already right.
-	var camera_target := _camera_target(next_pos, next_size, player.global_position)
+	var camera_target := _camera_target(next_pos, next_size, player.get_visual_position())
 	var tween := create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(camera, "position", camera_target, TRANSITION_TIME)
