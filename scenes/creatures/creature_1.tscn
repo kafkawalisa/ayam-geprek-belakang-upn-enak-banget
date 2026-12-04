@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c042osmiqc2ed"]
+
+[ext_resource type="Texture2D" uid="uid://bqsspg7mv3s4v" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
+[ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/creatures/creature.gd" id="1_rk6yh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(41, 138)
+
+[node name="Creature1" type="CharacterBody2D" unique_id=401367502]
+script = ExtResource("1_rk6yh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=418540771]
+scale = Vector2(0.060874995, 0.058845546)
+texture = ExtResource("1_2e0h4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=546266790]
+position = Vector2(-1.5, 10)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="DirectionTimer" type="Timer" parent="." unique_id=1133853724]
+autostart = true
+
+[node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=720166030 groups=["player"]]
+target_position = Vector2(-300, 0)
+
+[node name="RayCastFloor" type="RayCast2D" parent="." unique_id=113147574 groups=["player"]]
+target_position = Vector2(0, 100)
+
+[connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://eeg7xtl4elsm"]
 
-[ext_resource type="PackedScene" uid="uid://c042osmiqc2ed" path="res://assets/creatures/realism/creature_1.tscn" id="1_wvbiq"]
+[ext_resource type="PackedScene" uid="uid://c042osmiqc2ed" path="res://scenes/creatures/creature_1.tscn" id="1_wvbiq"]
 [ext_resource type="Texture2D" uid="uid://bf3s77ejqic" path="res://assets/player/dash/buttonBlue.png" id="2_ikt0j"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="3_jsg5w"]
 
@@ -10,7 +10,7 @@ size = Vector2(1940, 35)
 [node name="BaseCreature" type="Node2D" unique_id=613563469]
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("1_wvbiq")]
-position = Vector2(908, 867)
+position = Vector2(914, 846)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=391808148]
 
@@ -26,4 +26,4 @@ offset_bottom = 1101.0
 texture = ExtResource("2_ikt0j")
 
 [node name="Player" parent="." unique_id=1797462761 instance=ExtResource("3_jsg5w")]
-position = Vector2(248, 859)
+position = Vector2(471, 912)
