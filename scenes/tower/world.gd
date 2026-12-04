@@ -14,6 +14,7 @@ const EXIT_DIRECTIONS := {
 const ROOMS := {
 	&"floor_1": preload("res://scenes/tower/floor_1.tscn"),
 	&"floor_2": preload("res://scenes/tower/floor_2.tscn"),
+	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
 }
 
 @onready var camera: Camera2D = $Camera2D
@@ -37,7 +38,12 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 	if EXIT_DIRECTIONS.has(direction):
 		var dir: Vector2 = EXIT_DIRECTIONS[direction]
 		offset = Vector2(dir.x * SCREEN_SIZE.x, dir.y * SCREEN_SIZE.y)
-	next_room.position = offset
+
+	# Rooms live at permanent world slots. The player is already at the right
+	# world position after walking through the seam, so nothing gets teleported
+	# at the end of the transition.
+	var base := current_room.position if current_room else Vector2.ZERO
+	next_room.position = base + offset
 	world_container.add_child(next_room)
 
 	# The outgoing room's collision would block the player at the seam.
@@ -50,18 +56,17 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 	if offset == Vector2.ZERO:
 		player.global_position = _find_spawn(next_room, entry)
 		player.velocity = Vector2.ZERO
-		_finish_room_swap(next_room, offset)
+		_finish_room_swap(next_room)
 		return
 
-	# Directional transition: the player keeps moving, and their world position
-	# is already correct relative to the adjacent room. Just pan the camera.
-	var camera_home := camera.position
+	# Directional transition: pan the camera to the next room. The player keeps
+	# moving, and their world position is already correct in the adjacent room.
 	var tween := create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUAD)
-	tween.tween_property(camera, "position", camera_home + offset, TRANSITION_TIME)
+	tween.tween_property(camera, "position", camera.position + offset, TRANSITION_TIME)
 	await tween.finished
 
-	_finish_room_swap(next_room, offset)
+	_finish_room_swap(next_room)
 
 func _find_spawn(room: Node2D, entry: StringName) -> Vector2:
 	for marker in room.find_children("*", "EntryPoint", true, true):
@@ -70,16 +75,10 @@ func _find_spawn(room: Node2D, entry: StringName) -> Vector2:
 	push_warning("No EntryPoint '%s' in %s" % [entry, room.name])
 	return Vector2.ZERO
 
-func _finish_room_swap(next_room: Node2D, offset: Vector2) -> void:
+func _finish_room_swap(next_room: Node2D) -> void:
 	if current_room:
-		current_room.visible = false # avoid a one-frame overlap at the origin
+		current_room.visible = false
 		current_room.queue_free()
-
-	next_room.position = Vector2.ZERO
-	camera.position -= offset
-	# Shift the player with the room so their on-screen position never changes.
-	# Velocity and all ability state are untouched.
-	player.global_position -= offset
 
 	current_room = next_room
 	is_transitioning = false

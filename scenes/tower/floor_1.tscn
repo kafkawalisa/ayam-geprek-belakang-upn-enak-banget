@@ -89,8 +89,8 @@ script = ExtResource("2_ifvbc")
 entry_id = &"from_above"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
-position = Vector2(388.99997, -78)
-scale = Vector2(12.999987, 2.7710605)
+position = Vector2(960, -78)
+scale = Vector2(100.47, 2.771)
 script = ExtResource("3_w22lx")
 direction = 2
 target_room = &"floor_2"

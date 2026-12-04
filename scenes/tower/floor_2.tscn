@@ -9,13 +9,14 @@
 size = Vector2(92, 1181)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkkhm"]
-size = Vector2(88, 1068)
+size = Vector2(93, 1068)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkc0e"]
+size = Vector2(25.09967, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1fji"]
 
@@ -39,7 +40,7 @@ position = Vector2(233, 529)
 shape = SubResource("RectangleShape2D_vsmvi")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1208712263]
-position = Vector2(1692, 540.5)
+position = Vector2(1689.5, 540.5)
 shape = SubResource("RectangleShape2D_rkkhm")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1653862263]
@@ -53,7 +54,7 @@ scale = Vector2(34.366306, 2.5552819)
 shape = SubResource("RectangleShape2D_4bfxw")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=645275020]
-position = Vector2(1361, 534)
+position = Vector2(1366.7415, 534)
 scale = Vector2(2.2517018, 25.3138)
 shape = SubResource("RectangleShape2D_vkc0e")
 
@@ -81,15 +82,31 @@ position = Vector2(489, 932)
 script = ExtResource("2_431ro")
 entry_id = &"test2"
 
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1814863556]
+position = Vector2(969, 55)
+script = ExtResource("2_431ro")
+entry_id = &"from_above"
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1911775897]
-position = Vector2(383.00012, 1194.0001)
-scale = Vector2(16.4755, 2.8361387)
+position = Vector2(960, 1194)
+scale = Vector2(100.681, 2.836)
 script = ExtResource("3_rkkhm")
 direction = 3
 target_room = &"floor_1"
 target_entry = &"from_above"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=344508499]
+shape = SubResource("RectangleShape2D_3p4ft")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=724128956]
+position = Vector2(971.00006, -101.000244)
+scale = Vector2(100.681, 2.836)
+script = ExtResource("3_rkkhm")
+direction = 2
+target_room = &"floor_3"
+target_entry = &"from_below"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=35540476]
 shape = SubResource("RectangleShape2D_3p4ft")
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("4_rkkhm")]
