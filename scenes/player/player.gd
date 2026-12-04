@@ -189,9 +189,9 @@ func _physics_process(delta: float) -> void:
 			else:
 				velocity.x = move_toward(velocity.x, 0, SPEED/10)
 				if is_on_floor():
-					animated_sprite_2d.scale = Vector2(0.1,0.1)
+					animated_sprite_2d.scale = Vector2(0.07, 0.07)
 					animated_sprite_2d.animation = "idle"
-					animated_sprite_2d.offset.y = -54.33
+					animated_sprite_2d.offset.y = -60.0
 	
 	
 	
