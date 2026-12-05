@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dut6c85f4k04a"]
 
+[ext_resource type="Script" uid="uid://b7v05a2h210p7" path="res://scenes/tower/room.gd" id="1_cajhb"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_8fouv"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_2yotu"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_hnjmi"]
@@ -9,6 +10,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pqf1e"]
 
 [node name="Floor3" type="Node2D" unique_id=535286422]
+script = ExtResource("1_cajhb")
+room_size = Vector2(4647, 1080)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
 position = Vector2(963, 1101)

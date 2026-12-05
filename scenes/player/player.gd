@@ -306,6 +306,7 @@ func wall_jump() -> void:
 
 	animated_sprite_2d.flip_h = push_dir == 1
 	animated_sprite_2d.scale = Vector2(0.07, 0.07)
+	animated_sprite_2d.stop()
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
 

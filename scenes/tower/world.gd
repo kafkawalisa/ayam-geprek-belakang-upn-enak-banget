@@ -19,12 +19,6 @@ const ROOMS := {
 	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
 }
 
-const ROOM_SIZES := {
-	&"floor_1": SCREEN_SIZE,
-	&"floor_2": SCREEN_SIZE,
-	&"floor_3": Vector2(4647.0, SCREEN_SIZE.y),
-}
-
 @onready var camera: Camera2D = $Camera2D
 @onready var world_container: Node2D = $WorldContainer
 @onready var player: Player = $WorldContainer/Player
@@ -50,8 +44,8 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 		return
 	is_transitioning = true
 
-	var next_room: Node2D = (ROOMS[room_id] as PackedScene).instantiate()
-	var next_size: Vector2 = ROOM_SIZES[room_id]
+	var next_room: Room = (ROOMS[room_id] as PackedScene).instantiate()
+	var next_size: Vector2 = next_room.room_size
 	var is_directional := EXIT_DIRECTIONS.has(direction)
 
 	# Rooms live at permanent world slots. For directional exits the slot is

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dm7gqgqbbeejm"]
 
 [ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="1_ifvbc"]
+[ext_resource type="Script" uid="uid://b7v05a2h210p7" path="res://scenes/tower/room.gd" id="1_w22lx"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_ifvbc"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_w22lx"]
 
@@ -34,6 +35,7 @@ size = Vector2(470, 62)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_37g24"]
 
 [node name="Floor1" type="Node2D" unique_id=1346585728]
+script = ExtResource("1_w22lx")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
 z_index = -10
