@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://d1tyx7ywqgmhc"
+=======
+uid="uid://ywar24tboo3m"
+>>>>>>> origin/main
 path="res://.godot/imported/jump 2.png-e927b9d0fdd603fb886d54540ea960b9.ctex"
 metadata={
 "vram_texture": false
