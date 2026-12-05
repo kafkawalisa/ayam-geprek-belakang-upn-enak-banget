@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fwwfkuv5mfn4"]
 
 [ext_resource type="Script" uid="uid://nfe1pkbu0np4" path="res://scenes/player/player.gd" id="1_dovo2"]
-[ext_resource type="Texture2D" uid="uid://c04p43qudru6i" path="res://assets/player/Hornet.png" id="2_gmlin"]
+[ext_resource type="Texture2D" uid="uid://dg58egju1ejke" path="res://assets/player/Hornet.png" id="2_gmlin"]
 [ext_resource type="Texture2D" uid="uid://bqsspg7mv3s4v" path="res://assets/player/idle/idle 1.png" id="3_fcs02"]
 [ext_resource type="Texture2D" uid="uid://brf7u3bth0akd" path="res://assets/player/idle/idle 2.png" id="4_myrg7"]
 [ext_resource type="Texture2D" uid="uid://bu228sfwfmy8b" path="res://assets/player/idle/idle 4.png" id="6_fcs02"]

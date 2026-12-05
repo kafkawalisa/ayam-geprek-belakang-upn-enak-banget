@@ -45,6 +45,10 @@ var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
 
+# Creatures already hit by the current attack dash (so one dash can't trigger
+# the minigame multiple times on the same target).
+var _attack_hit_targets: Dictionary = {}
+
 
 var _was_on_floor: bool = false
 var _was_on_wall: bool = false
@@ -130,6 +134,14 @@ func _physics_process(delta: float) -> void:
 			charge_time = min(charge_time + delta, MIN_CHARGE_TIME)
 		else:
 			start_dash()
+
+		# Show the player when the dash has become an attack dash.
+		var charge_ratio := clampf(charge_time / MIN_CHARGE_TIME, 0.0, 1.0)
+		if charge_ratio >= 1.0:
+			var pulse := 0.82 + 0.18 * sin(Time.get_ticks_msec() * 0.012)
+			animated_sprite_2d.modulate = Color(1.0, 0.65 * pulse, 0.2, 1.0)
+		else:
+			animated_sprite_2d.modulate = Color.WHITE.lerp(Color(1.0, 0.86, 0.45), charge_ratio * 0.65)
 		
 	else:
 		if pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
@@ -207,6 +219,8 @@ func _physics_process(delta: float) -> void:
 	
 	#print(position)
 	move_and_slide()
+
+	_check_attack_dash_hit()
 	
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
 		if not is_charge and not is_dash:
@@ -244,6 +258,7 @@ func start_dash() -> void:
 	is_dash = true
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH
+	_attack_hit_targets.clear()
 	
 	if is_wall_charge or (not is_on_floor() and is_pressing_into_wall()):
 		# Clinging to a wall: dash away from it.
@@ -260,7 +275,9 @@ func start_dash() -> void:
 	facing_direction = dash_direction
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
-	
+
+	animated_sprite_2d.modulate = Color(1.0, 0.65, 0.2, 1.0) if is_charge_dash else Color.WHITE
+
 	animated_sprite_2d.scale = Vector2(1, 1)
 	animated_sprite_2d.flip_h = dash_direction == 1
 	animated_sprite_2d.animation = "dash"
@@ -269,6 +286,7 @@ func start_dash() -> void:
 func stop_dash() -> void:
 	is_dash = false
 	is_charge_dash = false
+	animated_sprite_2d.modulate = Color.WHITE
 
 func wall_jump() -> void:
 	stop_dash()
@@ -298,3 +316,24 @@ func is_pressing_into_wall() -> bool:
 		return false
 	wall_normal = get_wall_normal()
 	return direction != 0 and sign(direction) == -sign(wall_normal.x)
+
+## A fully charged dash is an attack. If it collides with a creature, stop the
+## dash and hand over to the scribble/erase minigame.
+func _check_attack_dash_hit() -> void:
+	if not is_dash or not is_charge_dash:
+		return
+
+	for i in range(get_slide_collision_count()):
+		var body = get_slide_collision(i).get_collider()
+		if not (body is Node) or not body.is_in_group("creature"):
+			continue
+		if _attack_hit_targets.has(body):
+			continue
+		if body.has_method("can_start_minigame") and not body.can_start_minigame():
+			continue
+
+		_attack_hit_targets[body] = true
+		stop_dash()
+		velocity = Vector2.ZERO
+		Global.start_minigame(body)
+		return

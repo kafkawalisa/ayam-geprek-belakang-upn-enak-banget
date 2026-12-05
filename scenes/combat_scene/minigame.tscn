@@ -1,3 +1,8 @@
-[gd_scene format=3 uid="uid://bi5fn80iqxm6r"]
+[gd_scene load_steps=2 format=3 uid="uid://bi5fn80iqxm6r"]
 
-[node name="Minigame" type="Node2D" unique_id=1022034317]
+[ext_resource type="Script" path="res://scenes/combat_scene/minigame.gd" id="1_mini"]
+
+[node name="Minigame" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_mini")
