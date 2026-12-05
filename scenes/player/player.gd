@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Player 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 const SPEED = 450.0
@@ -267,6 +268,8 @@ func start_jump(double: bool = false) -> void:
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(direction*17,12)
 	
+	audio_stream_player_2d.play()
+	
 func start_dash() -> void:
 	dash_used = true
 	is_charge = false
@@ -328,6 +331,8 @@ func wall_jump() -> void:
 	animated_sprite_2d.stop()
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
+	
+	audio_stream_player_2d.play()
 
 func is_pressing_into_wall() -> bool:
 	if not is_on_wall() or is_charge:

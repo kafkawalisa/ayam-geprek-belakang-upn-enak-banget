@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
 [ext_resource type="Texture2D" uid="uid://bkrkiuswybsqv" path="res://assets/tower/background/test level 2.png" id="2_rkkhm"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_rkkhm"]
+[ext_resource type="AudioStream" uid="uid://bflorwd2fhqgx" path="res://assets/audio/bgm/Stage2.ogg" id="5_6tws1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vsmvi"]
 size = Vector2(92, 1181)
@@ -28,6 +29,7 @@ size = Vector2(25.09967, 20)
 
 [node name="Floor2" type="Node2D" unique_id=535286422]
 script = ExtResource("1_rkkhm")
+room_id = &"floor_2"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1114619756]
 z_index = -10
@@ -104,3 +106,6 @@ target_entry = &"from_below"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1640840238]
 shape = SubResource("RectangleShape2D_3p4ft")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=437923615]
+stream = ExtResource("5_6tws1")

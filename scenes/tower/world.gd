@@ -14,6 +14,7 @@ const EXIT_DIRECTIONS := {
 }
 
 const ROOMS := {
+	&"outside": preload("res://scenes/tower/outside.tscn"),
 	&"floor_1": preload("res://scenes/tower/floor_1.tscn"),
 	&"floor_2": preload("res://scenes/tower/floor_2.tscn"),
 	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
@@ -29,7 +30,7 @@ var is_transitioning := false
 
 func _ready() -> void:
 	add_to_group("room_manager")
-	change_room(&"floor_1", &"start")
+	change_room(&"outside", &"start")
 
 # Celeste-style follow: only moves inside the current room, and never while a
 # transition is panning the camera itself.

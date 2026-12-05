@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_2yotu"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_hnjmi"]
 [ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="5_8fouv"]
+[ext_resource type="AudioStream" uid="uid://ceqij53dcmcqi" path="res://assets/audio/bgm/Stage3.ogg" id="6_2yotu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3p4ft"]
 
@@ -151,3 +152,6 @@ shape = SubResource("RectangleShape2D_pqf1e")
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("5_8fouv")]
 position = Vector2(2292, 898)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=363771817]
+stream = ExtResource("6_2yotu")
