@@ -38,6 +38,7 @@ size = Vector2(470, 62)
 [node name="Floor1" type="Node2D" unique_id=1346585728]
 script = ExtResource("1_w22lx")
 room_id = &"floor_1"
+unlock_tool = 1
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
 z_index = -10
@@ -103,6 +104,17 @@ target_room = &"floor_2"
 target_entry = &"test2"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]
+shape = SubResource("RectangleShape2D_37g24")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=877914625]
+position = Vector2(-51, 691)
+scale = Vector2(2.5149186, 37.121296)
+script = ExtResource("3_w22lx")
+direction = 1
+target_room = &"outside"
+target_entry = &"from_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=509541074]
 shape = SubResource("RectangleShape2D_37g24")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1605419381]

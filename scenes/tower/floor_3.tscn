@@ -15,6 +15,7 @@
 script = ExtResource("1_cajhb")
 room_id = &"floor_3"
 room_size = Vector2(4647, 1080)
+unlock_tool = 3
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
 position = Vector2(963, 1101)

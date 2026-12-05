@@ -30,6 +30,7 @@ size = Vector2(25.09967, 20)
 [node name="Floor2" type="Node2D" unique_id=535286422]
 script = ExtResource("1_rkkhm")
 room_id = &"floor_2"
+unlock_tool = 2
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1114619756]
 z_index = -10

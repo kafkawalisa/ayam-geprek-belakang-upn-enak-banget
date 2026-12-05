@@ -22,9 +22,9 @@ const WALL_JUMP_PUSH := 650.0
 const WALL_JUMP_LOCK := 0.15           # seconds of ignored air control
 const WALL_JUMP_COYOTE := 0.15         # grace window to wall jump after leaving a wall
 
-var pencil_unlocked := true
-var wings_unlocked := true
-var claws_unlocked := true
+#var pencil_unlocked := true
+#var wings_unlocked := true
+#var claws_unlocked := true
 
 var jump_stopped := false
 var wings_used := false
@@ -92,13 +92,13 @@ func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
 	if not is_on_floor():
-		is_wall_sliding = not is_dash and is_pressing_into_wall() and velocity.y >= 0.0
+		is_wall_sliding = not is_dash and is_pressing_into_wall() and velocity.y >= 0.0 and Global.claws_unlocked
 		if is_wall_sliding:
 			facing_direction = int(wall_normal.x)
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
-			animated_sprite_2d.scale = Vector2(-1,1)
-			animated_sprite_2d.offset.x = -wall_normal.x*30
+			animated_sprite_2d.scale = Vector2(-0.1,0.1)
+			animated_sprite_2d.offset.x = -wall_normal.x*100
 			animated_sprite_2d.animation = "wall_cling"
 		else:
 			if _was_wall_sliding:
@@ -162,7 +162,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.modulate = Color.WHITE.lerp(Color(1.0, 0.86, 0.45), charge_ratio * 0.65)
 		
 	else:
-		if pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
+		if Global.pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
 			is_charge = true
 			charge_time = 0.0
 			is_wall_charge = not is_on_floor() and (is_wall_sliding or _was_wall_sliding)
@@ -212,13 +212,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and not is_charge:
 		if is_on_floor():
 			start_jump()
-		elif is_wall_sliding and claws_unlocked:
+		elif is_wall_sliding and Global.claws_unlocked:
 			wall_jump()
 		elif ground_coyote_timer > 0.0:
 			start_jump()
-		elif claws_unlocked and wall_coyote_timer > 0.0:
+		elif Global.claws_unlocked and wall_coyote_timer > 0.0:
 			wall_jump()
-		elif (not wings_used) and wings_unlocked:
+		elif (not wings_used) and Global.wings_unlocked:
 			wings_used = true
 			start_jump(true)
 		elif velocity.y < 0.0:

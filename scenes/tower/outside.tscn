@@ -160,13 +160,13 @@ script = ExtResource("3_8i3e7")
 entry_id = &"start"
 
 [node name="Marker2D2" type="Marker2D" parent="." unique_id=507290514]
-position = Vector2(7240, 2150)
+position = Vector2(7442, 2187)
 script = ExtResource("3_8i3e7")
-entry_id = &"from_above"
+entry_id = &"from_right"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
-position = Vector2(7543, 2054)
-scale = Vector2(21.129713, 19.869663)
+position = Vector2(7534.0005, 1347)
+scale = Vector2(21.129713, 37.509663)
 script = ExtResource("4_1xnaq")
 target_room = &"floor_1"
 target_entry = &"from_right"

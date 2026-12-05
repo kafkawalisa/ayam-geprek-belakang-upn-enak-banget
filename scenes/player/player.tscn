@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://fwwfkuv5mfn4"]
 
 [ext_resource type="Script" uid="uid://nfe1pkbu0np4" path="res://scenes/player/player.gd" id="1_dovo2"]
-[ext_resource type="Texture2D" uid="uid://dg58egju1ejke" path="res://assets/player/Hornet.png" id="2_gmlin"]
 [ext_resource type="Texture2D" uid="uid://bnx82k7b71ld5" path="res://assets/player/predash/predash1.png" id="2_pk8ii"]
 [ext_resource type="Texture2D" uid="uid://cyaqwjkr13s4l" path="res://assets/player/predash/predash2.png" id="3_5mf0n"]
 [ext_resource type="Texture2D" uid="uid://d0mfx2lgynuuh" path="res://assets/player/dash/dash 1.png" id="3_6cv16"]
@@ -32,19 +31,11 @@
 [ext_resource type="Texture2D" uid="uid://cfvpb51c64p10" path="res://assets/player/run/run 8.png" id="15_kvlxm"]
 [ext_resource type="Texture2D" uid="uid://ci1r5w1jsy4ku" path="res://assets/player/jump_fall/jump 8.png" id="15_tffgl"]
 [ext_resource type="Texture2D" uid="uid://bdms2r0q74x3r" path="res://assets/player/jump_fall/jump 9.png" id="16_pk8ii"]
+[ext_resource type="Texture2D" uid="uid://lv06b8xp6epv" path="res://assets/player/wall_cling/wallcling1.png" id="32_kxw46"]
 [ext_resource type="AudioStream" uid="uid://chtt52ft8yeht" path="res://assets/audio/sfx/sfx_jump.wav" id="33_5mf0n"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8qxvo"]
-atlas = ExtResource("2_gmlin")
-region = Rect2(133, 2128, 127, 213)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5q8fn"]
-atlas = ExtResource("2_gmlin")
-region = Rect2(263, 2128, 127, 213)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wva7c"]
-atlas = ExtResource("2_gmlin")
-region = Rect2(393, 2128, 127, 213)
+[ext_resource type="Texture2D" uid="uid://8xn51qk0hwhg" path="res://assets/player/wall_cling/wallcling2.png" id="33_8qxvo"]
+[ext_resource type="Texture2D" uid="uid://fphk5ih7d4kb" path="res://assets/player/wall_cling/wallcling3.png" id="34_5q8fn"]
+[ext_resource type="Texture2D" uid="uid://buev5rwba23ip" path="res://assets/player/wall_cling/wallcling4.png" id="35_wva7c"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k48uh"]
 animations = [{
@@ -758,16 +749,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8qxvo")
+"texture": ExtResource("32_kxw46")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5q8fn")
+"texture": ExtResource("33_8qxvo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wva7c")
+"texture": ExtResource("34_5q8fn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5q8fn")
+"texture": ExtResource("35_wva7c")
 }],
 "loop": 1,
 "name": &"wall_cling",
@@ -778,6 +769,7 @@ animations = [{
 size = Vector2(62.745102, 156.66666)
 
 [node name="Player" type="CharacterBody2D" unique_id=1797462761]
+z_index = 10
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_dovo2")
 metadata/_edit_group_ = true
@@ -785,8 +777,9 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625311073]
 scale = Vector2(0.07, 0.07)
 sprite_frames = SubResource("SpriteFrames_k48uh")
-animation = &"charge"
+animation = &"wall_cling"
 autoplay = "idle"
+frame_progress = 0.38465863
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=14576473]
