@@ -45,9 +45,10 @@ var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
 
-# Creatures already hit by the current attack dash (so one dash can't trigger
-# the minigame multiple times on the same target).
+# Creatures already hit by the current attack dash, and the ones the dash is
+# currently passing through so a hit does not interrupt it.
 var _attack_hit_targets: Dictionary = {}
+var _attack_passed_through: Array[Node] = []
 
 
 var _was_on_floor: bool = false
@@ -259,6 +260,7 @@ func start_dash() -> void:
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH
 	_attack_hit_targets.clear()
+	_clear_attack_exceptions()
 	
 	if is_wall_charge or (not is_on_floor() and is_pressing_into_wall()):
 		# Clinging to a wall: dash away from it.
@@ -287,6 +289,7 @@ func stop_dash() -> void:
 	is_dash = false
 	is_charge_dash = false
 	animated_sprite_2d.modulate = Color.WHITE
+	_clear_attack_exceptions()
 
 func wall_jump() -> void:
 	stop_dash()
@@ -317,8 +320,9 @@ func is_pressing_into_wall() -> bool:
 	wall_normal = get_wall_normal()
 	return direction != 0 and sign(direction) == -sign(wall_normal.x)
 
-## A fully charged dash is an attack. If it collides with a creature, stop the
-## dash and hand over to the scribble/erase minigame.
+## A fully charged dash is an attack. Hitting a creature registers the hit but
+## does not interrupt the dash: the player passes through it and keeps moving.
+## The hit effect can be added here later.
 func _check_attack_dash_hit() -> void:
 	if not is_dash or not is_charge_dash:
 		return
@@ -329,11 +333,17 @@ func _check_attack_dash_hit() -> void:
 			continue
 		if _attack_hit_targets.has(body):
 			continue
-		if body.has_method("can_start_minigame") and not body.can_start_minigame():
-			continue
 
 		_attack_hit_targets[body] = true
-		stop_dash()
-		velocity = Vector2.ZERO
-		Global.start_minigame(body)
-		return
+
+		# Let the rest of this dash move through the creature we just hit.
+		if body is PhysicsBody2D:
+			add_collision_exception_with(body)
+			_attack_passed_through.append(body)
+
+
+func _clear_attack_exceptions() -> void:
+	for body in _attack_passed_through:
+		if is_instance_valid(body):
+			remove_collision_exception_with(body)
+	_attack_passed_through.clear()

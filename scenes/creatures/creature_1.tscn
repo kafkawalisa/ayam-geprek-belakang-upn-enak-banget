@@ -8,8 +8,6 @@ size = Vector2(41, 138)
 
 [node name="Creature1" type="CharacterBody2D" unique_id=401367502]
 script = ExtResource("1_rk6yh")
-ink_type = 1
-display_name = "Realism Creature"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=418540771]
 scale = Vector2(0.060874995, 0.058845546)

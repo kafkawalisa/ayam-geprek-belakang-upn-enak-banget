@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
 [ext_resource type="Texture2D" uid="uid://bkrkiuswybsqv" path="res://assets/tower/background/test level 2.png" id="2_rkkhm"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_rkkhm"]
-[ext_resource type="PackedScene" uid="uid://c042osmiqc2ed" path="res://assets/creatures/realism/creature_1.tscn" id="4_rkkhm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vsmvi"]
 size = Vector2(92, 1181)
@@ -16,6 +15,7 @@ size = Vector2(88, 1068)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkc0e"]
+size = Vector2(25.09967, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1fji"]
 
@@ -91,6 +91,3 @@ target_entry = &"from_above"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=344508499]
 shape = SubResource("RectangleShape2D_3p4ft")
-
-[node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("4_rkkhm")]
-position = Vector2(1130, 548)
