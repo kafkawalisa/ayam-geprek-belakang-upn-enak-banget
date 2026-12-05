@@ -5,7 +5,7 @@ class_name Player
 
 const SPEED = 450.0
 const DASH_SPEED = 1350.0 
-const MIN_CHARGE_TIME = 2.0
+const MIN_CHARGE_TIME = 1.0
 const DASH_DURATION = 0.3
 #const COOLDOWN_CHARGE = 1.0
 const COOLDOWN_DASH = 1.0 + DASH_DURATION
@@ -96,7 +96,7 @@ func _physics_process(delta: float) -> void:
 			facing_direction = int(wall_normal.x)
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
-			animated_sprite_2d.scale.x = -1
+			animated_sprite_2d.scale = Vector2(-1,1)
 			animated_sprite_2d.offset.x = -wall_normal.x*30
 			animated_sprite_2d.animation = "wall_cling"
 		else:
