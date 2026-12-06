@@ -152,7 +152,13 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_pqf1e")
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("5_8fouv")]
-position = Vector2(2292, 898)
+position = Vector2(2936, 928)
+
+[node name="Creature2" parent="." unique_id=1553660671 instance=ExtResource("5_8fouv")]
+position = Vector2(3235, 414)
+
+[node name="Creature3" parent="." unique_id=712082458 instance=ExtResource("5_8fouv")]
+position = Vector2(1836, 722)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=363771817]
 stream = ExtResource("6_2yotu")

@@ -15,7 +15,6 @@ const DASH_DURATION = 0.3
 const COOLDOWN_DASH = 4 + DASH_DURATION
 
 var is_roaming: bool = true #idle movement
-var dir: Vector2 = Vector2.RIGHT
 var direction: int = 1
 var is_chase: bool = false #follow player
 var dead: bool = false
@@ -35,13 +34,16 @@ var cooldown_dash := 4.0
 
 func _physics_process(delta: float) -> void:
 	
+	if dead :
+		velocity.x = 0
+		if not is_on_floor():
+			velocity.y  += gravity * delta
+		move_and_slide()
+		return
+	
 		# Add the gravity.
 	if not is_on_floor():
 		velocity.y += gravity * delta
-		velocity.x = 0
-	else:
-		move()
-	move_and_slide()
 	
 	
 	
@@ -57,6 +59,8 @@ func _physics_process(delta: float) -> void:
 		is_chase = false
 	
 	if  is_chase and player != null:
+		is_roaming = false
+		
 		var dir_to_player = player.global_position.x - global_position.x
 		if abs(dir_to_player) > 5.0:
 			var new_dir = sign(dir_to_player)
@@ -64,6 +68,10 @@ func _physics_process(delta: float) -> void:
 				flip_direction(new_dir)
 		if ray_cast_floor.is_colliding() and not is_on_wall():
 			velocity.x = direction * SPEED
+		else:
+			velocity.x = 0.0
+		if not ray_cast_floor.is_colliding():
+			velocity.x = 0.0
 		
 		#dash to player
 		if cooldown_dash > 0.0:
@@ -82,23 +90,25 @@ func _physics_process(delta: float) -> void:
 		
 		
 		ray_cast_player.target_position = to_local(player.global_position)
+	else:
+		is_roaming = true
+		is_dash = false
 		
-	
+		if is_on_floor():
+			if not ray_cast_floor.is_colliding() or is_on_wall():
+				flip_direction(-direction)
+			velocity.x = direction * SPEED
+		else:
+			velocity.x = 0
+	move_and_slide()
 	
 func flip_direction(new_dir:int) -> void:
 	direction = new_dir
 	sprite.flip_h = (direction < 0)
 	ray_cast_floor.position.x = abs(ray_cast_floor.position.x) * direction
+	ray_cast_floor.force_raycast_update()
 
-func move():
-	if !dead:
-		if !is_chase:
-			velocity.x = dir.x * SPEED
-			
-			
-		is_roaming = true
-	elif dead:
-		velocity.x = 0
+
 
 func start_dash() -> void:
 	is_dash = true
@@ -106,7 +116,7 @@ func start_dash() -> void:
 	cooldown_dash = COOLDOWN_DASH
 
 func _on_direction_timer_timeout() -> void:
-	$DirectionTimer.wait_time = 3
+	$DirectionTimer.wait_time = 2
 	if !is_chase:
-		dir = -dir
+		flip_direction(-direction)
 		velocity.x = 0

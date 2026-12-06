@@ -21,7 +21,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 autostart = true
 
 [node name="RayCastFloor" type="RayCast2D" parent="." unique_id=113147574 groups=["player"]]
-target_position = Vector2(0, 150)
+target_position = Vector2(0, 100)
 
 [node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=720166030 groups=["player"]]
 target_position = Vector2(-500, 0)
