@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://tg4i4v72aw6m"]
+
+[ext_resource type="Texture2D" uid="uid://0j7bpqpjtd7t" path="res://assets/creatures/cubism/infb1.png" id="1_j4d0b"]
+[ext_resource type="Texture2D" uid="uid://b3o3nkg2koank" path="res://assets/creatures/cubism/infb2.png" id="2_28g3m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j4d0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_28g3m")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vr7o8"]
+size = Vector2(1190, 1521)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxter"]
+size = Vector2(1325.5, 1561)
+
+[node name="Cubism_3" type="CharacterBody2D" unique_id=298287320]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=971723465]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+frame_progress = 0.7774556
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1093538253]
+position = Vector2(-101, 217.5)
+shape = SubResource("RectangleShape2D_vr7o8")
+
+[node name="DirectionTimer" type="Timer" parent="." unique_id=1571825756]
+autostart = true
+
+[node name="RayCastFloor" type="RayCast2D" parent="." unique_id=1593615076 groups=["player"]]
+target_position = Vector2(0, 1400)
+
+[node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=1265651111 groups=["player"]]
+target_position = Vector2(-25000, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1218342284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1377603303]
+position = Vector2(-78, 208)
+shape = SubResource("RectangleShape2D_hxter")

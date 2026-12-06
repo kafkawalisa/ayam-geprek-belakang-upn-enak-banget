@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dokim3acmptxk" path="res://assets/tower/props/portal_1.png" id="9_5pk0a"]
 [ext_resource type="Texture2D" uid="uid://cupl8fedcvqnv" path="res://assets/tower/props/portal_2.png" id="10_0p3r2"]
 [ext_resource type="Texture2D" uid="uid://5lto841xgf0x" path="res://assets/tower/props/portal_3.png" id="11_83uff"]
+[ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="6_7wv8y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0uat5"]
 
@@ -203,3 +204,17 @@ texture = ExtResource("8_8qpw6")
 position = Vector2(4837.0005, -2334)
 scale = Vector2(2.2223158, 1.9874729)
 sprite_frames = SubResource("SpriteFrames_sqxgd")
+[node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("6_7wv8y")]
+position = Vector2(2994, 2038)
+
+[node name="Creature3" parent="." unique_id=2082951566 instance=ExtResource("6_7wv8y")]
+position = Vector2(2194, 2356)
+
+[node name="Creature4" parent="." unique_id=1783301851 instance=ExtResource("6_7wv8y")]
+position = Vector2(1191, 1879)
+
+[node name="Creature5" parent="." unique_id=448310417 instance=ExtResource("6_7wv8y")]
+position = Vector2(1764, 2791)
+
+[node name="Creature2" parent="." unique_id=285004617 instance=ExtResource("6_7wv8y")]
+position = Vector2(4148, 1712)

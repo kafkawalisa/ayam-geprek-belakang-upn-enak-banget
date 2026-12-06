@@ -23,6 +23,10 @@ const WALL_SLIDE_ACCEL := 4000.0       # how fast you reach slide speed
 const WALL_JUMP_PUSH := 650.0
 const WALL_JUMP_LOCK := 0.15           # seconds of ignored air control
 const WALL_JUMP_COYOTE := 0.15         # grace window to wall jump after leaving a wall
+const INVINCIBLE_DURATION := 1.0
+const HURT_KNOCKBACK_X := 380.0
+const HURT_KNOCKBACK_Y := -320.0
+const HURT_LOCK_TIME := 0.15
 
 #var pencil_unlocked := true
 #var wings_unlocked := true
@@ -47,6 +51,8 @@ var wall_jump_lock := 0.0
 var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
+var invincible_timer := 0.0
+var hurt_lock_timer := 0.0
 
 # Creatures already hit by the current attack dash, and the ones the dash is
 # currently passing through so a hit does not interrupt it.
@@ -78,6 +84,15 @@ func get_visual_position() -> Vector2:
 func _physics_process(delta: float) -> void:
 	if not Global.alive:
 		return
+	if invincible_timer > 0.0:
+		invincible_timer -= delta
+		# Efek kedip setiap ~0.08 detik
+		animated_sprite_2d.visible = int(invincible_timer * 12.0) % 2 == 0
+		if invincible_timer <= 0.0:
+			animated_sprite_2d.visible = true
+	
+	
+	
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction and not is_wall_charge:
 		facing_direction = direction
@@ -199,8 +214,9 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.offset.y = 200
 		# Get the input direction and handle the movement/deceleration.
 		#var direction di taro ke bagian dash
-		if wall_jump_lock > 0.0:
-			wall_jump_lock -= delta
+		if wall_jump_lock > 0.0 or hurt_lock_timer > 0.0:
+			wall_jump_lock = max(wall_jump_lock - delta, 0.0)
+			hurt_lock_timer = max(hurt_lock_timer - delta, 0.0)
 			velocity.x = move_toward(velocity.x, 0.0, SPEED * 0.25 * delta)
 		elif not is_charge:
 			if direction:
@@ -232,7 +248,6 @@ func _physics_process(delta: float) -> void:
 						else:
 							animated_sprite_2d.animation = "idle"
 					animated_sprite_2d.offset.y = -60
-	
 	
 	
 	
@@ -387,6 +402,10 @@ func reset_for_respawn() -> void:
 		else:
 			animated_sprite_2d.animation = "idle"
 	animated_sprite_2d.flip_h = facing_direction == 1
+	
+	invincible_timer = 0.0
+	hurt_lock_timer = 0.0
+	animated_sprite_2d.visible = true
 
 func wall_jump() -> void:
 	stop_dash()
@@ -517,6 +536,26 @@ func _on_minigame_finished(success: bool, creature_node: Node, layer: CanvasLaye
 		creature_node.set(&"dead", true)
 	creature_node.queue_free()
 
+func take_damage(amount: int, source_position: Vector2) -> void:
+	if invincible_timer > 0.0 or not Global.alive:
+		return
+	invincible_timer = INVINCIBLE_DURATION
+	hurt_lock_timer = HURT_LOCK_TIME
+	is_charge = false
+	stop_dash()
+	# Mental menjauh dari posisi enemy
+	var push_dir := signf(global_position.x - source_position.x)
+	if push_dir == 0.0:
+		push_dir = -float(facing_direction)
+	velocity.x = push_dir * HURT_KNOCKBACK_X
+	velocity.y = HURT_KNOCKBACK_Y
+	hurt_sfx.play()
+
+	# Kurangi HP lewat room_manager (otomatis memicu die() jika HP <= 0)
+	var room_manager := get_tree().get_first_node_in_group("room_manager")
+	if room_manager:
+		for i in range(amount):
+			room_manager.hurt()
 
 func _clear_attack_exceptions() -> void:
 	for body in _attack_passed_through:
