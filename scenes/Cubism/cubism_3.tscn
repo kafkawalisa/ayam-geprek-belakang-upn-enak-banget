@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://tg4i4v72aw6m"]
 
+[ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/Cubism/creature.gd" id="1_28g3m"]
 [ext_resource type="Texture2D" uid="uid://0j7bpqpjtd7t" path="res://assets/creatures/cubism/infb1.png" id="1_j4d0b"]
 [ext_resource type="Texture2D" uid="uid://b3o3nkg2koank" path="res://assets/creatures/cubism/infb2.png" id="2_28g3m"]
 
@@ -24,6 +25,7 @@ size = Vector2(1190, 1521)
 size = Vector2(1325.5, 1561)
 
 [node name="Cubism_3" type="CharacterBody2D" unique_id=298287320]
+script = ExtResource("1_28g3m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=971723465]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
