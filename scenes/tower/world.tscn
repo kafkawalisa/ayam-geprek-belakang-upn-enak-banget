@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bqrf3d6jxcltg"]
 
 [ext_resource type="Script" uid="uid://66fehsjqvxvn" path="res://scenes/tower/world.gd" id="1_pub3n"]
+[ext_resource type="Texture2D" uid="uid://k7mtjvqs3i0" path="res://assets/tower/background/ground level bg.png" id="2_mp3yd"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_w1rfp"]
 [ext_resource type="PackedScene" uid="uid://dfyyp1doymbd5" path="res://scenes/ui/hud.tscn" id="3_bnji2"]
+[ext_resource type="Texture2D" uid="uid://cvw7uh1m2bwqi" path="res://assets/tower/background/ground level parallax1_20261206214328.png" id="3_ov7xw"]
+[ext_resource type="Texture2D" uid="uid://djail48sbkv81" path="res://assets/tower/background/ground level parallax2_20261206214424.png" id="4_6xfb2"]
 [ext_resource type="Script" uid="uid://db1g1606sy2ml" path="res://scenes/ui/pause_layer.gd" id="4_pause"]
-[ext_resource type="PackedScene" path="res://scenes/minigame/minigame.tscn" id="5_minigame"]
+[ext_resource type="PackedScene" uid="uid://bawlsv04sutoo" path="res://scenes/minigame/minigame.tscn" id="5_minigame"]
 [ext_resource type="Texture2D" uid="uid://cihrrtihoecx1" path="res://assets/ui/paused.png" id="5_nisd0"]
 [ext_resource type="Texture2D" uid="uid://cxneq4ppxtwrc" path="res://assets/ui/button.png" id="6_u747b"]
 [ext_resource type="Texture2D" uid="uid://ds7lqg7g0qffh" path="res://assets/ui/button2.png" id="7_lffkb"]
 [ext_resource type="Texture2D" uid="uid://2p5n3qidyc43" path="res://assets/ui/button3.png" id="8_4ydu7"]
 [ext_resource type="Texture2D" uid="uid://d4jgxb40g7p5l" path="res://assets/ui/button4.png" id="9_mp3yd"]
 [ext_resource type="Texture2D" uid="uid://bgx8q1ki537ja" path="res://assets/ui/game over.png" id="10_lffkb"]
-[ext_resource type="Texture2D" uid="uid://xcgxsfvlrws8" path="res://assets/tower/background/IMG_1389.png" id="11_bg1389"]
+[ext_resource type="AudioStream" uid="uid://def22no14yj7y" path="res://assets/audio/sfx/sfx_gameover.wav" id="15_6xfb2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 
@@ -41,13 +44,26 @@ script = ExtResource("1_pub3n")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=391768008]
 position = Vector2(960, 540)
 
+[node name="StaticBackground" type="Sprite2D" parent="Camera2D" unique_id=1436631278]
+z_index = -50
+scale = Vector2(1.2227085, 1.2227085)
+texture = ExtResource("2_mp3yd")
+
 [node name="Background" type="Parallax2D" parent="." unique_id=803264517]
 z_index = -5
 scroll_scale = Vector2(0.06, 0.02)
 
 [node name="Image" type="Sprite2D" parent="Background" unique_id=1938456206]
-position = Vector2(1920, 12)
-texture = ExtResource("11_bg1389")
+position = Vector2(1945, 457)
+texture = ExtResource("3_ov7xw")
+
+[node name="Background2" type="Parallax2D" parent="." unique_id=1515906232]
+z_index = -5
+scroll_scale = Vector2(0.06, 0.02)
+
+[node name="Image" type="Sprite2D" parent="Background2" unique_id=589758031]
+position = Vector2(2100, 638)
+texture = ExtResource("4_6xfb2")
 
 [node name="WorldContainer" type="Node2D" parent="." unique_id=1657172594]
 
@@ -137,3 +153,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Minigame" parent="." unique_id=274767676 instance=ExtResource("5_minigame")]
+
+[node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=268736123]
+stream = ExtResource("15_6xfb2")

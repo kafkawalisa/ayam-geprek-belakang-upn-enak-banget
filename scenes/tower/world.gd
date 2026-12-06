@@ -48,6 +48,7 @@ const ESCAPE_MUSIC := preload("res://assets/audio/bgm/Escape.ogg")
 @onready var hud: CanvasLayer = $Hud
 @onready var game_over_overlay: Sprite2D = $GameOverLayer/overlay
 @onready var game_over_black: ColorRect = $GameOverLayer/black
+@onready var game_over: AudioStreamPlayer = $GameOver
 
 
 var current_room: Node2D
@@ -107,6 +108,8 @@ func die() -> void:
 	_stop_escape()
 	Global.alive = false
 	Global.game_over = true
+	game_over.play()
+	
 
 	# Let the death moment land before covering the screen.
 	await get_tree().create_timer(GAME_OVER_DELAY).timeout

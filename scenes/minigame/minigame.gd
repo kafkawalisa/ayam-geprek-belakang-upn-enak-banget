@@ -1,137 +1,142 @@
-extends CanvasLayer
+extends Control
 
-## Freezes the game and shows a short, single-button reaction prompt.
-## Emits `finished(true)` when the button is pressed in time, `false` on timeout.
+signal progress_changed(value: float)
 signal finished(success: bool)
 
-@export var time_limit := 3.0
-@export var prompt_text := "ATTACK!"
+enum Mode { SCRIBBLE, ERASE }
 
-var is_active := false
+@export var brush_radius := 18        # in texture pixels
+@export var cell_size := 12           # progress grid, in texture pixels
+@export var win_threshold := 0.85
 
-var _time_left := 0.0
-var _root: Control
-var _bar: ProgressBar
+@onready var canvas: Control = $Canvas
+@onready var under: TextureRect = $Canvas/Under
+@onready var top: TextureRect = $Canvas/Top
+@onready var pencil: Sprite2D = $Pencil
 
-# Music keeps playing while the tree is frozen for the minigame.
-var _music_players: Array[AudioStreamPlayer] = []
-var _music_modes: Dictionary = {}
+var mode := Mode.SCRIBBLE
+var mask: Image
+var mask_tex: ImageTexture
+var brush: Image
+var drawing := false
+var last_pos := Vector2.INF
+var valid_cells := {}   # Vector2i -> true (cells that overlap the sprite)
+var hit_cells := {}     # Vector2i -> true
+var done := false
 
-func _ready() -> void:
-	add_to_group(&"minigame")
-	_build_ui()
-	_root.visible = false
 
-func start() -> void:
-	if is_active:
-		return
-	is_active = true
-	Global.minigame_active = true
-	_time_left = time_limit
-	_bar.max_value = time_limit
-	_bar.value = time_limit
-	_root.visible = true
-	_keep_music_playing()
+func setup(full_tex: Texture2D, simple_tex: Texture2D, new_mode: Mode) -> void:
+	mode = new_mode
+	top.texture = full_tex
+	under.texture = simple_tex
+	under.visible = (mode == Mode.ERASE)
+
+	var img := full_tex.get_image()
+	mask = Image.create(img.get_width(), img.get_height(), false, Image.FORMAT_RGBA8)
+	mask.fill(Color(1, 1, 1, 0))
+	mask_tex = ImageTexture.create_from_image(mask)
+
+	var mat := top.material as ShaderMaterial
+	mat.set_shader_parameter("mask", mask_tex)
+	mat.set_shader_parameter("erase_mode", mode == Mode.ERASE)
+
+	_make_brush()
+	_build_cells(img)
+
 	get_tree().paused = true
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
-func _process(delta: float) -> void:
-	if not is_active:
-		return
-	_time_left = maxf(_time_left - delta, 0.0)
-	_bar.value = _time_left
-	if _time_left <= 0.0:
-		_finish(false)
+
+func _make_brush() -> void:
+	var d := brush_radius * 2
+	brush = Image.create(d, d, false, Image.FORMAT_RGBA8)
+	var center := Vector2(brush_radius, brush_radius)
+	for y in d:
+		for x in d:
+			var dist := Vector2(x, y).distance_to(center)
+			var a := clampf(1.0 - (dist - brush_radius * 0.6) / (brush_radius * 0.4), 0.0, 1.0)
+			brush.set_pixel(x, y, Color(1, 1, 1, a))
+
+
+func _build_cells(img: Image) -> void:
+	valid_cells.clear()
+	hit_cells.clear()
+	var w := img.get_width()
+	var h := img.get_height()
+	for cy in range(0, h, cell_size):
+		for cx in range(0, w, cell_size):
+			var px := Vector2i(mini(cx + cell_size / 2, w - 1), mini(cy + cell_size / 2, h - 1))
+			if img.get_pixelv(px).a > 0.5:
+				valid_cells[Vector2i(cx, cy) / cell_size] = true
+
 
 func _input(event: InputEvent) -> void:
-	if not is_active:
-		return
-	var pressed := false
-	if event is InputEventMouseButton:
-		pressed = event.pressed and event.button_index == MOUSE_BUTTON_LEFT
-	elif event.is_action_pressed("ui_accept") \
-			or event.is_action_pressed("jump") \
-			or event.is_action_pressed("dash"):
-		pressed = true
-	if pressed:
-		get_viewport().set_input_as_handled()
-		_finish(true)
+	if event is InputEventMouseMotion:
+		pencil.global_position = event.position
+		if drawing and not done:
+			_paint_to(_mouse_to_mask())
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		drawing = event.pressed
+		last_pos = Vector2.INF
+		if drawing and not done:
+			_paint_to(_mouse_to_mask())
 
-func _finish(success: bool) -> void:
-	if not is_active:
-		return
-	is_active = false
-	_time_left = 0.0
-	_root.visible = false
-	Global.minigame_active = false
+
+func _mouse_to_mask() -> Vector2:
+	var local := top.get_local_mouse_position()
+	return local / top.size * Vector2(mask.get_size())
+
+
+func _paint_to(p: Vector2) -> void:
+	if last_pos == Vector2.INF:
+		_stamp(p)
+	else:
+		var step := maxf(brush_radius * 0.3, 1.0)
+		var n := int(last_pos.distance_to(p) / step)
+		if n == 0:
+			return  # tiny move, wait until we've travelled further
+		for i in range(1, n + 1):
+			_stamp(last_pos.lerp(p, float(i) / n))
+	last_pos = p
+	mask_tex.update(mask)
+	_check_progress()
+
+
+func _stamp(p: Vector2) -> void:
+	var d := brush_radius * 2
+	mask.blend_rect(brush, Rect2i(0, 0, d, d), Vector2i(p) - Vector2i(brush_radius, brush_radius))
+
+	var c0 := Vector2i((p - Vector2(brush_radius, brush_radius)) / cell_size)
+	var c1 := Vector2i((p + Vector2(brush_radius, brush_radius)) / cell_size)
+	for cy in range(c0.y, c1.y + 1):
+		for cx in range(c0.x, c1.x + 1):
+			var c := Vector2i(cx, cy)
+			if valid_cells.has(c):
+				var center := (Vector2(c) + Vector2(0.5, 0.5)) * cell_size
+				if center.distance_to(p) <= brush_radius:
+					hit_cells[c] = true
+
+
+func _check_progress() -> void:
+	var p := float(hit_cells.size()) / maxf(valid_cells.size(), 1.0)
+	progress_changed.emit(p)
+	if p >= win_threshold:
+		_win()
+
+
+func _win() -> void:
+	done = true
+	drawing = false
+	var tw := create_tween()
+	if mode == Mode.ERASE:
+		tw.tween_property(top, "modulate:a", 0.0, 0.3)  # finish revealing
+	else:
+		tw.tween_interval(0.3)
+	tw.tween_callback(_close.bind(true))
+
+
+func _close(success: bool) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
-	_restore_music()
 	finished.emit(success)
-
-func _exit_tree() -> void:
-	if is_active and get_tree():
-		get_tree().paused = false
-	Global.minigame_active = false
-	_restore_music()
-
-## The room music normally pauses with the tree, so exempt it while frozen.
-## Any "Music" player is kept going, plus the world's escape track.
-func _keep_music_playing() -> void:
-	_music_players.clear()
-	_music_modes.clear()
-	_collect_music(get_parent())
-	for music in _music_players:
-		_music_modes[music] = music.process_mode
-		music.process_mode = Node.PROCESS_MODE_ALWAYS
-
-func _restore_music() -> void:
-	for music in _music_players:
-		if is_instance_valid(music):
-			music.process_mode = _music_modes[music]
-	_music_players.clear()
-	_music_modes.clear()
-
-func _collect_music(node: Node) -> void:
-	if node is AudioStreamPlayer and (node.name == &"Music" or node.name == &"EscapeMusic"):
-		_music_players.append(node)
-	for child in node.get_children():
-		_collect_music(child)
-
-func _build_ui() -> void:
-	_root = Control.new()
-	_root.name = "Root"
-	_root.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(_root)
-	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.72)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(dim)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var center := CenterContainer.new()
-	_root.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 24)
-	center.add_child(box)
-
-	var prompt := Label.new()
-	prompt.text = prompt_text
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.add_theme_font_size_override("font_size", 110)
-	box.add_child(prompt)
-
-	var hint := Label.new()
-	hint.text = "Click or press SPACE!"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 44)
-	box.add_child(hint)
-
-	_bar = ProgressBar.new()
-	_bar.custom_minimum_size = Vector2(640, 42)
-	_bar.max_value = time_limit
-	_bar.value = time_limit
-	_bar.show_percentage = false
-	box.add_child(_bar)
+	queue_free()

@@ -1,8 +1,47 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bawlsv04sutoo"]
 
-[ext_resource type="Script" path="res://scenes/minigame/minigame.gd" id="1_minigame"]
+[ext_resource type="Script" uid="uid://dtxkdjngg4vr3" path="res://scenes/minigame/minigame.gd" id="1_minigame"]
 
-[node name="Minigame" type="CanvasLayer"]
-process_mode = 3
-layer = 20
+[node name="Minigame" type="Control" unique_id=1211769311]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_minigame")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1127118750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5137255)
+
+[node name="Canvas" type="Control" parent="." unique_id=982877392]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Under" type="TextureRect" parent="Canvas" unique_id=461838170]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Top" type="TextureRect" parent="Canvas" unique_id=331802876]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pencil" type="Sprite2D" parent="." unique_id=900903037]
