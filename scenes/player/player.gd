@@ -380,7 +380,9 @@ func _check_attack_dash_hit() -> void:
 
 	for i in range(get_slide_collision_count()):
 		var body = get_slide_collision(i).get_collider()
-		if not (body is Node) or not body.is_in_group("creature"):
+		# Detect by class as well as group: creature.gd is maintained separately
+		# and may not add itself to the "creature" group.
+		if not (body is creature or (body is Node and body.is_in_group(&"creature"))):
 			continue
 		if _attack_hit_targets.has(body):
 			continue

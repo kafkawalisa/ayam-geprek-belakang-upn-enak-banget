@@ -1,20 +1,33 @@
 [gd_scene format=3 uid="uid://dfyyp1doymbd5"]
 
 [ext_resource type="Script" uid="uid://dt0bwbs36xmrr" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
-[ext_resource type="Texture2D" uid="uid://7k8rrftvhakv" path="res://assets/ui/pencil.png" id="2_8qguk"]
-[ext_resource type="Texture2D" uid="uid://tk5xfsuv2kct" path="res://assets/ui/wings.png" id="3_136eg"]
-[ext_resource type="Texture2D" uid="uid://bghov8geqbqrp" path="res://assets/ui/claws.png" id="4_oj5la"]
+[ext_resource type="Texture2D" uid="uid://bnr8tumhavpnv" path="res://assets/ui/pencil.png" id="2_8qguk"]
+[ext_resource type="Texture2D" uid="uid://dn0g3e7au3xlq" path="res://assets/ui/wings.png" id="3_136eg"]
+[ext_resource type="Texture2D" uid="uid://bj3141bqug8nj" path="res://assets/ui/claw.png" id="4_8qguk"]
+[ext_resource type="Texture2D" uid="uid://jx1c36mn0cby" path="res://assets/ui/1.png" id="5_hp1"]
+[ext_resource type="Texture2D" uid="uid://dfutk2ae07w48" path="res://assets/ui/2.png" id="6_hp2"]
+[ext_resource type="Texture2D" uid="uid://cf7mflax5nug0" path="res://assets/ui/3.png" id="7_hp3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gss2c"]
+atlas = ExtResource("5_hp1")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp2"]
+atlas = ExtResource("6_hp2")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp3"]
+atlas = ExtResource("7_hp3")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp1"]
+atlas = ExtResource("7_hp3")
 
 [node name="Hud" type="CanvasLayer" unique_id=423382710]
 script = ExtResource("1_0mwgc")
+heart_textures = Array[Texture2D]([SubResource("AtlasTexture_gss2c"), SubResource("AtlasTexture_hp2"), SubResource("AtlasTexture_hp3")])
 
-[node name="HealthLabel" type="Label" parent="." unique_id=860668170]
-offset_right = 136.0
-offset_bottom = 124.0
-theme_override_colors/font_color = Color(0.24705882, 0, 0, 1)
-theme_override_font_sizes/font_size = 90
-text = "0"
-horizontal_alignment = 1
+[node name="Heart" type="Sprite2D" parent="." unique_id=1850046213]
+position = Vector2(147, 99)
+scale = Vector2(0.2801376, 0.2801376)
+texture = SubResource("AtlasTexture_hp1")
 
 [node name="Abilities" type="Control" parent="." unique_id=527956044]
 layout_mode = 3
@@ -26,16 +39,16 @@ offset_right = 40.0
 grow_vertical = 0
 
 [node name="pencil" type="Sprite2D" parent="Abilities" unique_id=1345527997]
-position = Vector2(58.52246, -18.47754)
-scale = Vector2(0.08800456, 0.08800456)
+position = Vector2(90.267395, -44.79059)
+scale = Vector2(0.1374248, 0.1374248)
 texture = ExtResource("2_8qguk")
 
 [node name="wings" type="Sprite2D" parent="Abilities" unique_id=1615848248]
-position = Vector2(165, -18)
-scale = Vector2(0.08800456, 0.08800456)
+position = Vector2(215.2674, -44.79059)
+scale = Vector2(0.1374248, 0.1374248)
 texture = ExtResource("3_136eg")
 
 [node name="claws" type="Sprite2D" parent="Abilities" unique_id=1797590228]
-position = Vector2(269, -18)
-scale = Vector2(0.08800456, 0.08800456)
-texture = ExtResource("4_oj5la")
+position = Vector2(343, -45)
+scale = Vector2(0.1374248, 0.1374248)
+texture = ExtResource("4_8qguk")
