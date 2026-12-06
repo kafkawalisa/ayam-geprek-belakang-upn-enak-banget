@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(41, 138)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(52, 138)
+
 [node name="Creature1" type="CharacterBody2D" unique_id=401367502]
 script = ExtResource("1_rk6yh")
 
@@ -26,4 +29,11 @@ target_position = Vector2(0, 100)
 [node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=720166030 groups=["player"]]
 target_position = Vector2(-600, 0)
 
+[node name="Hitbox" type="Area2D" parent="." unique_id=633999887]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1138592569]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_yf5fn")
+
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

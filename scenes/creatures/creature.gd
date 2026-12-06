@@ -3,6 +3,7 @@ class_name  creature
 @onready var ray_cast_player: RayCast2D = $RayCastPlayer
 @onready var ray_cast_floor: RayCast2D = $RayCastFloor
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var hitbox: Area2D = $Hitbox
 
 
 
@@ -97,6 +98,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = 0
 	move_and_slide()
+	_check_player_hit()
 	
 func flip_direction(new_dir:int) -> void:
 	direction = new_dir
@@ -104,7 +106,18 @@ func flip_direction(new_dir:int) -> void:
 	ray_cast_floor.position.x = abs(ray_cast_floor.position.x) * direction
 	ray_cast_floor.force_raycast_update()
 
+func _check_player_hit() -> void:
+	if dead:
+		return
 
+	for body in hitbox.get_overlapping_bodies():
+		if body is Player:
+			# Jangan lukai player jika player sedang menyerang pakai Charge Dash
+			if body.is_dash and body.is_charge_dash:
+				continue
+			
+			body.take_damage(damage_to_deal, global_position)
+			break
 
 func start_dash() -> void:
 	is_dash = true
@@ -116,3 +129,9 @@ func _on_direction_timer_timeout() -> void:
 	if !is_chase:
 		flip_direction(-direction)
 		velocity.x = 0
+
+
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	_check_player_hit()

@@ -293,6 +293,20 @@ texture = ExtResource("3_3p4ft")
 scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_ypulv")
 
+[node name="StaticBody2D49" type="StaticBody2D" parent="Node2D" unique_id=534724486]
+position = Vector2(0.6295755, -0.0990093)
+rotation = 1.5707964
+scale = Vector2(0.0009136856, 0.025347399)
+constant_angular_velocity = 1.5707964
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D49" unique_id=1441602042]
+texture = ExtResource("3_3p4ft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D49" unique_id=570908164]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
+
 [node name="StaticBody2D30" type="StaticBody2D" parent="Node2D" unique_id=1644336426]
 position = Vector2(0.9393792, 0.83615386)
 scale = Vector2(-0.00051481597, 0.0026140725)
