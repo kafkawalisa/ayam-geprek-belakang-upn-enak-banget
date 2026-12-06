@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg58egju1ejke"
-path="res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"
+uid="uid://bghov8geqbqrp"
+path="res://.godot/imported/claws.png-f78463a593cef9e4a46c5aaaa7a213b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Hornet.png"
-dest_files=["res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"]
+source_file="res://assets/ui/claws.png"
+dest_files=["res://.godot/imported/claws.png-f78463a593cef9e4a46c5aaaa7a213b5.ctex"]
 
 [params]
 

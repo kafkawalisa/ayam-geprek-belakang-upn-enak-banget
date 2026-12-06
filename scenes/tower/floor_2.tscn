@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://b8dbqkq42mwju"]
 
+[ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_rkkhm"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
 [ext_resource type="Texture2D" uid="uid://bkrkiuswybsqv" path="res://assets/tower/background/test level 2.png" id="2_rkkhm"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_rkkhm"]
-[ext_resource type="PackedScene" uid="uid://c042osmiqc2ed" path="res://assets/creatures/realism/creature_1.tscn" id="4_rkkhm"]
+[ext_resource type="AudioStream" uid="uid://bflorwd2fhqgx" path="res://assets/audio/bgm/Stage2.ogg" id="5_6tws1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vsmvi"]
 size = Vector2(92, 1181)
@@ -16,6 +17,7 @@ size = Vector2(88, 1068)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkc0e"]
+size = Vector2(25.09967, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m1fji"]
 
@@ -26,6 +28,9 @@ size = Vector2(88, 1068)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3p4ft"]
 
 [node name="Floor2" type="Node2D" unique_id=535286422]
+script = ExtResource("1_rkkhm")
+room_id = &"floor_2"
+unlock_tool = 2
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1114619756]
 z_index = -10
@@ -92,5 +97,16 @@ target_entry = &"from_above"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=344508499]
 shape = SubResource("RectangleShape2D_3p4ft")
 
-[node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("4_rkkhm")]
-position = Vector2(1130, 548)
+[node name="Area2D2" type="Area2D" parent="." unique_id=1657222860]
+position = Vector2(974, -109.99988)
+scale = Vector2(81.6981, 2.803746)
+script = ExtResource("3_rkkhm")
+direction = 2
+target_room = &"floor_3"
+target_entry = &"from_below"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1640840238]
+shape = SubResource("RectangleShape2D_3p4ft")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=437923615]
+stream = ExtResource("5_6tws1")

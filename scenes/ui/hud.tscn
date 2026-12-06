@@ -1,9 +1,41 @@
 [gd_scene format=3 uid="uid://dfyyp1doymbd5"]
 
-[node name="Hud" type="Control" unique_id=1774900743]
+[ext_resource type="Script" uid="uid://dt0bwbs36xmrr" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+[ext_resource type="Texture2D" uid="uid://7k8rrftvhakv" path="res://assets/ui/pencil.png" id="2_8qguk"]
+[ext_resource type="Texture2D" uid="uid://tk5xfsuv2kct" path="res://assets/ui/wings.png" id="3_136eg"]
+[ext_resource type="Texture2D" uid="uid://bghov8geqbqrp" path="res://assets/ui/claws.png" id="4_oj5la"]
+
+[node name="Hud" type="CanvasLayer" unique_id=423382710]
+script = ExtResource("1_0mwgc")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=860668170]
+offset_right = 136.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(0.24705882, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+
+[node name="Abilities" type="Control" parent="." unique_id=527956044]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="pencil" type="Sprite2D" parent="Abilities" unique_id=1345527997]
+position = Vector2(58.52246, -18.47754)
+scale = Vector2(0.08800456, 0.08800456)
+texture = ExtResource("2_8qguk")
+
+[node name="wings" type="Sprite2D" parent="Abilities" unique_id=1615848248]
+position = Vector2(165, -18)
+scale = Vector2(0.08800456, 0.08800456)
+texture = ExtResource("3_136eg")
+
+[node name="claws" type="Sprite2D" parent="Abilities" unique_id=1797590228]
+position = Vector2(269, -18)
+scale = Vector2(0.08800456, 0.08800456)
+texture = ExtResource("4_oj5la")

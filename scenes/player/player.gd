@@ -1,11 +1,12 @@
 extends CharacterBody2D
 class_name Player 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 const SPEED = 450.0
 const DASH_SPEED = 1350.0 
-const MIN_CHARGE_TIME = 2.0
+const MIN_CHARGE_TIME = 1.0
 const DASH_DURATION = 0.3
 #const COOLDOWN_CHARGE = 1.0
 const COOLDOWN_DASH = 1.0 + DASH_DURATION
@@ -21,9 +22,9 @@ const WALL_JUMP_PUSH := 650.0
 const WALL_JUMP_LOCK := 0.15           # seconds of ignored air control
 const WALL_JUMP_COYOTE := 0.15         # grace window to wall jump after leaving a wall
 
-var pencil_unlocked := true
-var wings_unlocked := true
-var claws_unlocked := true
+#var pencil_unlocked := true
+#var wings_unlocked := true
+#var claws_unlocked := true
 
 var jump_stopped := false
 var wings_used := false
@@ -45,13 +46,36 @@ var facing_direction : int = -1
 var dash_direction : int = 0
 var direction
 
+# Creatures already hit by the current attack dash, and the ones the dash is
+# currently passing through so a hit does not interrupt it.
+var _attack_hit_targets: Dictionary = {}
+var _attack_passed_through: Array[Node] = []
+
 
 var _was_on_floor: bool = false
 var _was_on_wall: bool = false
 var _was_wall_sliding: bool = false
 
 
+# The body still moves only in _physics_process (60 TPS). The sprite is drawn
+# ahead by the unused part of the current tick so it doesn't lag the camera.
+func _process(_delta: float) -> void:
+	animated_sprite_2d.global_position = get_visual_position()
+
+func get_visual_position() -> Vector2:
+	var ahead := Engine.get_physics_interpolation_fraction() / float(Engine.physics_ticks_per_second)
+	var predicted := velocity
+	# Don't predict through a floor or wall; that's where extrapolation snaps
+	# back hardest on the next physics tick.
+	if is_on_floor() and predicted.y > 0.0:
+		predicted.y = 0.0
+	if is_on_wall():
+		predicted = predicted.slide(get_wall_normal())
+	return global_position + predicted * ahead
+
 func _physics_process(delta: float) -> void:
+	if not Global.alive:
+		return
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction and not is_wall_charge:
 		facing_direction = direction
@@ -70,17 +94,17 @@ func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
 	if not is_on_floor():
-		is_wall_sliding = not is_dash and is_pressing_into_wall() and velocity.y >= 0.0
+		is_wall_sliding = not is_dash and is_pressing_into_wall() and velocity.y >= 0.0 and Global.claws_unlocked
 		if is_wall_sliding:
 			facing_direction = int(wall_normal.x)
 			wings_used = false
 			velocity.y = move_toward(velocity.y, WALL_SLIDE_SPEED, WALL_SLIDE_ACCEL * delta)
-			animated_sprite_2d.scale.x = -1
-			animated_sprite_2d.offset.x = -wall_normal.x*30
+			animated_sprite_2d.scale = Vector2(-0.1,0.1)
+			animated_sprite_2d.offset.x = -wall_normal.x*100
 			animated_sprite_2d.animation = "wall_cling"
 		else:
 			if _was_wall_sliding:
-				animated_sprite_2d.scale = Vector2(1,1)
+				animated_sprite_2d.scale = Vector2(0.07,0.07)
 				animated_sprite_2d.offset = Vector2(0,0)
 				animated_sprite_2d.animation = "fall"
 			var gravity := get_gravity()
@@ -120,7 +144,7 @@ func _physics_process(delta: float) -> void:
 			stop_dash()
 			
 			animated_sprite_2d.offset = Vector2(0,0)
-			animated_sprite_2d.scale = Vector2(1,1)
+			animated_sprite_2d.scale = Vector2(0.07,0.07)
 			animated_sprite_2d.animation = "fall"
 		
 	elif is_charge :
@@ -130,29 +154,35 @@ func _physics_process(delta: float) -> void:
 			charge_time = min(charge_time + delta, MIN_CHARGE_TIME)
 		else:
 			start_dash()
+
+		# Show the player when the dash has become an attack dash.
+		var charge_ratio := clampf(charge_time / MIN_CHARGE_TIME, 0.0, 1.0)
+		if charge_ratio >= 1.0:
+			var pulse := 0.82 + 0.18 * sin(Time.get_ticks_msec() * 0.012)
+			animated_sprite_2d.modulate = Color(1.0, 0.65 * pulse, 0.2, 1.0)
+		else:
+			animated_sprite_2d.modulate = Color.WHITE.lerp(Color(1.0, 0.86, 0.45), charge_ratio * 0.65)
 		
 	else:
-		if pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
+		if Global.pencil_unlocked and Input.is_action_just_pressed("dash") and not dash_used and not is_dash and not is_charge:
 			is_charge = true
 			charge_time = 0.0
 			is_wall_charge = not is_on_floor() and (is_wall_sliding or _was_wall_sliding)
 			#velocity.y = 0
 			
 			animated_sprite_2d.scale = Vector2(1, 1)
-			if is_on_floor():
-				animated_sprite_2d.animation = "charge"
-			else:
-				if is_wall_charge:
-					is_wall_sliding = false
-					_was_wall_sliding = false
-					var away_dir : int = sign(wall_normal.x)
-					if away_dir == 0:
-						away_dir = -facing_direction
-					facing_direction = away_dir
-					animated_sprite_2d.offset = Vector2(0, 0)
-					animated_sprite_2d.flip_h = facing_direction == 1
-				animated_sprite_2d.animation = "charge_air"
-			animated_sprite_2d.offset.y = 0
+			if not is_on_floor() and is_wall_charge:
+				is_wall_sliding = false
+				_was_wall_sliding = false
+				var away_dir : int = sign(wall_normal.x)
+				if away_dir == 0:
+					away_dir = -facing_direction
+				facing_direction = away_dir
+				animated_sprite_2d.offset = Vector2(0, 0)
+				animated_sprite_2d.flip_h = facing_direction == 1
+			animated_sprite_2d.scale = Vector2(0.1,0.1)
+			animated_sprite_2d.animation = "charge"
+			animated_sprite_2d.offset.y = 200
 		# Get the input direction and handle the movement/deceleration.
 		#var direction di taro ke bagian dash
 		if wall_jump_lock > 0.0:
@@ -175,7 +205,7 @@ func _physics_process(delta: float) -> void:
 				if is_on_floor():
 					animated_sprite_2d.scale = Vector2(0.07,0.07)
 					animated_sprite_2d.animation = "idle"
-					animated_sprite_2d.offset.y = 1
+					animated_sprite_2d.offset.y = -60
 	
 	
 	
@@ -184,13 +214,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and not is_charge:
 		if is_on_floor():
 			start_jump()
-		elif is_wall_sliding and claws_unlocked:
+		elif is_wall_sliding and Global.claws_unlocked:
 			wall_jump()
 		elif ground_coyote_timer > 0.0:
 			start_jump()
-		elif claws_unlocked and wall_coyote_timer > 0.0:
+		elif Global.claws_unlocked and wall_coyote_timer > 0.0:
 			wall_jump()
-		elif (not wings_used) and wings_unlocked:
+		elif (not wings_used) and Global.wings_unlocked:
 			wings_used = true
 			start_jump(true)
 		elif velocity.y < 0.0:
@@ -207,11 +237,13 @@ func _physics_process(delta: float) -> void:
 	
 	#print(position)
 	move_and_slide()
+
+	_check_attack_dash_hit()
 	
 	if _was_on_floor and not is_on_floor() and velocity.y >= 0.0:
 		if not is_charge and not is_dash:
 			animated_sprite_2d.offset = Vector2(0,0)
-			animated_sprite_2d.scale = Vector2(1,1)
+			animated_sprite_2d.scale = Vector2(0.07,0.07)
 			animated_sprite_2d.animation = "fall"
 	
 	
@@ -232,11 +264,16 @@ func start_jump(double: bool = false) -> void:
 	else:
 		jump_timer = JUMP_DURATION
 	
-	animated_sprite_2d.scale = Vector2(1,1)
+	animated_sprite_2d.scale = Vector2(0.07,0.07)
 	#animated_sprite_2d.animation = "jump"
 	animated_sprite_2d.stop()
-	animated_sprite_2d.play("jump")
+	if double:
+		animated_sprite_2d.play("double_jump")
+	else:
+		animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(direction*17,12)
+	
+	audio_stream_player_2d.play()
 	
 func start_dash() -> void:
 	dash_used = true
@@ -244,6 +281,8 @@ func start_dash() -> void:
 	is_dash = true
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH
+	_attack_hit_targets.clear()
+	_clear_attack_exceptions()
 	
 	if is_wall_charge or (not is_on_floor() and is_pressing_into_wall()):
 		# Clinging to a wall: dash away from it.
@@ -260,15 +299,45 @@ func start_dash() -> void:
 	facing_direction = dash_direction
 	is_charge_dash = charge_time >= MIN_CHARGE_TIME
 	velocity.x = dash_direction * DASH_SPEED
-	
-	animated_sprite_2d.scale = Vector2(1, 1)
+
+	animated_sprite_2d.modulate = Color(1.0, 0.65, 0.2, 1.0) if is_charge_dash else Color.WHITE
+
+	animated_sprite_2d.scale = Vector2(0.125, 0.125)
 	animated_sprite_2d.flip_h = dash_direction == 1
 	animated_sprite_2d.animation = "dash"
-	animated_sprite_2d.offset.y = 0
+	animated_sprite_2d.offset.y = 230.0
 
 func stop_dash() -> void:
 	is_dash = false
 	is_charge_dash = false
+	animated_sprite_2d.modulate = Color.WHITE
+	_clear_attack_exceptions()
+
+## Clears movement/combat state after a respawn. Unlocks are left untouched.
+func reset_for_respawn() -> void:
+	stop_dash()
+	velocity = Vector2.ZERO
+	is_charge = false
+	is_wall_charge = false
+	is_wall_sliding = false
+	dash_used = false
+	wings_used = false
+	jump_stopped = false
+	cooldown_dash = 0.0
+	charge_time = 0.0
+	dash_timer = 0.0
+	jump_timer = 0.0
+	wall_coyote_timer = 0.0
+	ground_coyote_timer = 0.0
+	wall_jump_lock = 0.0
+	_was_on_floor = false
+	_was_on_wall = false
+	_was_wall_sliding = false
+	_attack_hit_targets.clear()
+	animated_sprite_2d.offset = Vector2.ZERO
+	animated_sprite_2d.scale = Vector2(0.07, 0.07)
+	animated_sprite_2d.animation = "idle"
+	animated_sprite_2d.flip_h = facing_direction == 1
 
 func wall_jump() -> void:
 	stop_dash()
@@ -289,12 +358,43 @@ func wall_jump() -> void:
 	ground_coyote_timer = 0.0
 
 	animated_sprite_2d.flip_h = push_dir == 1
-	animated_sprite_2d.scale = Vector2(1, 1)
+	animated_sprite_2d.scale = Vector2(0.07, 0.07)
+	animated_sprite_2d.stop()
 	animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
+	
+	audio_stream_player_2d.play()
 
 func is_pressing_into_wall() -> bool:
 	if not is_on_wall() or is_charge:
 		return false
 	wall_normal = get_wall_normal()
 	return direction != 0 and sign(direction) == -sign(wall_normal.x)
+
+## A fully charged dash is an attack. Hitting a creature registers the hit but
+## does not interrupt the dash: the player passes through it and keeps moving.
+## The hit effect can be added here later.
+func _check_attack_dash_hit() -> void:
+	if not is_dash or not is_charge_dash:
+		return
+
+	for i in range(get_slide_collision_count()):
+		var body = get_slide_collision(i).get_collider()
+		if not (body is Node) or not body.is_in_group("creature"):
+			continue
+		if _attack_hit_targets.has(body):
+			continue
+
+		_attack_hit_targets[body] = true
+
+		# Let the rest of this dash move through the creature we just hit.
+		if body is PhysicsBody2D:
+			add_collision_exception_with(body)
+			_attack_passed_through.append(body)
+
+
+func _clear_attack_exceptions() -> void:
+	for body in _attack_passed_through:
+		if is_instance_valid(body):
+			remove_collision_exception_with(body)
+	_attack_passed_through.clear()

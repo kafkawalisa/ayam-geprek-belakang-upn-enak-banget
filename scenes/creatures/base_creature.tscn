@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://eeg7xtl4elsm"]
 
-[ext_resource type="PackedScene" uid="uid://c042osmiqc2ed" path="res://scenes/creatures/creature_1.tscn" id="1_wvbiq"]
+[ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="1_wvbiq"]
 [ext_resource type="Texture2D" uid="uid://bf3s77ejqic" path="res://assets/player/dash/buttonBlue.png" id="2_ikt0j"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="3_jsg5w"]
 
