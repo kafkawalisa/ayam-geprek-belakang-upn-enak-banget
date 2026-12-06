@@ -24,17 +24,13 @@ var damage_to_deal = 1
 var player: Player = null
 var is_dash := false
 var dash_timer := 0.0
-var cooldown_dash := 0.0
-var dash_used := false
+var cooldown_dash := 4.0
 
 
 
 
 
 
-
-func _ready() -> void:
-	add_to_group("creature")
 
 
 func _physics_process(delta: float) -> void:
@@ -72,8 +68,6 @@ func _physics_process(delta: float) -> void:
 		#dash to player
 		if cooldown_dash > 0.0:
 			cooldown_dash -= delta
-			if cooldown_dash <= 0.0:
-				dash_used = false
 			
 		if is_dash:
 			dash_timer -= delta
@@ -83,11 +77,12 @@ func _physics_process(delta: float) -> void:
 			if dash_timer <= 0.0:
 				is_dash = false
 		
-		if cooldown_dash <= 0.0 and not dash_used:
+		if cooldown_dash <= 0.0:
 			start_dash()
 		
 		
 		ray_cast_player.target_position = to_local(player.global_position)
+		
 	
 	
 func flip_direction(new_dir:int) -> void:
@@ -106,7 +101,6 @@ func move():
 		velocity.x = 0
 
 func start_dash() -> void:
-	dash_used = true
 	is_dash = true
 	dash_timer = DASH_DURATION
 	cooldown_dash = COOLDOWN_DASH

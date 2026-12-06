@@ -10,7 +10,7 @@ size = Vector2(1940, 35)
 [node name="BaseCreature" type="Node2D" unique_id=613563469]
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("1_wvbiq")]
-position = Vector2(914, 846)
+position = Vector2(897, 924)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=391808148]
 
