@@ -15,7 +15,7 @@ func reset_run() -> void:
 	alive = true
 	game_over = false
 	minigame_active = false
-	pencil_unlocked = false
-	wings_unlocked = false
-	claws_unlocked = false
+	#pencil_unlocked = false
+	#wings_unlocked = false
+	#claws_unlocked = false
 	health = MAX_HEALTH

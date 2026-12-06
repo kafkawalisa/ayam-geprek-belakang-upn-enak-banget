@@ -70,7 +70,7 @@ var _escape_music: AudioStreamPlayer
 func _ready() -> void:
 	add_to_group("room_manager")
 	_build_escape_ui()
-	change_room(&"outside", &"start")
+	change_room(&"floor_5", &"from_below")
 	# Start fully black (the menu already faded out) and fade the game in.
 	fade_rect.modulate.a = 1.0
 	await get_tree().process_frame

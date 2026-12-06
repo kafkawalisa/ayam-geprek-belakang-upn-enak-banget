@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name  creature
 @onready var ray_cast_player: RayCast2D = $RayCastPlayer
 @onready var ray_cast_floor: RayCast2D = $RayCastFloor
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite := $Sprite
 @onready var hitbox: Area2D = $Hitbox
 
 

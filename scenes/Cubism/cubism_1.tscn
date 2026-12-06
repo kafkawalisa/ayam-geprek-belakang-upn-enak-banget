@@ -27,7 +27,7 @@ size = Vector2(1325.5, 1561)
 [node name="Cubism_1" type="CharacterBody2D" unique_id=1856246327]
 script = ExtResource("1_7npkd")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1839931965]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1839931965]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.27855563
 
@@ -51,3 +51,5 @@ target_position = Vector2(-25000, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1838507549]
 position = Vector2(-78, 208)
 shape = SubResource("RectangleShape2D_3s12g")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
