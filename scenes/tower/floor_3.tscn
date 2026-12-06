@@ -247,6 +247,17 @@ texture = ExtResource("3_hnjmi")
 scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_pqf1e")
 
+[node name="StaticBody2D36" type="StaticBody2D" parent="Node2D" unique_id=592457107]
+position = Vector2(11558, -1415)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D36" unique_id=2405220]
+texture = ExtResource("3_hnjmi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D36" unique_id=1435815552]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_pqf1e")
+
 [node name="StaticBody2D32" type="StaticBody2D" parent="Node2D" unique_id=990137038]
 position = Vector2(13727, -1268)
 scale = Vector2(1.0590338, 31.865826)
@@ -260,7 +271,7 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_pqf1e")
 
 [node name="StaticBody2D33" type="StaticBody2D" parent="Node2D" unique_id=1967039570]
-position = Vector2(13246, -1832)
+position = Vector2(13246, -1830)
 scale = Vector2(1.0590338, 31.865826)
 metadata/_edit_group_ = true
 
@@ -446,6 +457,9 @@ position = Vector2(5496, 2311)
 
 [node name="Creature4" parent="." unique_id=1000129783 instance=ExtResource("5_8fouv")]
 position = Vector2(8049, 2821)
+
+[node name="Creature5" parent="." unique_id=1921414993 instance=ExtResource("5_8fouv")]
+position = Vector2(11541, 357)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=363771817]
 stream = ExtResource("6_2yotu")
