@@ -6,6 +6,10 @@ const FOLLOW_SPEED := 14.0
 const UNLIMITED := 10000000
 const FADE_TIME := 0.2
 const FADE_HOLD := 0.05
+const GAME_OVER_DELAY := 0.5
+const GAME_OVER_FADE := 0.35
+const GAME_OVER_HOLD := 2.5
+const GAME_OVER_BLACK_FADE := 0.6
 # The main menu fades to black before loading this scene, so fade in from black
 # a bit slower than a respawn.
 const START_FADE_TIME := 0.6
@@ -36,6 +40,8 @@ const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 @onready var player: Player = $WorldContainer/Player
 @onready var fade_rect: ColorRect = $Hud/Fade
 @onready var hud: CanvasLayer = $Hud
+@onready var game_over_overlay: Sprite2D = $GameOverLayer/overlay
+@onready var game_over_black: ColorRect = $GameOverLayer/black
 
 
 var current_room: Node2D
@@ -80,14 +86,30 @@ func hurt() -> void:
 		die()
 
 func die() -> void:
+	if not Global.alive:
+		return
 	Global.alive = false
 	Global.game_over = true
-	
-	await get_tree().create_timer(0.5).timeout
-	await _fade_to(1.0)
+
+	# Let the death moment land before covering the screen.
+	await get_tree().create_timer(GAME_OVER_DELAY).timeout
+	await _fade_game_over(1.0)
+	await get_tree().create_timer(GAME_OVER_HOLD).timeout
+	await _fade_game_over_to_black()
+
 	# Load by path instead of preloading: main_menu preloads the world, so a
 	# preload here would be a circular reference and produce an empty scene.
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
+
+func _fade_game_over(alpha: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(game_over_overlay, "modulate:a", alpha, GAME_OVER_FADE)
+	await tween.finished
+
+func _fade_game_over_to_black() -> void:
+	var tween := create_tween()
+	tween.tween_property(game_over_black, "modulate:a", 1.0, GAME_OVER_BLACK_FADE)
+	await tween.finished
 
 ## Fade to black, rebuild the current room, and place the player at the
 ## EntryPoint closest to where they died. Pass an id to force a specific one.

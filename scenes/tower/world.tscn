@@ -3,8 +3,36 @@
 [ext_resource type="Script" uid="uid://66fehsjqvxvn" path="res://scenes/tower/world.gd" id="1_pub3n"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_w1rfp"]
 [ext_resource type="PackedScene" uid="uid://dfyyp1doymbd5" path="res://scenes/ui/hud.tscn" id="3_bnji2"]
-[ext_resource type="Script" path="res://scenes/ui/pause_layer.gd" id="4_pause"]
+[ext_resource type="Script" uid="uid://db1g1606sy2ml" path="res://scenes/ui/pause_layer.gd" id="4_pause"]
 [ext_resource type="PackedScene" path="res://scenes/minigame/minigame.tscn" id="5_minigame"]
+[ext_resource type="Texture2D" uid="uid://cihrrtihoecx1" path="res://assets/ui/paused.png" id="5_nisd0"]
+[ext_resource type="Texture2D" uid="uid://cxneq4ppxtwrc" path="res://assets/ui/button.png" id="6_u747b"]
+[ext_resource type="Texture2D" uid="uid://ds7lqg7g0qffh" path="res://assets/ui/button2.png" id="7_lffkb"]
+[ext_resource type="Texture2D" uid="uid://2p5n3qidyc43" path="res://assets/ui/button3.png" id="8_4ydu7"]
+[ext_resource type="Texture2D" uid="uid://d4jgxb40g7p5l" path="res://assets/ui/button4.png" id="9_mp3yd"]
+[ext_resource type="Texture2D" uid="uid://bgx8q1ki537ja" path="res://assets/ui/game over.png" id="10_lffkb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k48uh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_u747b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lffkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_4ydu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mp3yd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [node name="World" type="Node2D" unique_id=278387045]
 script = ExtResource("1_pub3n")
@@ -35,7 +63,7 @@ process_mode = 3
 layer = 10
 script = ExtResource("4_pause")
 
-[node name="Overlay" type="ColorRect" parent="PauseLayer" unique_id=306144413]
+[node name="bg" type="ColorRect" parent="PauseLayer" unique_id=766754115]
 modulate = Color(0, 0, 0, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,4 +73,58 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.8352941)
 
-[node name="Minigame" parent="." instance=ExtResource("5_minigame")]
+[node name="overlay" type="Sprite2D" parent="PauseLayer" unique_id=1026232947]
+z_index = 10
+texture = ExtResource("5_nisd0")
+offset = Vector2(960, 540)
+
+[node name="Continue" type="Area2D" parent="PauseLayer" unique_id=1376513487]
+position = Vector2(371, 527)
+scale = Vector2(35.174538, 7.0263634)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PauseLayer/Continue" unique_id=1615288641]
+shape = SubResource("RectangleShape2D_k48uh")
+
+[node name="Exit" type="Area2D" parent="PauseLayer" unique_id=698507836]
+position = Vector2(210, 674.00006)
+scale = Vector2(19.012627, 7.0718393)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PauseLayer/Exit" unique_id=1662278450]
+shape = SubResource("RectangleShape2D_k48uh")
+
+[node name="hover_continue" type="AnimatedSprite2D" parent="PauseLayer" unique_id=296291958]
+position = Vector2(847.99994, 566.99994)
+scale = Vector2(0.376866, 0.376866)
+sprite_frames = SubResource("SpriteFrames_k48uh")
+frame_progress = 0.56539845
+
+[node name="hover_exit" type="AnimatedSprite2D" parent="PauseLayer" unique_id=2010510618]
+position = Vector2(481.99985, 704)
+scale = Vector2(0.376866, 0.376866)
+sprite_frames = SubResource("SpriteFrames_k48uh")
+frame_progress = 0.5216437
+
+[node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=228840964]
+process_mode = 3
+layer = 10
+
+[node name="overlay" type="Sprite2D" parent="GameOverLayer" unique_id=309048195]
+modulate = Color(1, 1, 1, 0)
+z_index = 10
+texture = ExtResource("10_lffkb")
+offset = Vector2(960, 540)
+
+[node name="black" type="ColorRect" parent="GameOverLayer" unique_id=1120384571]
+modulate = Color(1, 1, 1, 0)
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Minigame" parent="." unique_id=274767676 instance=ExtResource("5_minigame")]

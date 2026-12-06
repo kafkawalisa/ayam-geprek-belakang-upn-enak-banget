@@ -303,7 +303,7 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_8i3e7")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
-position = Vector2(558, 1440)
+position = Vector2(2778, 870)
 script = ExtResource("3_8i3e7")
 entry_id = &"start"
 

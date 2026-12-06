@@ -125,9 +125,7 @@ func _tween_button_scale(button: Button, target: Vector2) -> void:
 	_scale_tweens[button] = tween
 
 func _on_play_button_pressed() -> void:
-	Global.alive = true
-	Global.game_over = false
-	Global.health = 1
+	Global.reset_run()
 	await _fade_to(1.0)
 	get_tree().change_scene_to_file(WORLD_PATH)
 
