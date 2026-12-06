@@ -50,7 +50,7 @@ func _update_heart() -> void:
 		return
 	heart.texture = texture
 	# Keep every heart the same height even though the crops differ in size.
-	_base_scale = Vector2.ONE * (HEART_HEIGHT / float(texture.get_height()))
+	_base_scale = Vector2.ONE * 0.192
 	heart.scale = _base_scale
 
 func _process(delta: float) -> void:

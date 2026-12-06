@@ -27,7 +27,9 @@ const ROOMS := {
 	&"outside": preload("res://scenes/tower/outside.tscn"),
 	&"floor_1": preload("res://scenes/tower/floor_1.tscn"),
 	&"floor_2": preload("res://scenes/tower/floor_2.tscn"),
-	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
+	&"floor_3": preload("res://scenes/tower/floor_3.tscn"),
+	&"floor_4": preload("res://scenes/tower/floor_4.tscn"),
+	&"floor_5": preload("res://scenes/tower/floor_5.tscn")
 }
 
 const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
@@ -54,7 +56,7 @@ var is_respawning := false
 
 func _ready() -> void:
 	add_to_group("room_manager")
-	change_room(&"outside", &"start")
+	change_room(&"floor_3", &"from_above")
 	# Start fully black (the menu already faded out) and fade the game in.
 	fade_rect.modulate.a = 1.0
 	await get_tree().process_frame
