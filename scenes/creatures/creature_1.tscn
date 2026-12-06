@@ -35,5 +35,7 @@ target_position = Vector2(-600, 0)
 position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_yf5fn")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1611847457]
+
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

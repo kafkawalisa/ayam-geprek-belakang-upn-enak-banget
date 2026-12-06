@@ -8,6 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://cj0dku66nd77t" path="res://assets/audio/bgm/Stage1.ogg" id="5_wd2ie"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="7_y1rb7"]
 [ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="8_y1rb7"]
+[ext_resource type="PackedScene" uid="uid://dwl5qx4mdlgp0" path="res://scenes/Cubism/cubism_1.tscn" id="9_y46x3"]
+[ext_resource type="PackedScene" uid="uid://cmmuyvkh1cdu4" path="res://scenes/Cubism/cubism_2.tscn" id="10_s2nnf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0uat5"]
 
@@ -488,3 +490,11 @@ position = Vector2(8205, 1183)
 
 [node name="Creature2" parent="." unique_id=9498985 instance=ExtResource("8_y1rb7")]
 position = Vector2(11167, 1376)
+
+[node name="Cubism_1" parent="." unique_id=1856246327 instance=ExtResource("9_y46x3")]
+position = Vector2(6777, 2000)
+scale = Vector2(0.07, 0.07)
+
+[node name="Cubism_2" parent="." unique_id=767189935 instance=ExtResource("10_s2nnf")]
+position = Vector2(13613, 677)
+scale = Vector2(0.07, 0.07)
