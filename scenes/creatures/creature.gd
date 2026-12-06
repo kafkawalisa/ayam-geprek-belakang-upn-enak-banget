@@ -25,6 +25,13 @@ var is_dash := false
 var dash_timer := 0.0
 var cooldown_dash := 4.0
 
+## Sprite shown in the scribble/erase minigame.
+## `full_texture` defaults to the creature's own sprite; `simple_texture` is the
+## barebones sprite revealed in ERASE mode and defaults to `full_texture`.
+@export var full_texture: Texture2D
+@export var simple_texture: Texture2D
+@export var minigame_mode: Minigame.Mode = Minigame.Mode.SCRIBBLE
+
 
 
 

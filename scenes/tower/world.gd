@@ -240,6 +240,14 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1, ta
 
 	# Escape rule: entering a lower floor resets the countdown, and reaching the
 	# outside means the player made it out of the tower.
+	if room_id == &"floor_1":
+		$Camera2D/StaticBackground.hide()
+		$Background.hide()
+		$Background2.hide()
+	elif room_id == &"outside":
+		$Camera2D/StaticBackground.show()
+		$Background.show()
+		$Background2.show()
 	if escape_active:
 		if room_id == &"outside":
 			_finish_escape()

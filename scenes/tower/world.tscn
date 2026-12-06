@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cvw7uh1m2bwqi" path="res://assets/tower/background/ground level parallax1_20261206214328.png" id="3_ov7xw"]
 [ext_resource type="Texture2D" uid="uid://djail48sbkv81" path="res://assets/tower/background/ground level parallax2_20261206214424.png" id="4_6xfb2"]
 [ext_resource type="Script" uid="uid://db1g1606sy2ml" path="res://scenes/ui/pause_layer.gd" id="4_pause"]
-[ext_resource type="PackedScene" uid="uid://bawlsv04sutoo" path="res://scenes/minigame/minigame.tscn" id="5_minigame"]
+[ext_resource type="Texture2D" uid="uid://fwt8wlsvfomp" path="res://assets/tower/background/insidetower_bg_20261206222505.png" id="5_6xfb2"]
 [ext_resource type="Texture2D" uid="uid://cihrrtihoecx1" path="res://assets/ui/paused.png" id="5_nisd0"]
 [ext_resource type="Texture2D" uid="uid://cxneq4ppxtwrc" path="res://assets/ui/button.png" id="6_u747b"]
 [ext_resource type="Texture2D" uid="uid://ds7lqg7g0qffh" path="res://assets/ui/button2.png" id="7_lffkb"]
@@ -64,6 +64,34 @@ scroll_scale = Vector2(0.06, 0.02)
 [node name="Image" type="Sprite2D" parent="Background2" unique_id=589758031]
 position = Vector2(2100, 638)
 texture = ExtResource("4_6xfb2")
+
+[node name="Background3" type="Parallax2D" parent="." unique_id=1080415444]
+z_index = -5
+scroll_scale = Vector2(0.06, 0.02)
+
+[node name="Image" type="Sprite2D" parent="Background3" unique_id=1129271730]
+z_index = -100
+position = Vector2(1336, 424)
+scale = Vector2(1.2773213, 1.2773213)
+texture = ExtResource("5_6xfb2")
+
+[node name="Image2" type="Sprite2D" parent="Background3" unique_id=986742181]
+z_index = -100
+position = Vector2(4090, 424)
+scale = Vector2(1.2773213, 1.2773213)
+texture = ExtResource("5_6xfb2")
+
+[node name="Image3" type="Sprite2D" parent="Background3" unique_id=1789854897]
+z_index = -100
+position = Vector2(1336.5911, -955.24646)
+scale = Vector2(1.2773213, 1.2773213)
+texture = ExtResource("5_6xfb2")
+
+[node name="Image4" type="Sprite2D" parent="Background3" unique_id=2113395764]
+z_index = -100
+position = Vector2(4090.5908, -955.24646)
+scale = Vector2(1.2773213, 1.2773213)
+texture = ExtResource("5_6xfb2")
 
 [node name="WorldContainer" type="Node2D" parent="." unique_id=1657172594]
 
@@ -151,8 +179,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Minigame" parent="." unique_id=274767676 instance=ExtResource("5_minigame")]
 
 [node name="GameOver" type="AudioStreamPlayer" parent="." unique_id=268736123]
 stream = ExtResource("15_6xfb2")

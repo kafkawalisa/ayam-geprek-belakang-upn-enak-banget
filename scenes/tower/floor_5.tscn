@@ -6,7 +6,11 @@
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="4_8qpw6"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="5_5pk0a"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="7_83uff"]
-[ext_resource type="Script" path="res://scenes/tower/escape_portal.gd" id="8_portal"]
+[ext_resource type="Texture2D" uid="uid://d3xawfu6pel8a" path="res://assets/tower/props/portalconnector.png" id="8_8qpw6"]
+[ext_resource type="Script" uid="uid://dexw2xknuqttv" path="res://scenes/tower/escape_portal.gd" id="8_portal"]
+[ext_resource type="Texture2D" uid="uid://dokim3acmptxk" path="res://assets/tower/props/portal_1.png" id="9_5pk0a"]
+[ext_resource type="Texture2D" uid="uid://cupl8fedcvqnv" path="res://assets/tower/props/portal_2.png" id="10_0p3r2"]
+[ext_resource type="Texture2D" uid="uid://5lto841xgf0x" path="res://assets/tower/props/portal_3.png" id="11_83uff"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0uat5"]
 
@@ -15,6 +19,23 @@ size = Vector2(320, 560)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_37g24"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqxgd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_5pk0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0p3r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_83uff")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Floor5" type="Node2D" unique_id=1346585728]
 script = ExtResource("1_sqxgd")
 room_id = &"floor_5"
@@ -22,8 +43,8 @@ room_size = Vector2(6501.567, 2958.688)
 unlock_tool = 2
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=958390780]
-modulate = Color(1, 0.75, 0.86249995, 1)
-z_index = -10
+modulate = Color(0.36862746, 0.21176471, 0.101960786, 1)
+z_index = -100
 scale = Vector2(6501.567, 2949.218)
 texture = ExtResource("2_xgtdp")
 offset = Vector2(0.5, 0.5)
@@ -170,3 +191,15 @@ shape = SubResource("RectangleShape2D_37g24")
 [node name="Player" parent="." unique_id=1797462761 instance=ExtResource("7_83uff")]
 position = Vector2(-311, 2808)
 scale = Vector2(1, 1)
+
+[node name="Portals" type="Node2D" parent="." unique_id=789414507]
+position = Vector2(-311, 2808)
+
+[node name="Connector" type="Sprite2D" parent="Portals" unique_id=505139408]
+position = Vector2(4810, -1635)
+texture = ExtResource("8_8qpw6")
+
+[node name="Portal" type="AnimatedSprite2D" parent="Portals" unique_id=2024644529]
+position = Vector2(4837.0005, -2334)
+scale = Vector2(2.2223158, 1.9874729)
+sprite_frames = SubResource("SpriteFrames_sqxgd")

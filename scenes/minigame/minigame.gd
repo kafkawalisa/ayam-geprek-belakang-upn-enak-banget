@@ -1,3 +1,4 @@
+class_name Minigame
 extends Control
 
 signal progress_changed(value: float)
