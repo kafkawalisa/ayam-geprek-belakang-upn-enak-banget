@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="3_8i3e7"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="4_1xnaq"]
 [ext_resource type="Texture2D" uid="uid://da4kfv7yg288h" path="res://assets/tower/foreground/ground level decor_20261206214251.png" id="4_8i3e7"]
+[ext_resource type="Texture2D" uid="uid://bfr46tc1a7eey" path="res://assets/ui/tutorial 1.png" id="5_csxs6"]
+[ext_resource type="Texture2D" uid="uid://bvxq8wpl5cem5" path="res://assets/ui/AWD.png" id="6_5u5rf"]
 [ext_resource type="AudioStream" uid="uid://c7l75130h2alj" path="res://assets/audio/bgm/title.mp3" id="6_m6681"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8i3e7"]
@@ -37,6 +39,18 @@ z_index = 3
 position = Vector2(6954.999, 1490.5)
 scale = Vector2(3.312222, 3.3122225)
 texture = ExtResource("4_8i3e7")
+
+[node name="Decor2" type="Sprite2D" parent="." unique_id=1456930753]
+z_index = 3
+position = Vector2(729, 1350.0001)
+scale = Vector2(0.6285993, 0.6285994)
+texture = ExtResource("5_csxs6")
+
+[node name="Decor3" type="Sprite2D" parent="." unique_id=616892698]
+z_index = 3
+position = Vector2(688, 1477)
+scale = Vector2(3.6476247, 3.6476254)
+texture = ExtResource("6_5u5rf")
 
 [node name="Ground" type="Node2D" parent="." unique_id=328505378]
 
