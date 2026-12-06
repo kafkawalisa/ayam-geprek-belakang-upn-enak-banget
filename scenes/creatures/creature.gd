@@ -112,7 +112,7 @@ func start_dash() -> void:
 	cooldown_dash = COOLDOWN_DASH
 
 func _on_direction_timer_timeout() -> void:
-	$DirectionTimer.wait_time = 2
+	$DirectionTimer.wait_time = 10
 	if !is_chase:
 		flip_direction(-direction)
 		velocity.x = 0
