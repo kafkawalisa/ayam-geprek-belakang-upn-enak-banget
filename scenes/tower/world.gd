@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 	var target := _camera_target(current_room.position, _room_size, player.get_visual_position())
 	camera.position = camera.position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
 
-func change_room(room_id: StringName, entry: StringName, direction: int = -1) -> void:
+func change_room(room_id: StringName, entry: StringName, direction: int = -1, target_align: int = 0, target_offset: Vector2 = Vector2.ZERO) -> void:
 	if is_transitioning or not ROOMS.has(room_id):
 		return
 	is_transitioning = true
@@ -54,7 +54,8 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 	# also handles rooms of different sizes.
 	var next_pos: Vector2
 	if is_directional:
-		next_pos = _next_room_position(room_id, direction, next_size)
+		next_pos = _next_room_position(room_id, direction, next_size, target_align)
+		next_pos += target_offset
 	else:
 		next_pos = current_room.position if current_room else Vector2.ZERO
 	next_room.position = next_pos
@@ -89,27 +90,38 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1) ->
 # Align the edge we leave through, and snap the other axis to the chunk of the
 # next room that contains the player. This keeps transitions correct when the
 # two rooms have different widths/heights.
-func _next_room_position(room_id: StringName, direction: int, next_size: Vector2) -> Vector2:
+func _next_room_position(room_id: StringName, direction: int, next_size: Vector2, target_align: int) -> Vector2:
 	var source_pos := current_room.position if current_room else Vector2.ZERO
 	var source_size := _room_size
 	var pos := source_pos
 	match direction:
 		0: # Right
 			pos.x = source_pos.x + source_size.x
-			pos.y = _aligned_axis(player.global_position.y, source_pos.y, next_size.y)
+			pos.y = _perpendicular_axis(target_align, source_pos.y, source_size.y, next_size.y, player.global_position.y)
 		1: # Left
 			pos.x = source_pos.x - next_size.x
-			pos.y = _aligned_axis(player.global_position.y, source_pos.y, next_size.y)
+			pos.y = _perpendicular_axis(target_align, source_pos.y, source_size.y, next_size.y, player.global_position.y)
 		2: # Up
 			pos.y = source_pos.y - next_size.y
-			pos.x = _aligned_axis(player.global_position.x, source_pos.x, next_size.x)
+			pos.x = _perpendicular_axis(target_align, source_pos.x, source_size.x, next_size.x, player.global_position.x)
 		3: # Down
 			pos.y = source_pos.y + source_size.y
-			pos.x = _aligned_axis(player.global_position.x, source_pos.x, next_size.x)
+			pos.x = _perpendicular_axis(target_align, source_pos.x, source_size.x, next_size.x, player.global_position.x)
 	return pos
 
-func _aligned_axis(player_coord: float, source_start: float, next_size: float) -> float:
-	return source_start + floor((player_coord - source_start) / next_size) * next_size
+# Places the next room on the axis that is not fixed by the exit direction.
+# 0 = Auto (chunk containing the player), 1 = Start (top/left),
+# 2 = Center, 3 = End (bottom/right).
+func _perpendicular_axis(align: int, source_start: float, source_length: float, next_length: float, player_coord: float) -> float:
+	match align:
+		1:
+			return source_start
+		2:
+			return source_start + (source_length - next_length) * 0.5
+		3:
+			return source_start + source_length - next_length
+		_:
+			return source_start + floor((player_coord - source_start) / next_length) * next_length
 
 func _camera_target(room_pos: Vector2, room_size: Vector2, focus: Vector2) -> Vector2:
 	var half := SCREEN_SIZE * 0.5

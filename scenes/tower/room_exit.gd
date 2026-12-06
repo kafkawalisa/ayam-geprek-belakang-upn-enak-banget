@@ -7,6 +7,16 @@ extends Area2D
 @export var target_room: StringName
 @export var target_entry: StringName = &"default"
 
+## How the target room lines up on the axis perpendicular to this exit.
+## Auto = snap to the chunk containing the player (old behavior).
+## Start = align top/left edges. Center = align middles. End = align bottom/right edges.
+@export_enum("Auto", "Start", "Center", "End") var target_align: int = 0
+
+## Extra pixel shift for the target room, applied after alignment.
+## For a Left/Right exit use Y: negative moves the next room up, positive down.
+## For an Up/Down exit use X: negative moves it left, positive right.
+@export var target_offset: Vector2 = Vector2.ZERO
+
 # 0 = Right, 1 = Left, 2 = Up, 3 = Down.
 const DIRECTION_VECTORS := {
 	0: Vector2.RIGHT,
@@ -42,5 +52,5 @@ func _physics_process(_delta: float) -> void:
 		if player.velocity.dot(travel) > 0.0:
 			var manager := get_tree().get_first_node_in_group("room_manager")
 			if manager and not manager.is_transitioning:
-				manager.change_room(target_room, target_entry, direction)
+				manager.change_room(target_room, target_entry, direction, target_align, target_offset)
 			return

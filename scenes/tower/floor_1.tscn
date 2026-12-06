@@ -102,6 +102,7 @@ script = ExtResource("3_w22lx")
 direction = 2
 target_room = &"floor_2"
 target_entry = &"test2"
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]
 shape = SubResource("RectangleShape2D_37g24")
@@ -113,6 +114,9 @@ script = ExtResource("3_w22lx")
 direction = 1
 target_room = &"outside"
 target_entry = &"from_right"
+target_align = 3
+target_offset = Vector2(0, 500)
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=509541074]
 shape = SubResource("RectangleShape2D_37g24")

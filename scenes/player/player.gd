@@ -265,7 +265,10 @@ func start_jump(double: bool = false) -> void:
 	animated_sprite_2d.scale = Vector2(0.07,0.07)
 	#animated_sprite_2d.animation = "jump"
 	animated_sprite_2d.stop()
-	animated_sprite_2d.play("jump")
+	if double:
+		animated_sprite_2d.play("double_jump")
+	else:
+		animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(direction*17,12)
 	
 	audio_stream_player_2d.play()

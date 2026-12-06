@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c1qjqayaeux3i"]
 
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_jg6g4"]
-[ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="2_m6681"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="3_8i3e7"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_m6681"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="4_1xnaq"]
@@ -15,11 +14,6 @@
 script = ExtResource("1_jg6g4")
 room_id = &"outside"
 room_size = Vector2(7457, 2935)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=661771856]
-z_index = -10
-position = Vector2(960, 540)
-texture = ExtResource("2_m6681")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=328505378]
 
@@ -155,7 +149,7 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_8i3e7")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
-position = Vector2(334, 1331)
+position = Vector2(7170, 2060)
 script = ExtResource("3_8i3e7")
 entry_id = &"start"
 
@@ -170,6 +164,8 @@ scale = Vector2(21.129713, 37.509663)
 script = ExtResource("4_1xnaq")
 target_room = &"floor_1"
 target_entry = &"from_right"
+target_align = 3
+target_offset = Vector2(0, -500)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]

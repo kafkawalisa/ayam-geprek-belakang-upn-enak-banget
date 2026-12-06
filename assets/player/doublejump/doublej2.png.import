@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjrf6nfk8kbcq"
-path="res://.godot/imported/idle 3.png-0e1d708f304434d4b8197eb47e58a737.ctex"
+uid="uid://osguilthq3yc"
+path="res://.godot/imported/doublej2.png-8f9ebac5daee1121e43d5040e5fa67b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/idle 3.png"
-dest_files=["res://.godot/imported/idle 3.png-0e1d708f304434d4b8197eb47e58a737.ctex"]
+source_file="res://assets/player/doublejump/doublej2.png"
+dest_files=["res://.godot/imported/doublej2.png-8f9ebac5daee1121e43d5040e5fa67b8.ctex"]
 
 [params]
 
