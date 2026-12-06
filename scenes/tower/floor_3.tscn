@@ -27,9 +27,14 @@ offset = Vector2(0.5, 0.5)
 metadata/_edit_lock_ = true
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
-position = Vector2(963, 2978)
+position = Vector2(1237, 2763)
 script = ExtResource("2_8fouv")
 entry_id = &"from_below"
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1762410939]
+position = Vector2(13505, 694)
+script = ExtResource("2_8fouv")
+entry_id = &"from_above"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1911775897]
 position = Vector2(960, 3071)
@@ -38,8 +43,22 @@ script = ExtResource("3_2yotu")
 direction = 3
 target_room = &"floor_2"
 target_entry = &"from_above"
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=344508499]
+shape = SubResource("RectangleShape2D_3p4ft")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=443643243]
+position = Vector2(13504, -47.99994)
+scale = Vector2(100.681, 2.836)
+script = ExtResource("3_2yotu")
+direction = 2
+target_room = &"floor_4"
+target_entry = &"from_below"
+target_align = 3
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1617198756]
 shape = SubResource("RectangleShape2D_3p4ft")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=974173639]

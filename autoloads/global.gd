@@ -4,9 +4,9 @@ var alive = true
 var game_over = false
 ## True while a minigame popup is freezing the game.
 var minigame_active := false
-var pencil_unlocked := false
-var wings_unlocked := false
-var claws_unlocked := false
+var pencil_unlocked := true
+var wings_unlocked := true
+var claws_unlocked := true
 const MAX_HEALTH := 3
 var health : int = MAX_HEALTH
 

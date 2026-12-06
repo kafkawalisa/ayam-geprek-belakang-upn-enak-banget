@@ -1,7 +1,9 @@
 extends CharacterBody2D
 class_name Player 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var jump_sfx: AudioStreamPlayer2D = $Jump
+@onready var dash_sfx: AudioStreamPlayer2D = $Dash
+@onready var hurt_sfx: AudioStreamPlayer2D = $Hurt
 
 
 const SPEED = 450.0
@@ -106,7 +108,13 @@ func _physics_process(delta: float) -> void:
 			if _was_wall_sliding:
 				animated_sprite_2d.scale = Vector2(0.07,0.07)
 				animated_sprite_2d.offset = Vector2(0,0)
-				animated_sprite_2d.animation = "fall"
+				if Global.claws_unlocked:
+					animated_sprite_2d.animation = "fall_pencil_claws"
+				else:
+					if Global.pencil_unlocked:
+						animated_sprite_2d.animation = "fall_pencil"
+					else:
+						animated_sprite_2d.animation = "fall"
 			var gravity := get_gravity()
 			if Input.is_action_pressed("jump") and velocity.y < 0.0 and not jump_stopped:
 				gravity *= JUMP_HOLD_GRAVITY_SCALE
@@ -145,7 +153,13 @@ func _physics_process(delta: float) -> void:
 			
 			animated_sprite_2d.offset = Vector2(0,0)
 			animated_sprite_2d.scale = Vector2(0.07,0.07)
-			animated_sprite_2d.animation = "fall"
+			if Global.claws_unlocked:
+				animated_sprite_2d.animation = "fall_pencil_claws"
+			else:
+				if Global.pencil_unlocked:
+					animated_sprite_2d.animation = "fall_pencil"
+				else:
+					animated_sprite_2d.animation = "fall"
 		
 	elif is_charge :
 		velocity.x = move_toward(velocity.x, 0, SPEED/10)
@@ -198,13 +212,25 @@ func _physics_process(delta: float) -> void:
 					velocity.x = move_toward(velocity.x, direction * SPEED, SPEED/10)
 				if is_on_floor():
 					animated_sprite_2d.scale = Vector2(0.07,0.07)
-					animated_sprite_2d.animation = "run"
+					if Global.claws_unlocked:
+						animated_sprite_2d.animation = "run_pencil_claws"
+					else:
+						if Global.pencil_unlocked:
+							animated_sprite_2d.animation = "run_pencil"
+						else:
+							animated_sprite_2d.animation = "run"
 					animated_sprite_2d.offset.y = 16
 			else:
 				velocity.x = move_toward(velocity.x, 0, SPEED/10)
 				if is_on_floor():
 					animated_sprite_2d.scale = Vector2(0.07,0.07)
-					animated_sprite_2d.animation = "idle"
+					if Global.claws_unlocked:
+						animated_sprite_2d.animation = "idle_pencil_claws"
+					else:
+						if Global.pencil_unlocked:
+							animated_sprite_2d.animation = "idle_pencil"
+						else:
+							animated_sprite_2d.animation = "idle"
 					animated_sprite_2d.offset.y = -60
 	
 	
@@ -244,7 +270,13 @@ func _physics_process(delta: float) -> void:
 		if not is_charge and not is_dash:
 			animated_sprite_2d.offset = Vector2(0,0)
 			animated_sprite_2d.scale = Vector2(0.07,0.07)
-			animated_sprite_2d.animation = "fall"
+			if Global.claws_unlocked:
+				animated_sprite_2d.animation = "fall_pencil_claws"
+			else:
+				if Global.pencil_unlocked:
+					animated_sprite_2d.animation = "fall_pencil"
+				else:
+					animated_sprite_2d.animation = "fall"
 	
 	
 		
@@ -270,10 +302,16 @@ func start_jump(double: bool = false) -> void:
 	if double:
 		animated_sprite_2d.play("double_jump")
 	else:
-		animated_sprite_2d.play("jump")
+		if Global.claws_unlocked:
+			animated_sprite_2d.play("jump_pencil_claws")
+		else:
+			if Global.pencil_unlocked:
+				animated_sprite_2d.play("jump_pencil")
+			else:
+				animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(direction*17,12)
 	
-	audio_stream_player_2d.play()
+	jump_sfx.play()
 	
 func start_dash() -> void:
 	dash_used = true
@@ -304,8 +342,13 @@ func start_dash() -> void:
 
 	animated_sprite_2d.scale = Vector2(0.125, 0.125)
 	animated_sprite_2d.flip_h = dash_direction == 1
-	animated_sprite_2d.animation = "dash"
+	if Global.pencil_unlocked:
+		animated_sprite_2d.animation = "dash_pencil"
+	else:
+		animated_sprite_2d.animation = "dash"
 	animated_sprite_2d.offset.y = 230.0
+	
+	dash_sfx.play()
 
 func stop_dash() -> void:
 	is_dash = false
@@ -336,7 +379,13 @@ func reset_for_respawn() -> void:
 	_attack_hit_targets.clear()
 	animated_sprite_2d.offset = Vector2.ZERO
 	animated_sprite_2d.scale = Vector2(0.07, 0.07)
-	animated_sprite_2d.animation = "idle"
+	if Global.claws_unlocked:
+		animated_sprite_2d.animation = "idle_pencil_claws"
+	else:
+		if Global.pencil_unlocked:
+			animated_sprite_2d.animation = "idle_pencil"
+		else:
+			animated_sprite_2d.animation = "idle"
 	animated_sprite_2d.flip_h = facing_direction == 1
 
 func wall_jump() -> void:
@@ -360,10 +409,16 @@ func wall_jump() -> void:
 	animated_sprite_2d.flip_h = push_dir == 1
 	animated_sprite_2d.scale = Vector2(0.07, 0.07)
 	animated_sprite_2d.stop()
-	animated_sprite_2d.play("jump")
+	if Global.claws_unlocked:
+		animated_sprite_2d.play("jump_pencil_claws")
+	else:
+		if Global.pencil_unlocked:
+			animated_sprite_2d.play("jump_pencil")
+		else:
+			animated_sprite_2d.play("jump")
 	animated_sprite_2d.offset = Vector2(push_dir * 17, 12)
 	
-	audio_stream_player_2d.play()
+	jump_sfx.play()
 
 func is_pressing_into_wall() -> bool:
 	if not is_on_wall() or is_charge:
