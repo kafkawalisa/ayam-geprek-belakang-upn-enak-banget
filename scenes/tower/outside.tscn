@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_jg6g4"]
 [ext_resource type="Texture2D" uid="uid://dsc6kxh0vryv6" path="res://assets/ui/white.png" id="2_m6681"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="3_8i3e7"]
-[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_m6681"]
+[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_m6681"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="4_1xnaq"]
 [ext_resource type="AudioStream" uid="uid://c7l75130h2alj" path="res://assets/audio/bgm/title.mp3" id="6_m6681"]
 
@@ -17,6 +17,7 @@ room_id = &"outside"
 room_size = Vector2(7457, 2935)
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=663231053]
+modulate = Color(1, 0.75, 0.86249995, 1)
 z_index = -10
 scale = Vector2(13906.555, 2958.6885)
 texture = ExtResource("2_m6681")

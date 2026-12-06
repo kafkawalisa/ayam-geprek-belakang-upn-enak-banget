@@ -2,7 +2,7 @@ extends Node
 
 var alive = true
 var game_over = false
-var pencil_unlocked := true
-var wings_unlocked := true
-var claws_unlocked := true
+var pencil_unlocked := false
+var wings_unlocked := false
+var claws_unlocked := false
 var health : int = 1

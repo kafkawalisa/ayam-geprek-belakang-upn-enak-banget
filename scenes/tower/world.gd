@@ -6,6 +6,9 @@ const FOLLOW_SPEED := 14.0
 const UNLIMITED := 10000000
 const FADE_TIME := 0.2
 const FADE_HOLD := 0.05
+# The main menu fades to black before loading this scene, so fade in from black
+# a bit slower than a respawn.
+const START_FADE_TIME := 0.6
 const NO_MARKER := Vector2.INF
 
 # 0 = Right, 1 = Left, 2 = Up, 3 = Down.
@@ -23,7 +26,7 @@ const ROOMS := {
 	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
 }
 
-var main_menu = preload("res://scenes/ui/main_menu.tscn")
+const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
 
 ## How far below the room's bottom edge the player must fall before respawning.
 @export var pit_margin := 200.0
@@ -45,8 +48,11 @@ var is_respawning := false
 
 func _ready() -> void:
 	add_to_group("room_manager")
-	fade_rect.modulate.a = 0.0
 	change_room(&"outside", &"start")
+	# Start fully black (the menu already faded out) and fade the game in.
+	fade_rect.modulate.a = 1.0
+	await get_tree().process_frame
+	await _fade_to(0.0, START_FADE_TIME)
 
 # Celeste-style follow: only moves inside the current room, and never while a
 # transition is panning the camera itself.
@@ -66,7 +72,7 @@ func _physics_process(_delta: float) -> void:
 		hurt()
 		if Global.alive:
 			respawn()
-	hud.update_health()
+	hud.update_hud()
 
 func hurt() -> void:
 	Global.health -= 1
@@ -79,7 +85,9 @@ func die() -> void:
 	
 	await get_tree().create_timer(0.5).timeout
 	await _fade_to(1.0)
-	get_tree().change_scene_to_packed(main_menu)
+	# Load by path instead of preloading: main_menu preloads the world, so a
+	# preload here would be a circular reference and produce an empty scene.
+	get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 ## Fade to black, rebuild the current room, and place the player at the
 ## EntryPoint closest to where they died. Pass an id to force a specific one.
@@ -109,9 +117,9 @@ func respawn(entry: StringName = &"") -> void:
 func set_checkpoint(room_id: StringName, world_position: Vector2) -> void:
 	_checkpoints[room_id] = world_position
 
-func _fade_to(alpha: float) -> void:
+func _fade_to(alpha: float, duration: float = FADE_TIME) -> void:
 	var tween := create_tween()
-	tween.tween_property(fade_rect, "modulate:a", alpha, FADE_TIME)
+	tween.tween_property(fade_rect, "modulate:a", alpha, duration)
 	await tween.finished
 
 func _reload_current_room() -> void:

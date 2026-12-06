@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_cajhb"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_8fouv"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_2yotu"]
-[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_hnjmi"]
+[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_hnjmi"]
 [ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="5_8fouv"]
 [ext_resource type="AudioStream" uid="uid://ceqij53dcmcqi" path="res://assets/audio/bgm/Stage3.ogg" id="6_2yotu"]
 

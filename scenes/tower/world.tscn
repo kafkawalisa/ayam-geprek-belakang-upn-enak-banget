@@ -19,7 +19,7 @@ scale = Vector2(1, 1)
 [node name="Hud" parent="." unique_id=423382710 instance=ExtResource("3_bnji2")]
 
 [node name="Fade" type="ColorRect" parent="Hud" unique_id=244852935]
-modulate = Color(1, 1, 1, 0)
+modulate = Color(0, 0, 0, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

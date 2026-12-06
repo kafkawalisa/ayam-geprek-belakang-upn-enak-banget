@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0c28hnhacfll"
-path="res://.godot/imported/buttonBlue.png-c0ec4a35b8d367710f169963d393f1d8.ctex"
+uid="uid://bghov8geqbqrp"
+path="res://.godot/imported/claws.png-f78463a593cef9e4a46c5aaaa7a213b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/buttonBlue.png"
-dest_files=["res://.godot/imported/buttonBlue.png-c0ec4a35b8d367710f169963d393f1d8.ctex"]
+source_file="res://assets/ui/claws.png"
+dest_files=["res://.godot/imported/claws.png-f78463a593cef9e4a46c5aaaa7a213b5.ctex"]
 
 [params]
 
