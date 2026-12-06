@@ -24,6 +24,6 @@ autostart = true
 target_position = Vector2(0, 100)
 
 [node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=720166030 groups=["player"]]
-target_position = Vector2(-500, 0)
+target_position = Vector2(-600, 0)
 
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]

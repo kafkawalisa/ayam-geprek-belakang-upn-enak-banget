@@ -66,12 +66,8 @@ func _physics_process(delta: float) -> void:
 			var new_dir = sign(dir_to_player)
 			if new_dir != direction:
 				flip_direction(new_dir)
-		if ray_cast_floor.is_colliding() and not is_on_wall():
-			velocity.x = direction * SPEED
-		else:
-			velocity.x = 0.0
-		if not ray_cast_floor.is_colliding():
-			velocity.x = 0.0
+		velocity.x = direction * SPEED
+		
 		
 		#dash to player
 		if cooldown_dash > 0.0:
