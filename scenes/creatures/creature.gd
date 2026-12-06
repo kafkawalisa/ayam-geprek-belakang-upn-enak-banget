@@ -33,10 +33,6 @@ var cooldown_dash := 4.0
 
 
 
-func _ready() -> void:
-	add_to_group("creature")
-
-
 func _physics_process(delta: float) -> void:
 	
 		# Add the gravity.
@@ -86,6 +82,7 @@ func _physics_process(delta: float) -> void:
 		
 		
 		ray_cast_player.target_position = to_local(player.global_position)
+		
 	
 	
 func flip_direction(new_dir:int) -> void:
