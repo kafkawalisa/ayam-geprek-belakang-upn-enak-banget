@@ -12,9 +12,9 @@ script = ExtResource("1_fe2o3")
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=72263369]
 modulate = Color(0.8, 0.5649333, 0.456, 1)
+position = Vector2(960, 540)
 z_index = -10
 texture = ExtResource("2_uhagc")
-offset = Vector2(960, 540)
 
 [node name="Buttons" type="Control" parent="." unique_id=2069700517]
 layout_mode = 3
