@@ -24,7 +24,7 @@ var damage_to_deal = 1
 var player: Player = null
 var is_dash := false
 var dash_timer := 0.0
-var cooldown_dash := 0.0
+var cooldown_dash := 4.0
 
 
 
