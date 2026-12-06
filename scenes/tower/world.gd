@@ -56,7 +56,7 @@ var is_respawning := false
 
 func _ready() -> void:
 	add_to_group("room_manager")
-	change_room(&"floor_3", &"from_above")
+	change_room(&"outside", &"start")
 	# Start fully black (the menu already faded out) and fade the game in.
 	fade_rect.modulate.a = 1.0
 	await get_tree().process_frame

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_1cuc5"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="4_arpwu"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="5_bcvnc"]
-[ext_resource type="AudioStream" uid="uid://bflorwd2fhqgx" path="res://assets/audio/bgm/Stage2.ogg" id="6_gasn5"]
+[ext_resource type="AudioStream" uid="uid://mcnin5elviwk" path="res://assets/audio/bgm/Stage4.ogg" id="6_2ap5s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypulv"]
 
@@ -158,4 +158,4 @@ scale = Vector2(0.29329652, 0.8494977)
 shape = SubResource("RectangleShape2D_3p4ft")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=437923615]
-stream = ExtResource("6_gasn5")
+stream = ExtResource("6_2ap5s")
