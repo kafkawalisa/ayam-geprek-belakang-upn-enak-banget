@@ -33,6 +33,10 @@ const ROOMS := {
 }
 
 const MAIN_MENU_PATH := "res://scenes/ui/main_menu.tscn"
+const ESCAPE_MUSIC := preload("res://assets/audio/bgm/Escape.ogg")
+
+## How much time the player gets on each floor once the escape starts.
+@export var escape_floor_time := 30.0
 
 ## How far below the room's bottom edge the player must fall before respawning.
 @export var pit_margin := 200.0
@@ -54,8 +58,17 @@ var _current_room_id: StringName = &""
 var _checkpoints: Dictionary = {}
 var is_respawning := false
 
+# Escape sequence. Starts when the player attack-dashes into the floor 5 portal.
+var escape_active := false
+var _escape_time_left := 0.0
+var _escape_layer: CanvasLayer
+var _escape_timer_label: Label
+var _escape_announce_label: Label
+var _escape_music: AudioStreamPlayer
+
 func _ready() -> void:
 	add_to_group("room_manager")
+	_build_escape_ui()
 	change_room(&"outside", &"start")
 	# Start fully black (the menu already faded out) and fade the game in.
 	fade_rect.modulate.a = 1.0
@@ -65,6 +78,7 @@ func _ready() -> void:
 # Celeste-style follow: only moves inside the current room, and never while a
 # transition is panning the camera itself.
 func _process(delta: float) -> void:
+	_update_escape(delta)
 	if is_transitioning or is_respawning or current_room == null:
 		return
 	var target := _camera_target(current_room.position, _room_size, player.get_visual_position())
@@ -90,6 +104,7 @@ func hurt() -> void:
 func die() -> void:
 	if not Global.alive:
 		return
+	_stop_escape()
 	Global.alive = false
 	Global.game_over = true
 
@@ -158,7 +173,7 @@ func _reload_current_room() -> void:
 	next_room.position = room_pos
 	# Tell the fresh room not to start its own track; we carry the playing one
 	# over below so a respawn never restarts the music.
-	next_room.skip_autoplay = old_music != null
+	next_room.skip_autoplay = old_music != null or escape_active
 	world_container.add_child(next_room)
 
 	if old_music:
@@ -217,9 +232,21 @@ func change_room(room_id: StringName, entry: StringName, direction: int = -1, ta
 	if is_transitioning or is_respawning or not ROOMS.has(room_id):
 		return
 	is_transitioning = true
+	var previous_room_id := _current_room_id
 	_current_room_id = room_id
 
+	# Escape rule: entering a lower floor resets the countdown, and reaching the
+	# outside means the player made it out of the tower.
+	if escape_active:
+		if room_id == &"outside":
+			_finish_escape()
+		elif _floor_index(room_id) < _floor_index(previous_room_id):
+			_reset_escape_timer()
+
 	var next_room: Room = (ROOMS[room_id] as PackedScene).instantiate()
+	# While escaping, the per-room tracks must not cut over the escape music.
+	if escape_active:
+		next_room.skip_autoplay = true
 	var next_size: Vector2 = next_room.room_size
 	var is_directional := EXIT_DIRECTIONS.has(direction)
 
@@ -340,3 +367,142 @@ func _finish_room_swap(next_room: Node2D, next_size: Vector2) -> void:
 		next_room.position + SCREEN_SIZE * 0.5,
 		next_room.position + next_size - SCREEN_SIZE * 0.5)
 	is_transitioning = false
+
+# --- Escape sequence -------------------------------------------------------
+
+## Starts the timed escape. Called by the floor 5 portal on a charged dash.
+func start_escape() -> void:
+	if escape_active or not Global.alive:
+		return
+	escape_active = true
+	_escape_time_left = escape_floor_time
+	_escape_timer_label.visible = true
+	_escape_layer.visible = true
+	_update_escape_timer_label()
+	_stop_current_music()
+	_escape_music.play()
+	_show_escape_announce("ESCAPE!", Color(1.0, 0.45, 0.25))
+
+func _update_escape(delta: float) -> void:
+	if not escape_active:
+		return
+	if not Global.alive:
+		_stop_escape()
+		return
+	_escape_time_left = maxf(_escape_time_left - delta, 0.0)
+	_update_escape_timer_label()
+	if _escape_time_left <= 0.0:
+		_fail_escape()
+
+func _fail_escape() -> void:
+	if not escape_active:
+		return
+	_escape_time_left = 0.0
+	_update_escape_timer_label()
+	die()
+
+func _stop_escape() -> void:
+	escape_active = false
+	_escape_time_left = 0.0
+	_escape_timer_label.visible = true
+	_escape_layer.visible = false
+	if is_instance_valid(_escape_music):
+		_escape_music.stop()
+
+func _reset_escape_timer() -> void:
+	_escape_time_left = escape_floor_time
+	_update_escape_timer_label()
+
+## Success: entering the outside again means the player escaped the tower.
+func _finish_escape() -> void:
+	if not escape_active:
+		return
+	escape_active = false
+	_escape_time_left = 0.0
+	_escape_music.stop()
+	_escape_timer_label.visible = false
+	_show_escape_announce("ESCAPED!", Color(0.45, 1.0, 0.55))
+	var tween := create_tween()
+	tween.tween_interval(2.5)
+	tween.tween_callback(_escape_layer.set.bind("visible", false))
+
+func _update_escape_timer_label() -> void:
+	var seconds := int(ceil(_escape_time_left))
+	var minutes := seconds / 60
+	_escape_timer_label.text = "ESCAPE  %d:%02d" % [minutes, seconds % 60]
+	var low := _escape_time_left <= 5.0
+	_escape_timer_label.add_theme_color_override(
+		&"font_color", Color(1.0, 0.25, 0.18) if low else Color(1.0, 0.86, 0.35))
+
+func _show_escape_announce(text: String, color: Color) -> void:
+	_escape_announce_label.text = text
+	_escape_announce_label.add_theme_color_override(&"font_color", color)
+	_escape_announce_label.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(0.9)
+	tween.tween_property(_escape_announce_label, "modulate:a", 0.0, 0.6)
+
+func _stop_current_music() -> void:
+	if current_room == null:
+		return
+	var music: AudioStreamPlayer = current_room.get_node_or_null("Music")
+	if music:
+		music.stop()
+
+func _floor_index(room_id: StringName) -> int:
+	match room_id:
+		&"outside":
+			return 0
+		&"floor_1":
+			return 1
+		&"floor_2":
+			return 2
+		&"floor_3":
+			return 3
+		&"floor_4":
+			return 4
+		&"floor_5":
+			return 5
+	return -1
+
+func _build_escape_ui() -> void:
+	_escape_layer = CanvasLayer.new()
+	_escape_layer.name = "EscapeLayer"
+	_escape_layer.layer = 5
+	add_child(_escape_layer)
+
+	_escape_timer_label = Label.new()
+	_escape_timer_label.name = "Timer"
+	_escape_layer.add_child(_escape_timer_label)
+	_escape_timer_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_escape_timer_label.offset_top = 22
+	_escape_timer_label.offset_bottom = 132
+	_escape_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_escape_timer_label.add_theme_font_size_override(&"font_size", 76)
+	_escape_timer_label.add_theme_color_override(&"font_color", Color(1.0, 0.86, 0.35))
+	_escape_timer_label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	_escape_timer_label.add_theme_constant_override(&"outline_size", 14)
+
+	_escape_announce_label = Label.new()
+	_escape_announce_label.name = "Announce"
+	_escape_layer.add_child(_escape_announce_label)
+	_escape_announce_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_escape_announce_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_escape_announce_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_escape_announce_label.add_theme_font_size_override(&"font_size", 150)
+	_escape_announce_label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	_escape_announce_label.add_theme_constant_override(&"outline_size", 20)
+	_escape_announce_label.modulate.a = 0.0
+	_escape_announce_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	_escape_layer.visible = false
+
+	_escape_music = AudioStreamPlayer.new()
+	_escape_music.name = "EscapeMusic"
+	_escape_music.stream = ESCAPE_MUSIC
+	_escape_music.volume_db = -4.0
+	add_child(_escape_music)
+
+func _exit_tree() -> void:
+	if is_instance_valid(_escape_music):
+		_escape_music.stop()
