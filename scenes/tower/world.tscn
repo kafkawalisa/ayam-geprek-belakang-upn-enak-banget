@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://66fehsjqvxvn" path="res://scenes/tower/world.gd" id="1_pub3n"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_w1rfp"]
 [ext_resource type="PackedScene" uid="uid://dfyyp1doymbd5" path="res://scenes/ui/hud.tscn" id="3_bnji2"]
+[ext_resource type="Script" path="res://scenes/ui/pause_layer.gd" id="4_pause"]
+[ext_resource type="PackedScene" path="res://scenes/minigame/minigame.tscn" id="5_minigame"]
 
 [node name="World" type="Node2D" unique_id=278387045]
 script = ExtResource("1_pub3n")
@@ -27,3 +29,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1890343180]
+process_mode = 3
+layer = 10
+script = ExtResource("4_pause")
+
+[node name="Overlay" type="ColorRect" parent="PauseLayer" unique_id=306144413]
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8352941)
+
+[node name="Minigame" parent="." instance=ExtResource("5_minigame")]

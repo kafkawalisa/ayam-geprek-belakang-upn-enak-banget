@@ -13,8 +13,9 @@ config_version=5
 config/name="ayam geprek belakang upn enak banget"
 run/main_scene="uid://creguldggu1kr"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/image="uid://ppsp6skg2182"
+boot_splash/image="uid://cv5wl2qqp0ui0"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=3000
 
 [autoload]
 
