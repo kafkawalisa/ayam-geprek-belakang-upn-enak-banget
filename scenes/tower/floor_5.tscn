@@ -141,6 +141,11 @@ position = Vector2(5381, 1941)
 script = ExtResource("4_8qpw6")
 entry_id = &"2"
 
+[node name="Portal" type="Marker2D" parent="." unique_id=938194663]
+position = Vector2(4520, 1358)
+script = ExtResource("4_8qpw6")
+entry_id = &"2"
+
 [node name="Area2D2" type="Area2D" parent="." unique_id=877914625]
 position = Vector2(1036, 3028)
 scale = Vector2(26.170815, 2.8994367)
