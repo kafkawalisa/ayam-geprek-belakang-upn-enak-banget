@@ -1,94 +1,113 @@
 [gd_scene format=3 uid="uid://b8dbqkq42mwju"]
 
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_rkkhm"]
+[ext_resource type="Texture2D" uid="uid://dsc6kxh0vryv6" path="res://assets/ui/white.png" id="2_3p4ft"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_431ro"]
-[ext_resource type="Texture2D" uid="uid://bkrkiuswybsqv" path="res://assets/tower/background/test level 2.png" id="2_rkkhm"]
+[ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_3p4ft"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_rkkhm"]
 [ext_resource type="AudioStream" uid="uid://bflorwd2fhqgx" path="res://assets/audio/bgm/Stage2.ogg" id="5_6tws1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsmvi"]
-size = Vector2(92, 1181)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkkhm"]
-size = Vector2(88, 1068)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bfxw"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkc0e"]
-size = Vector2(25.09967, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1fji"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkouu"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y27at"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypulv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3p4ft"]
 
 [node name="Floor2" type="Node2D" unique_id=535286422]
 script = ExtResource("1_rkkhm")
 room_id = &"floor_2"
+room_size = Vector2(13906.555, 2958.6885)
 unlock_tool = 2
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1114619756]
+[node name="Boundary" type="Sprite2D" parent="." unique_id=1361814415]
+modulate = Color(1, 0.75, 0.86249995, 1)
 z_index = -10
+scale = Vector2(13844.249, 2949.218)
+texture = ExtResource("2_3p4ft")
+offset = Vector2(0.5, 0.5)
+metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1665782839]
-position = Vector2(960, 540)
-texture = ExtResource("2_rkkhm")
+[node name="Node2D" type="Node2D" parent="." unique_id=1057578606]
+scale = Vector2(13844.249, 2949.218)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=86063571]
-position = Vector2(233, 529)
-shape = SubResource("RectangleShape2D_vsmvi")
+[node name="StaticBody2D24" type="StaticBody2D" parent="Node2D" unique_id=1909233708]
+position = Vector2(0.0015168763, 0.49199477)
+scale = Vector2(-2.7597318e-05, 0.027500238)
+metadata/_edit_group_ = true
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1208712263]
-position = Vector2(1692, 540.5)
-shape = SubResource("RectangleShape2D_rkkhm")
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D24" unique_id=365312250]
+texture = ExtResource("3_3p4ft")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1653862263]
-position = Vector2(1123, 1096)
-scale = Vector2(63.68577, 2.9781666)
-shape = SubResource("RectangleShape2D_k48uh")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D24" unique_id=1780772366]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1049068044]
-position = Vector2(1034, 765)
-scale = Vector2(34.366306, 2.5552819)
-shape = SubResource("RectangleShape2D_4bfxw")
+[node name="StaticBody2D25" type="StaticBody2D" parent="Node2D" unique_id=1047727265]
+position = Vector2(0.9994764, 0.5170862)
+scale = Vector2(-2.7597318e-05, 0.027500238)
+metadata/_edit_group_ = true
 
-[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=645275020]
-position = Vector2(1361, 534)
-scale = Vector2(2.2517018, 25.3138)
-shape = SubResource("RectangleShape2D_vkc0e")
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D25" unique_id=1445217025]
+texture = ExtResource("3_3p4ft")
 
-[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1600143137]
-position = Vector2(1147, 304)
-scale = Vector2(23.62018, 2.6370807)
-shape = SubResource("RectangleShape2D_m1fji")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D25" unique_id=753428273]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1731285767]
-position = Vector2(332, 613)
-polygon = PackedVector2Array(-55.925, -104.08, 79.015, 54.34, -56.5, 54.68)
+[node name="StaticBody2D26" type="StaticBody2D" parent="Node2D" unique_id=69712077]
+position = Vector2(0.9745563, 0.9978916)
+scale = Vector2(-0.00025472298, 0.0006538462)
+metadata/_edit_group_ = true
 
-[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=362234782]
-position = Vector2(528, 0)
-scale = Vector2(29.433876, 3.1818264)
-shape = SubResource("RectangleShape2D_fkouu")
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D26" unique_id=1041526984]
+texture = ExtResource("3_3p4ft")
 
-[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1236909847]
-position = Vector2(1435, -3)
-scale = Vector2(32.809017, 3.485723)
-shape = SubResource("RectangleShape2D_y27at")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D26" unique_id=359462793]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
+
+[node name="StaticBody2D27" type="StaticBody2D" parent="Node2D" unique_id=57216977]
+position = Vector2(0.87935436, 0.9978916)
+scale = Vector2(-0.00025472298, 0.0006538462)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D27" unique_id=1156886100]
+texture = ExtResource("3_3p4ft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D27" unique_id=627930083]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
+
+[node name="StaticBody2D28" type="StaticBody2D" parent="Node2D" unique_id=788735983]
+position = Vector2(0.1170161, -0.007120535)
+scale = Vector2(-0.00025472298, 0.0006538462)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D28" unique_id=1263072517]
+texture = ExtResource("3_3p4ft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D28" unique_id=1216884644]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
+
+[node name="StaticBody2D29" type="StaticBody2D" parent="Node2D" unique_id=1634093271]
+position = Vector2(0.024053305, -0.0071205315)
+scale = Vector2(-0.00025472298, 0.0006538462)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/StaticBody2D29" unique_id=1747785365]
+texture = ExtResource("3_3p4ft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D29" unique_id=1708275754]
+scale = Vector2(11.065437, 1.9250456)
+shape = SubResource("RectangleShape2D_ypulv")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
-position = Vector2(489, 932)
+position = Vector2(12414, 2644)
 script = ExtResource("2_431ro")
-entry_id = &"test2"
+entry_id = &"from_below"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1911775897]
-position = Vector2(383.00012, 1194.0001)
-scale = Vector2(16.4755, 2.8361387)
+position = Vector2(12828.001, 3004)
+scale = Vector2(26.502687, 2.4918032)
 script = ExtResource("3_rkkhm")
 direction = 3
 target_room = &"floor_1"
@@ -106,6 +125,7 @@ target_room = &"floor_3"
 target_entry = &"from_below"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1640840238]
+scale = Vector2(0.29329652, 0.8494977)
 shape = SubResource("RectangleShape2D_3p4ft")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=437923615]
