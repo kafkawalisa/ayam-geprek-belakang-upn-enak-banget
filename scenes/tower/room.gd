@@ -8,8 +8,13 @@ enum Tool { none, pencil, wings, claws }
 @export var unlock_tool: Tool = Tool.none
 @onready var music: AudioStreamPlayer = $Music
 
+## Set by the world when it carries a still-playing Music node across a respawn,
+## so the reloaded room doesn't restart the track from the beginning.
+var skip_autoplay := false
+
 func _ready() -> void:
-	music.play()
+	if not skip_autoplay:
+		music.play()
 	match unlock_tool:
 		Tool.pencil:
 			Global.pencil_unlocked = true

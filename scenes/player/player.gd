@@ -74,6 +74,8 @@ func get_visual_position() -> Vector2:
 	return global_position + predicted * ahead
 
 func _physics_process(delta: float) -> void:
+	if not Global.alive:
+		return
 	direction = sign(Input.get_axis("move_left", "move_right"))
 	if direction and not is_wall_charge:
 		facing_direction = direction
@@ -310,6 +312,32 @@ func stop_dash() -> void:
 	is_charge_dash = false
 	animated_sprite_2d.modulate = Color.WHITE
 	_clear_attack_exceptions()
+
+## Clears movement/combat state after a respawn. Unlocks are left untouched.
+func reset_for_respawn() -> void:
+	stop_dash()
+	velocity = Vector2.ZERO
+	is_charge = false
+	is_wall_charge = false
+	is_wall_sliding = false
+	dash_used = false
+	wings_used = false
+	jump_stopped = false
+	cooldown_dash = 0.0
+	charge_time = 0.0
+	dash_timer = 0.0
+	jump_timer = 0.0
+	wall_coyote_timer = 0.0
+	ground_coyote_timer = 0.0
+	wall_jump_lock = 0.0
+	_was_on_floor = false
+	_was_on_wall = false
+	_was_wall_sliding = false
+	_attack_hit_targets.clear()
+	animated_sprite_2d.offset = Vector2.ZERO
+	animated_sprite_2d.scale = Vector2(0.07, 0.07)
+	animated_sprite_2d.animation = "idle"
+	animated_sprite_2d.flip_h = facing_direction == 1
 
 func wall_jump() -> void:
 	stop_dash()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgi4h1iekvvwx"]
 
-[ext_resource type="Texture2D" uid="uid://bqsspg7mv3s4v" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
+[ext_resource type="Texture2D" uid="uid://va84mf2af8uo" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
 [ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/creatures/creature.gd" id="1_rk6yh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]

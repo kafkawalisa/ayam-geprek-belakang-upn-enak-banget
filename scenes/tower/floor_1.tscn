@@ -95,6 +95,11 @@ position = Vector2(414, 219)
 script = ExtResource("2_ifvbc")
 entry_id = &"from_above"
 
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=978594953]
+position = Vector2(1353, 916)
+script = ExtResource("2_ifvbc")
+entry_id = &"1"
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
 position = Vector2(388.99997, -78)
 scale = Vector2(12.999987, 2.7710605)

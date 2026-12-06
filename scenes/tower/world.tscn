@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://66fehsjqvxvn" path="res://scenes/tower/world.gd" id="1_pub3n"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="2_w1rfp"]
+[ext_resource type="PackedScene" uid="uid://dfyyp1doymbd5" path="res://scenes/ui/hud.tscn" id="3_bnji2"]
 
 [node name="World" type="Node2D" unique_id=278387045]
 script = ExtResource("1_pub3n")
@@ -15,4 +16,14 @@ position = Vector2(960, 540)
 position = Vector2(1461, 876)
 scale = Vector2(1, 1)
 
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=1305689617]
+[node name="Hud" parent="." unique_id=423382710 instance=ExtResource("3_bnji2")]
+
+[node name="Fade" type="ColorRect" parent="Hud" unique_id=244852935]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

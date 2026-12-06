@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1qjqayaeux3i"]
 
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_jg6g4"]
+[ext_resource type="Texture2D" uid="uid://dsc6kxh0vryv6" path="res://assets/ui/white.png" id="2_m6681"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="3_8i3e7"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/buttonBlue.png" id="3_m6681"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="4_1xnaq"]
@@ -14,6 +15,12 @@
 script = ExtResource("1_jg6g4")
 room_id = &"outside"
 room_size = Vector2(7457, 2935)
+
+[node name="Boundary" type="Sprite2D" parent="." unique_id=663231053]
+z_index = -10
+scale = Vector2(13906.555, 2958.6885)
+texture = ExtResource("2_m6681")
+offset = Vector2(0.5, 0.5)
 
 [node name="Node2D" type="Node2D" parent="." unique_id=328505378]
 
@@ -149,7 +156,7 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_8i3e7")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
-position = Vector2(7170, 2060)
+position = Vector2(324, 1371)
 script = ExtResource("3_8i3e7")
 entry_id = &"start"
 

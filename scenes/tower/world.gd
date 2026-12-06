@@ -4,6 +4,9 @@ const SCREEN_SIZE := Vector2(1920, 1080)
 const TRANSITION_TIME := 0.25
 const FOLLOW_SPEED := 14.0
 const UNLIMITED := 10000000
+const FADE_TIME := 0.2
+const FADE_HOLD := 0.05
+const NO_MARKER := Vector2.INF
 
 # 0 = Right, 1 = Left, 2 = Up, 3 = Down.
 const EXIT_DIRECTIONS := {
@@ -20,30 +23,169 @@ const ROOMS := {
 	&"floor_3": preload("res://scenes/tower/floor_3.tscn")
 }
 
+var main_menu = preload("res://scenes/ui/main_menu.tscn")
+
+## How far below the room's bottom edge the player must fall before respawning.
+@export var pit_margin := 200.0
+
 @onready var camera: Camera2D = $Camera2D
 @onready var world_container: Node2D = $WorldContainer
 @onready var player: Player = $WorldContainer/Player
+@onready var fade_rect: ColorRect = $Hud/Fade
+@onready var hud: CanvasLayer = $Hud
+
 
 var current_room: Node2D
 var _room_size := SCREEN_SIZE
 var is_transitioning := false
 
+var _current_room_id: StringName = &""
+var _checkpoints: Dictionary = {}
+var is_respawning := false
+
 func _ready() -> void:
 	add_to_group("room_manager")
+	fade_rect.modulate.a = 0.0
 	change_room(&"outside", &"start")
 
 # Celeste-style follow: only moves inside the current room, and never while a
 # transition is panning the camera itself.
 func _process(delta: float) -> void:
-	if is_transitioning or current_room == null:
+	if is_transitioning or is_respawning or current_room == null:
 		return
 	var target := _camera_target(current_room.position, _room_size, player.get_visual_position())
 	camera.position = camera.position.lerp(target, 1.0 - exp(-FOLLOW_SPEED * delta))
 
+# Bottomless pits: if the player drops past the room's bottom edge, reload the
+# room and put them back at its respawn marker.
+func _physics_process(_delta: float) -> void:
+	if is_transitioning or is_respawning or current_room == null:
+		return
+	var room_bottom := current_room.position.y + _room_size.y
+	if player.global_position.y > room_bottom + pit_margin and Global.alive:
+		hurt()
+		if Global.alive:
+			respawn()
+	hud.update_health()
+
+func hurt() -> void:
+	Global.health -= 1
+	if Global.health <= 0:
+		die()
+
+func die() -> void:
+	Global.alive = false
+	Global.game_over = true
+	
+	await get_tree().create_timer(0.5).timeout
+	await _fade_to(1.0)
+	get_tree().change_scene_to_packed(main_menu)
+
+## Fade to black, rebuild the current room, and place the player at the
+## EntryPoint closest to where they died. Pass an id to force a specific one.
+## The music keeps playing (it is not restarted).
+## Works as the respawn command for spikes too:
+##   get_tree().get_first_node_in_group("room_manager").respawn()
+func respawn(entry: StringName = &"") -> void:
+	if is_respawning or is_transitioning or current_room == null:
+		return
+	is_respawning = true
+
+	await _fade_to(1.0)
+	_reload_current_room()
+
+	var spawn := _respawn_position(entry)
+	player.global_position = spawn
+	player.reset_for_respawn()
+	player.animated_sprite_2d.global_position = spawn
+	camera.position = _camera_target(current_room.position, _room_size, spawn)
+
+	await get_tree().create_timer(FADE_HOLD).timeout
+	await _fade_to(0.0)
+	is_respawning = false
+
+## Stores a respawn point for a room. Call it from a checkpoint Area2D if you
+## want the point to move as the player progresses.
+func set_checkpoint(room_id: StringName, world_position: Vector2) -> void:
+	_checkpoints[room_id] = world_position
+
+func _fade_to(alpha: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(fade_rect, "modulate:a", alpha, FADE_TIME)
+	await tween.finished
+
+func _reload_current_room() -> void:
+	if not ROOMS.has(_current_room_id):
+		return
+
+	var room_pos := current_room.position
+	var old_room := current_room
+	var old_music: AudioStreamPlayer = old_room.get_node_or_null("Music")
+
+	var next_room: Room = (ROOMS[_current_room_id] as PackedScene).instantiate()
+	next_room.position = room_pos
+	# Tell the fresh room not to start its own track; we carry the playing one
+	# over below so a respawn never restarts the music.
+	next_room.skip_autoplay = old_music != null
+	world_container.add_child(next_room)
+
+	if old_music:
+		var silent_music: AudioStreamPlayer = next_room.get_node_or_null("Music")
+		if silent_music:
+			next_room.remove_child(silent_music)
+			silent_music.free()
+		old_music.reparent(next_room)
+		next_room.music = old_music
+
+	current_room = next_room
+	_room_size = next_room.room_size
+	_apply_camera_limits(room_pos, _room_size)
+
+	old_room.visible = false
+	old_room.queue_free()
+
+func _respawn_position(entry: StringName) -> Vector2:
+	# An explicit id always wins, e.g. respawn(&"checkpoint") from a hazard.
+	if entry != &"":
+		var explicit := _marker_position(current_room, entry)
+		if explicit != NO_MARKER:
+			return explicit
+
+	# Otherwise use whichever marker is closest to where the player died.
+	var from := player.global_position
+	var best := NO_MARKER
+	var best_dist := INF
+	for marker in current_room.find_children("*", "EntryPoint", true, true):
+		var dist := from.distance_squared_to(marker.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			best = marker.global_position
+
+	# Stored checkpoints (set_checkpoint) are just extra candidate points.
+	if _checkpoints.has(_current_room_id):
+		var stored: Vector2 = _checkpoints[_current_room_id]
+		var dist := from.distance_squared_to(stored)
+		if dist < best_dist:
+			best_dist = dist
+			best = stored
+
+	if best != NO_MARKER:
+		return best
+
+	push_warning("No respawn marker in %s" % current_room.name)
+	return current_room.position + _room_size * 0.5
+
+func _marker_position(room: Node2D, entry: StringName) -> Vector2:
+	for marker in room.find_children("*", "EntryPoint", true, true):
+		if marker.entry_id == entry:
+			return marker.global_position
+	return NO_MARKER
+
 func change_room(room_id: StringName, entry: StringName, direction: int = -1, target_align: int = 0, target_offset: Vector2 = Vector2.ZERO) -> void:
-	if is_transitioning or not ROOMS.has(room_id):
+	if is_transitioning or is_respawning or not ROOMS.has(room_id):
 		return
 	is_transitioning = true
+	_current_room_id = room_id
 
 	var next_room: Room = (ROOMS[room_id] as PackedScene).instantiate()
 	var next_size: Vector2 = next_room.room_size
