@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgi4h1iekvvwx"]
 
-[ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/creatures/creature.gd" id="1_rk6yh"]
+[ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/Cubism/creature.gd" id="1_rk6yh"]
 [ext_resource type="Texture2D" uid="uid://c3y88gx1av60j" path="res://scenes/creatures/realism.png" id="2_s4se7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
