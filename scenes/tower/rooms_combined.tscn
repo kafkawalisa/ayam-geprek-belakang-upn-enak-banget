@@ -4,16 +4,24 @@
 [ext_resource type="PackedScene" uid="uid://dm7gqgqbbeejm" path="res://scenes/tower/floor_1.tscn" id="2_fc7e2"]
 [ext_resource type="PackedScene" uid="uid://b8dbqkq42mwju" path="res://scenes/tower/floor_2.tscn" id="3_fc7e2"]
 [ext_resource type="PackedScene" uid="uid://bl10h26ux30jk" path="res://scenes/tower/floor_3.tscn" id="4_aqvhv"]
+[ext_resource type="PackedScene" uid="uid://qye2fm22e2yu" path="res://scenes/tower/floor_4.tscn" id="5_igfb7"]
+[ext_resource type="PackedScene" uid="uid://dpjr7eixmbvjt" path="res://scenes/tower/floor_5.tscn" id="6_et5s8"]
 
 [node name="RoomsCombined" type="Node2D" unique_id=1025274260]
 
 [node name="Outside" parent="." unique_id=1346585728 instance=ExtResource("1_dqonx")]
 
 [node name="Floor1" parent="." unique_id=495190107 instance=ExtResource("2_fc7e2")]
-position = Vector2(13908, 1836)
+position = Vector2(13908, -35)
 
 [node name="Floor2" parent="." unique_id=535286422 instance=ExtResource("3_fc7e2")]
-position = Vector2(13908, 755)
+position = Vector2(13908, -3004)
 
 [node name="Floor3" parent="." unique_id=465394954 instance=ExtResource("4_aqvhv")]
-position = Vector2(13907, -2195)
+position = Vector2(13907, -5954)
+
+[node name="Floor4" parent="." unique_id=766213519 instance=ExtResource("5_igfb7")]
+position = Vector2(13870, -8901)
+
+[node name="Floor5" parent="." unique_id=2047581949 instance=ExtResource("6_et5s8")]
+position = Vector2(13833, -11849)

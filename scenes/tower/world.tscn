@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://2p5n3qidyc43" path="res://assets/ui/button3.png" id="8_4ydu7"]
 [ext_resource type="Texture2D" uid="uid://d4jgxb40g7p5l" path="res://assets/ui/button4.png" id="9_mp3yd"]
 [ext_resource type="Texture2D" uid="uid://bgx8q1ki537ja" path="res://assets/ui/game over.png" id="10_lffkb"]
+[ext_resource type="Texture2D" uid="uid://xcgxsfvlrws8" path="res://assets/tower/background/IMG_1389.png" id="11_bg1389"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 
@@ -39,6 +40,14 @@ script = ExtResource("1_pub3n")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=391768008]
 position = Vector2(960, 540)
+
+[node name="Background" type="Parallax2D" parent="." unique_id=803264517]
+z_index = -5
+scroll_scale = Vector2(0.06, 0.02)
+
+[node name="Image" type="Sprite2D" parent="Background" unique_id=1938456206]
+position = Vector2(1920, 12)
+texture = ExtResource("11_bg1389")
 
 [node name="WorldContainer" type="Node2D" parent="." unique_id=1657172594]
 

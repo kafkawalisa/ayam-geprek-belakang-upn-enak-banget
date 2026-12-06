@@ -26,7 +26,7 @@ heart_textures = Array[Texture2D]([SubResource("AtlasTexture_gss2c"), SubResourc
 
 [node name="Heart" type="Sprite2D" parent="." unique_id=1850046213]
 position = Vector2(147, 99)
-scale = Vector2(0.2801376, 0.2801376)
+scale = Vector2(0.19155093, 0.19155093)
 texture = SubResource("AtlasTexture_hp1")
 
 [node name="Abilities" type="Control" parent="." unique_id=527956044]
