@@ -769,7 +769,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fall_pencil",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1014,7 +1014,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fall_pencil_claws",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1977,7 +1977,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run_pencil_claws",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1994,7 +1994,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"wall_cling",
-"speed": 12.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
@@ -2009,7 +2009,7 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625311073]
 scale = Vector2(0.07, 0.07)
 sprite_frames = SubResource("SpriteFrames_k48uh")
-animation = &"fall_pencil_claws"
+animation = &"wall_cling"
 autoplay = "idle"
 metadata/_edit_group_ = true
 

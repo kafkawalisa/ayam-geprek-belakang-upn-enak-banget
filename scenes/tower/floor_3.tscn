@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_8fouv"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_2yotu"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_hnjmi"]
+[ext_resource type="Texture2D" uid="uid://v6y2nxwyxdjt" path="res://assets/ui/press w to walljump.png" id="3_sjo8j"]
 [ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="5_8fouv"]
 [ext_resource type="AudioStream" uid="uid://ceqij53dcmcqi" path="res://assets/audio/bgm/Stage3.ogg" id="6_2yotu"]
 [ext_resource type="PackedScene" uid="uid://tg4i4v72aw6m" path="res://scenes/Cubism/cubism_3.tscn" id="8_pnyyn"]
@@ -21,12 +22,18 @@ room_size = Vector2(13844.249, 2949.218)
 unlock_tool = 3
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=2026128116]
-modulate = Color(1, 0.75, 0.86249995, 1)
-z_index = -10
+modulate = Color(0.36862746, 0.21176471, 0.101960786, 1)
+z_index = -200
 scale = Vector2(13844.249, 2949.218)
 texture = ExtResource("2_6w5a0")
 offset = Vector2(0.5, 0.5)
 metadata/_edit_lock_ = true
+
+[node name="Decor4" type="Sprite2D" parent="." unique_id=189938401]
+z_index = 3
+position = Vector2(2082, 2613.0002)
+scale = Vector2(0.3250779, 0.3250779)
+texture = ExtResource("3_sjo8j")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1556623]
 position = Vector2(1237, 2763)

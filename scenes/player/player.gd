@@ -473,14 +473,61 @@ func _check_attack_dash_hit() -> void:
 
 
 ## Freezes the game and shows the minigame popup. Winning defeats the creature.
-func _open_minigame(creature_node: Node) -> void:
-	var minigame := get_tree().get_first_node_in_group(&"minigame")
-	if minigame == null or minigame.get(&"is_active"):
-		return
-	minigame.connect(&"finished", _on_minigame_finished.bind(creature_node), CONNECT_ONE_SHOT)
-	minigame.call(&"start")
+@export var minigame_scene: PackedScene = preload("res://scenes/minigame/minigame.tscn")
 
-func _on_minigame_finished(success: bool, creature_node: Node) -> void:
+func _open_minigame(creature_node: Node) -> void:
+	if Global.minigame_active:
+		return
+
+	var full_tex := _creature_full_texture(creature_node)
+	if full_tex == null:
+		return
+	var simple_tex := _creature_simple_texture(creature_node, full_tex)
+	var mode: Minigame.Mode = _creature_minigame_mode(creature_node)
+
+	# Instantiate per attack (the minigame frees itself on close); keep it on a
+	# top CanvasLayer so full-rect anchoring maps to the viewport, not this Node2D.
+	var mg: Minigame = minigame_scene.instantiate()
+	var layer := CanvasLayer.new()
+	layer.name = &"MinigameLayer"
+	layer.layer = 100
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(layer)
+	layer.add_child(mg)
+
+	Global.minigame_active = true
+	mg.setup(full_tex, simple_tex, mode)
+	mg.finished.connect(_on_minigame_finished.bind(creature_node, layer), CONNECT_ONE_SHOT)
+
+func _creature_full_texture(creature_node: Node) -> Texture2D:
+	var tex: Texture2D = creature_node.get(&"full_texture")
+	if tex != null:
+		return tex
+	# Fall back to the creature's own sprite texture.
+	var sprite_node = creature_node.get(&"sprite")
+	if sprite_node is Sprite2D and sprite_node.texture != null:
+		return sprite_node.texture
+	if creature_node.has_node("Sprite2D"):
+		var sprite: Sprite2D = creature_node.get_node("Sprite2D")
+		return sprite.texture
+	return null
+
+func _creature_simple_texture(creature_node: Node, full_tex: Texture2D) -> Texture2D:
+	var tex: Texture2D = creature_node.get(&"simple_texture")
+	if tex != null:
+		return tex
+	return full_tex
+
+func _creature_minigame_mode(creature_node: Node) -> Minigame.Mode:
+	var value = creature_node.get(&"minigame_mode")
+	if value == null:
+		return Minigame.Mode.SCRIBBLE
+	return value
+
+func _on_minigame_finished(success: bool, creature_node: Node, layer: CanvasLayer) -> void:
+	Global.minigame_active = false
+	if is_instance_valid(layer):
+		layer.queue_free()
 	if not success or not is_instance_valid(creature_node):
 		return
 	# Leave creature.gd untouched: flip its own `dead` flag if it has one, then

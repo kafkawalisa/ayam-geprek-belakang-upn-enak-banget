@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_w22lx"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_ifvbc"]
 [ext_resource type="Texture2D" uid="uid://dsc6kxh0vryv6" path="res://assets/ui/white.png" id="2_qu03y"]
+[ext_resource type="Texture2D" uid="uid://basqxuwblhl6y" path="res://assets/ui/dash.png" id="3_s2nnf"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_w22lx"]
 [ext_resource type="Texture2D" uid="uid://b0c28hnhacfll" path="res://assets/ui/platform.png" id="3_y1b7j"]
+[ext_resource type="Texture2D" uid="uid://dn4iyvgfbs1bm" path="res://assets/ui/attack.png" id="4_hjen3"]
 [ext_resource type="AudioStream" uid="uid://cj0dku66nd77t" path="res://assets/audio/bgm/Stage1.ogg" id="5_wd2ie"]
 [ext_resource type="PackedScene" uid="uid://fwwfkuv5mfn4" path="res://scenes/player/player.tscn" id="7_y1rb7"]
 [ext_resource type="PackedScene" uid="uid://cgi4h1iekvvwx" path="res://scenes/creatures/creature_1.tscn" id="8_y1rb7"]
@@ -22,12 +24,24 @@ room_size = Vector2(13906.555, 2958.6885)
 unlock_tool = 1
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=958390780]
-modulate = Color(1, 0.75, 0.86249995, 1)
-z_index = -10
+modulate = Color(0.36862746, 0.21176471, 0.101960786, 1)
+z_index = -200
 scale = Vector2(13844.249, 2949.218)
 texture = ExtResource("2_qu03y")
 offset = Vector2(0.5, 0.5)
 metadata/_edit_lock_ = true
+
+[node name="Decor3" type="Sprite2D" parent="." unique_id=135899800]
+z_index = 3
+position = Vector2(1580, 2336)
+scale = Vector2(6.45243, 6.45243)
+texture = ExtResource("3_s2nnf")
+
+[node name="Decor4" type="Sprite2D" parent="." unique_id=98313695]
+z_index = 3
+position = Vector2(6235, 1702)
+scale = Vector2(6.45243, 6.45243)
+texture = ExtResource("4_hjen3")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1657839634]
 position = Vector2(875, 2944)
