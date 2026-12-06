@@ -1,41 +1,41 @@
 [gd_scene format=3 uid="uid://cgi4h1iekvvwx"]
 
-[ext_resource type="Texture2D" uid="uid://va84mf2af8uo" path="res://assets/player/idle/idle 1.png" id="1_2e0h4"]
 [ext_resource type="Script" uid="uid://daici1bxbrhyh" path="res://scenes/creatures/creature.gd" id="1_rk6yh"]
+[ext_resource type="Texture2D" uid="uid://bcrt2xdt475xp" path="res://assets/creatures/realism.png" id="2_s4se7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(41, 138)
+size = Vector2(41, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(52, 138)
+size = Vector2(52, 30)
 
 [node name="Creature1" type="CharacterBody2D" unique_id=401367502]
+scale = Vector2(4.96765, 5.873675)
 script = ExtResource("1_rk6yh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=418540771]
-scale = Vector2(0.060874995, 0.058845546)
-texture = ExtResource("1_2e0h4")
+position = Vector2(2.0000005, -2.8510141)
+scale = Vector2(0.08888888, 0.07513706)
+texture = ExtResource("2_s4se7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=546266790]
-position = Vector2(-1.5, 10)
+position = Vector2(-1.5, -1)
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="DirectionTimer" type="Timer" parent="." unique_id=1133853724]
 autostart = true
 
 [node name="RayCastFloor" type="RayCast2D" parent="." unique_id=113147574 groups=["player"]]
-target_position = Vector2(0, 100)
+target_position = Vector2(0, 25)
 
 [node name="RayCastPlayer" type="RayCast2D" parent="." unique_id=720166030 groups=["player"]]
-target_position = Vector2(-600, 0)
+target_position = Vector2(-80, 0)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=633999887]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1138592569]
-position = Vector2(0, 10)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_yf5fn")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1611847457]
 
 [connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

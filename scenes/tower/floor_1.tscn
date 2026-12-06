@@ -486,7 +486,7 @@ position = Vector2(-311, 2808)
 scale = Vector2(1, 1)
 
 [node name="Creature1" parent="." unique_id=401367502 instance=ExtResource("8_y1rb7")]
-position = Vector2(8205, 1183)
+position = Vector2(8296, 1187)
 
 [node name="Creature2" parent="." unique_id=9498985 instance=ExtResource("8_y1rb7")]
 position = Vector2(11167, 1376)
