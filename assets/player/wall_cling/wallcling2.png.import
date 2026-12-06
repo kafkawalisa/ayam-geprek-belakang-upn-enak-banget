@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg58egju1ejke"
-path="res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"
+uid="uid://8xn51qk0hwhg"
+path="res://.godot/imported/wallcling2.png-daf2486e4caee4220aa4439e88296d02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Hornet.png"
-dest_files=["res://.godot/imported/Hornet.png-77a8238bde589e1ab426f31066d21c23.ctex"]
+source_file="res://assets/player/wall_cling/wallcling2.png"
+dest_files=["res://.godot/imported/wallcling2.png-daf2486e4caee4220aa4439e88296d02.ctex"]
 
 [params]
 

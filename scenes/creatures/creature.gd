@@ -33,6 +33,10 @@ var dash_used := false
 
 
 
+func _ready() -> void:
+	add_to_group("creature")
+
+
 func _physics_process(delta: float) -> void:
 	
 		# Add the gravity.

@@ -13,7 +13,12 @@ config_version=5
 config/name="ayam geprek belakang upn enak banget"
 run/main_scene="uid://creguldggu1kr"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/image="uid://ppsp6skg2182"
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://ohjjq70q4bsv"
 
 [display]
 

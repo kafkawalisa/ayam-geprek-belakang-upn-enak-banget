@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ejpv4s2c1vpo"]
+
+[ext_resource type="PackedScene" uid="uid://c1qjqayaeux3i" path="res://scenes/tower/outside.tscn" id="1_dqonx"]
+[ext_resource type="PackedScene" uid="uid://dm7gqgqbbeejm" path="res://scenes/tower/floor_1.tscn" id="2_fc7e2"]
+[ext_resource type="PackedScene" uid="uid://b8dbqkq42mwju" path="res://scenes/tower/floor_2.tscn" id="3_fc7e2"]
+
+[node name="RoomsCombined" type="Node2D" unique_id=1025274260]
+
+[node name="Outside" parent="." unique_id=1346585728 instance=ExtResource("1_dqonx")]
+
+[node name="Floor1" parent="." unique_id=495190107 instance=ExtResource("2_fc7e2")]
+position = Vector2(7480, 1409)
+
+[node name="Floor2" parent="." unique_id=535286422 instance=ExtResource("3_fc7e2")]
+position = Vector2(7480, 328)

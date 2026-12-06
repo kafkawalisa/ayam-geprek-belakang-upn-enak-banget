@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dm7gqgqbbeejm"]
 
 [ext_resource type="Texture2D" uid="uid://h6yqmfc7nvh3" path="res://assets/tower/background/test level.png" id="1_ifvbc"]
+[ext_resource type="Script" uid="uid://cijrcxnygh0y8" path="res://scenes/tower/room.gd" id="1_w22lx"]
 [ext_resource type="Script" uid="uid://diar48yuxpufy" path="res://scenes/tower/entry_point.gd" id="2_ifvbc"]
 [ext_resource type="Script" uid="uid://ue8i1kl3srkh" path="res://scenes/tower/room_exit.gd" id="3_w22lx"]
+[ext_resource type="AudioStream" uid="uid://cj0dku66nd77t" path="res://assets/audio/bgm/Stage1.ogg" id="5_wd2ie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k48uh"]
 size = Vector2(92, 1181)
@@ -34,6 +36,9 @@ size = Vector2(470, 62)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_37g24"]
 
 [node name="Floor1" type="Node2D" unique_id=1346585728]
+script = ExtResource("1_w22lx")
+room_id = &"floor_1"
+unlock_tool = 1
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=670251393]
 z_index = -10
@@ -43,11 +48,13 @@ position = Vector2(960, 540)
 texture = ExtResource("1_ifvbc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=597956857]
-position = Vector2(-729, 1.5)
+position = Vector2(-729, -194)
+scale = Vector2(1, 0.7199988)
 shape = SubResource("RectangleShape2D_k48uh")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=141207793]
-position = Vector2(-174.75, 539)
+position = Vector2(-430, 539)
+scale = Vector2(1.44, 1)
 shape = SubResource("RectangleShape2D_4bfxw")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=460230595]
@@ -79,14 +86,19 @@ position = Vector2(-457, -203)
 shape = SubResource("RectangleShape2D_c6jpb")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
-position = Vector2(1319, 922)
+position = Vector2(3, 920)
 script = ExtResource("2_ifvbc")
-entry_id = &"start"
+entry_id = &"from_left"
 
 [node name="Marker2D2" type="Marker2D" parent="." unique_id=507290514]
 position = Vector2(414, 219)
 script = ExtResource("2_ifvbc")
 entry_id = &"from_above"
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=978594953]
+position = Vector2(1353, 916)
+script = ExtResource("2_ifvbc")
+entry_id = &"1"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1090858916]
 position = Vector2(388.99997, -78)
@@ -95,6 +107,24 @@ script = ExtResource("3_w22lx")
 direction = 2
 target_room = &"floor_2"
 target_entry = &"test2"
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=66685376]
 shape = SubResource("RectangleShape2D_37g24")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=877914625]
+position = Vector2(-51, 691)
+scale = Vector2(2.5149186, 37.121296)
+script = ExtResource("3_w22lx")
+direction = 1
+target_room = &"outside"
+target_entry = &"from_right"
+target_align = 3
+target_offset = Vector2(0, 500)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=509541074]
+shape = SubResource("RectangleShape2D_37g24")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1605419381]
+stream = ExtResource("5_wd2ie")

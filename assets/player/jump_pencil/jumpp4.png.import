@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0c28hnhacfll"
-path="res://.godot/imported/buttonBlue.png-c0ec4a35b8d367710f169963d393f1d8.ctex"
+uid="uid://vn8auf2fxe8v"
+path="res://.godot/imported/jumpp4.png-6e5149b898593f92cd57ce8b09517de7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/buttonBlue.png"
-dest_files=["res://.godot/imported/buttonBlue.png-c0ec4a35b8d367710f169963d393f1d8.ctex"]
+source_file="res://assets/player/jump_pencil/jumpp4.png"
+dest_files=["res://.godot/imported/jumpp4.png-6e5149b898593f92cd57ce8b09517de7.ctex"]
 
 [params]
 
