@@ -22,6 +22,7 @@ z_index = -10
 scale = Vector2(13907, 2959)
 texture = ExtResource("2_m6681")
 offset = Vector2(0.5, 0.5)
+metadata/_edit_lock_ = true
 
 [node name="Node2D" type="Node2D" parent="." unique_id=328505378]
 
@@ -303,7 +304,7 @@ scale = Vector2(11.065437, 1.9250456)
 shape = SubResource("RectangleShape2D_8i3e7")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1457329761]
-position = Vector2(2778, 870)
+position = Vector2(13121, 2441)
 script = ExtResource("3_8i3e7")
 entry_id = &"start"
 

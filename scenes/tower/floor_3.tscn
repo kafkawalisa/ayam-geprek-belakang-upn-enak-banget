@@ -15,7 +15,7 @@
 [node name="Floor3" type="Node2D" unique_id=535286422]
 script = ExtResource("1_cajhb")
 room_id = &"floor_3"
-room_size = Vector2(4647, 1080)
+room_size = Vector2(13844.249, 2949.218)
 unlock_tool = 3
 
 [node name="Boundary" type="Sprite2D" parent="." unique_id=2026128116]
@@ -43,6 +43,7 @@ target_entry = &"from_above"
 shape = SubResource("RectangleShape2D_3p4ft")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=974173639]
+z_index = 5
 position = Vector2(0, 1877)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=859096756]
