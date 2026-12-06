@@ -392,6 +392,27 @@ func _check_attack_dash_hit() -> void:
 			add_collision_exception_with(body)
 			_attack_passed_through.append(body)
 
+		_open_minigame(body)
+		return
+
+
+## Freezes the game and shows the minigame popup. Winning defeats the creature.
+func _open_minigame(creature_node: Node) -> void:
+	var minigame := get_tree().get_first_node_in_group(&"minigame")
+	if minigame == null or minigame.get(&"is_active"):
+		return
+	minigame.connect(&"finished", _on_minigame_finished.bind(creature_node), CONNECT_ONE_SHOT)
+	minigame.call(&"start")
+
+func _on_minigame_finished(success: bool, creature_node: Node) -> void:
+	if not success or not is_instance_valid(creature_node):
+		return
+	# Leave creature.gd untouched: flip its own `dead` flag if it has one, then
+	# remove it from the scene. Any death effect can live in creature.gd later.
+	if &"dead" in creature_node:
+		creature_node.set(&"dead", true)
+	creature_node.queue_free()
+
 
 func _clear_attack_exceptions() -> void:
 	for body in _attack_passed_through:
