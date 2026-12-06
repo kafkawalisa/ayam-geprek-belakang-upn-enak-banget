@@ -18,7 +18,7 @@ var is_roaming: bool = true #idle movement
 var direction: int = 1
 var is_chase: bool = false #follow player
 var dead: bool = false
-var health = 100
+var health = 1.0
 var damage_to_deal = 1
 var player: Player = null
 var is_dash := false
@@ -112,7 +112,7 @@ func start_dash() -> void:
 	cooldown_dash = COOLDOWN_DASH
 
 func _on_direction_timer_timeout() -> void:
-	$DirectionTimer.wait_time = 10
+	$DirectionTimer.wait_time = 4
 	if !is_chase:
 		flip_direction(-direction)
 		velocity.x = 0
