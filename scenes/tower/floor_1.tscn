@@ -120,7 +120,6 @@ direction = 1
 target_room = &"outside"
 target_entry = &"from_right"
 target_align = 3
-target_offset = Vector2(0, 500)
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=509541074]

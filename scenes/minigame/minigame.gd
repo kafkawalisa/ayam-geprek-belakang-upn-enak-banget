@@ -13,6 +13,10 @@ var _time_left := 0.0
 var _root: Control
 var _bar: ProgressBar
 
+# Music keeps playing while the tree is frozen for the minigame.
+var _music: AudioStreamPlayer = null
+var _music_process_mode: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
+
 func _ready() -> void:
 	add_to_group(&"minigame")
 	_build_ui()
@@ -27,6 +31,7 @@ func start() -> void:
 	_bar.max_value = time_limit
 	_bar.value = time_limit
 	_root.visible = true
+	_keep_music_playing()
 	get_tree().paused = true
 
 func _process(delta: float) -> void:
@@ -59,12 +64,38 @@ func _finish(success: bool) -> void:
 	_root.visible = false
 	Global.minigame_active = false
 	get_tree().paused = false
+	_restore_music()
 	finished.emit(success)
 
 func _exit_tree() -> void:
 	if is_active and get_tree():
 		get_tree().paused = false
 	Global.minigame_active = false
+	_restore_music()
+
+## The room music normally pauses with the tree, so exempt it while frozen.
+func _keep_music_playing() -> void:
+	_music = _find_music(get_parent())
+	if _music == null:
+		return
+	_music_process_mode = _music.process_mode
+	_music.process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _restore_music() -> void:
+	if _music == null:
+		return
+	if is_instance_valid(_music):
+		_music.process_mode = _music_process_mode
+	_music = null
+
+func _find_music(node: Node) -> AudioStreamPlayer:
+	if node is AudioStreamPlayer and node.name == &"Music":
+		return node
+	for child in node.get_children():
+		var found := _find_music(child)
+		if found:
+			return found
+	return null
 
 func _build_ui() -> void:
 	_root = Control.new()
